@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {simulate,hex64} from './public/model.mjs';
-import {parseLean,compareReports,compareThreeReports} from './native-report.mjs';
+import {parseLean,compareReports,compareThreeReports,compareFourReports} from './native-report.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),pub=path.join(root,'public');
 const port=Number(process.env.PORT||4317),repo=process.env.LEAN_SVM_ROOT||path.resolve(root,'../../work/lean-svm');
 let config={};try{config=JSON.parse(await readFile(path.join(root,'toolchain.local.json'),'utf8'));}catch{}
@@ -16,7 +16,7 @@ const linuxPath=p=>p.replace(/^([A-Za-z]):[\\/]/,(_,drive)=>'/mnt/'+drive.toLowe
 const builds=new Map();let building=false;
 const sha=s=>createHash('sha256').update(s).digest('hex');
 async function command(exe,args,{cwd=repo,input,timeout=600000}={}){return new Promise(resolve=>{let out='',err='',done=false;let p;const finish=(code,error)=>{if(done)return;done=true;clearTimeout(timer);resolve({code,stdout:out,stderr:err,error});};const timer=setTimeout(()=>{p?.kill();finish(-1,'Command timed out');},timeout);try{const inLinux=distro&&(exe===lake||exe===leansol);if(inLinux){args=['-d',distro,'--cd',linuxPath(cwd),'--exec',exe,...args.map(linuxPath)];exe='wsl.exe';}p=spawn(exe,args,{cwd,shell:false,windowsHide:true});p.stdout.on('data',d=>{out+=d;if(out.length>2000000){p.kill();finish(-1,'Output limit exceeded');}});p.stderr.on('data',d=>{err+=d;if(err.length>2000000){p.kill();finish(-1,'Output limit exceeded');}});p.on('error',e=>finish(-1,e.message));p.on('close',code=>finish(code));p.stdin.end(input||'');}catch(e){finish(-1,e.message);}});}
-async function available(exe){if(!exe)return false;const r=await command(exe,[exe===leansol?'--help':'--version'],{cwd:root,timeout:5000});return !r.error&&r.code===0;}
+async function available(exe){if(!exe)return false;const r=await command(exe,[exe===leansol?'--help':'--version'],{cwd:root,timeout:distro&&(exe===lake||exe===leansol)?20000:5000});return !r.error&&r.code===0;}
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){let s='';for await(const b of req){s+=b;if(s.length>200000)throw Error('Request too large');}return JSON.parse(s||'{}');}
 const server=http.createServer(async(req,res)=>{try{
@@ -59,12 +59,19 @@ const server=http.createServer(async(req,res)=>{try{
     let accounts=build.program==='Counter'?[`counter:${s.owner?'program':'system'}:1000000:${hex64(s.value)}:${flags(s.signer,s.writable)}`]:[`authority:system:1000000::${flags(s.signer,false)}`,`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.writable)}`,s.alias?`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.destWritable)}`:`destination:system:${s.destination}::${flags(false,s.destWritable)}`];
     const args=['run',build.binary,'--data',modeled.instruction,'--full'];accounts.forEach(x=>args.push('--account',x));const run=await command(leansol,args,{cwd:root,timeout:30000});
     if(run.error)return send(res,503,{error:run.error});
-    const lean=parseLean(run);let comparison=null,agaveReport=null,comparisonError=null,jitReport=null,jitError=null,threeWay=null;
+    const lean=parseLean(run);let comparison=null,agaveReport=null,comparisonError=null,jitReport=null,jitError=null,threeWay=null,jitLazy=null,jitLazyError=null,fourWay=null;
     if(agave){const other=await command(agave,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts}),timeout:30000});
       try{if(other.code!==0)throw Error(other.error||other.stderr||'Comparison runner failed');agaveReport=JSON.parse(other.stdout);comparison=compareReports(lean,agaveReport);}catch(e){comparisonError=e.message;}}
-    if(await available(jit)){const other=await command(jit,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts}),timeout:30000});
-      try{if(other.code!==0)throw Error(other.error||other.stderr||'JIT runner failed');jitReport=JSON.parse(other.stdout);if(agaveReport)threeWay=compareThreeReports(lean,agaveReport,jitReport);}catch(e){jitError=e.message;}}
-    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,lean,agave:agaveReport,jit:jitReport,comparison,comparisonError,threeWay,jitError,timestamp:new Date().toISOString()});
+    if(await available(jit)){
+      const input=mode=>JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts,mode});
+      for(const mode of ['eager','lazy']){
+        const other=await command(jit,[],{cwd:root,input:input(mode),timeout:30000});
+        try{if(other.code!==0)throw Error(other.error||other.stderr||`JIT ${mode} runner failed`);const report=JSON.parse(other.stdout);if(report.mode!==mode)throw Error(`JIT runner returned the wrong mode: ${report.mode}`);if(mode==='eager')jitReport=report;else jitLazy=report;}catch(e){if(mode==='eager')jitError=e.message;else jitLazyError=e.message;}
+      }
+      if(agaveReport&&jitReport)threeWay=compareThreeReports(lean,agaveReport,jitReport);
+      if(agaveReport&&jitReport&&jitLazy)fourWay=compareFourReports(lean,agaveReport,jitReport,jitLazy);
+    }
+    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,lean,agave:agaveReport,jit:jitReport,jitLazy,comparison,comparisonError,threeWay,fourWay,jitError,jitLazyError,timestamp:new Date().toISOString()});
   }
   if(req.method!=='GET')return send(res,404,{error:'Not found'});
   const rel=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(pub,'.'+rel);if(!file.startsWith(pub+path.sep))return send(res,403,{error:'Forbidden'});

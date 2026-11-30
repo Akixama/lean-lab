@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {scenario} from '../public/model.mjs';
 import {normalizeError} from '../native-report.mjs';
 
-const base = 'http://127.0.0.1:4317';
+const base = process.env.LEAN_LAB_BASE || 'http://127.0.0.1:4317';
 const source = (await readFile(new URL('../public/examples/Vault.lean', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 async function post(route, value) {
   const response = await fetch(base + route, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(value)});
@@ -21,7 +21,9 @@ for (const id of ['funds', 'drain']) {
   console.log(`${id} JIT: ${report.jit?.outcome}/${report.jit?.error}; ${report.jit?.accounts.map(account => `${account.name}:${account.exists ? account.lamports : 'absent'}`).join(', ')}; error=${report.jitError}`);
   assert.ok(report.agave, report.comparisonError || 'LiteSVM report missing');
   assert.ok(report.jit, report.jitError || 'Lean JIT report missing');
+  assert.ok(report.jitLazy, report.jitLazyError || 'Lean JIT lazy report missing');
   assert.ok(report.threeWay);
+  assert.ok(report.fourWay);
   for (const engine of [report.lean, report.agave]) {
     assert.equal(engine.outcome, id === 'drain' ? 'success' : 'rejected', `${id}: ${engine.engine} outcome`);
     assert.equal(normalizeError(engine.error), id === 'drain' ? null : 'InsufficientFunds', `${id}: ${engine.engine} error`);
@@ -31,6 +33,10 @@ for (const id of ['funds', 'drain']) {
   assert.equal(report.jit.outcome, id === 'drain' ? 'success' : 'rejected');
   assert.equal(report.jit.accounts.find(account => account.name === 'vault')?.lamports, id === 'drain' ? '0' : '10000000');
   assert.equal(report.jit.accounts.find(account => account.name === 'destination')?.lamports, id === 'drain' ? '12000000' : '2000000');
+  assert.equal(report.jitLazy.outcome, report.jit.outcome);
+  assert.equal(report.jitLazy.error, report.jit.error);
+  assert.deepEqual(report.jitLazy.accounts, report.jit.accounts);
+  assert.equal(report.fourWay.pairs.eagerLazy,true);
   if (id === 'drain') {
     assert.equal(report.agave.accounts.find(account => account.name === 'vault')?.exists, false);
     assert.equal(report.comparison?.match, false, 'The account lifecycle difference must be visible');

@@ -11,13 +11,14 @@ use solana_message::Message;
 use solana_signer::Signer;
 use solana_transaction::Transaction;
 
-#[derive(Deserialize)] struct Request { binary:String, instruction:String, accounts:Vec<String> }
+#[derive(Deserialize)] struct Request { binary:String, instruction:String, accounts:Vec<String>, mode:Option<String> }
 fn address(s:&str,program:Address)->Address {match s {"program"=>program,"system"=>Address::default(),_=>Address::from_str(s).unwrap_or_else(|_|Address::new_from_array(Sha256::digest(s.as_bytes()).into()))}}
 fn run()->Result<(),Box<dyn std::error::Error>> {
  if std::env::args().any(|x|x=="--version") {println!("lean-lab-jit 0.1.0 / lean-svm-jit b79f99d / {}",if cfg!(all(target_arch="x86_64",unix)){"native x86-64 JIT"}else{"x86-64 byte executor"});return Ok(());}
  let mut input=String::new();io::stdin().read_to_string(&mut input)?;let req:Request=serde_json::from_str(&input)?;
  let program=Address::new_from_array(Sha256::digest(b"program-under-test").into());
- let mut svm=LiteSVM::new().with_jit_mode(JitMode::Eager);let payer=Keypair::new();svm.airdrop(&payer.pubkey(),1_000_000_000).map_err(|e|format!("Fee payer setup failed: {:?}",e.err))?;
+ let (mode,jit_mode)=match req.mode.as_deref().unwrap_or("eager") {"eager"=>("eager",JitMode::Eager),"lazy"=>("lazy",JitMode::OnTheFly),_=>return Err("JIT mode must be eager or lazy".into())};
+ let mut svm=LiteSVM::new().with_jit_mode(jit_mode);let payer=Keypair::new();svm.airdrop(&payer.pubkey(),1_000_000_000).map_err(|e|format!("Fee payer setup failed: {:?}",e.err))?;
  svm.add_program(program,&std::fs::read(&req.binary)?).map_err(|e|format!("JIT program load failed: {e:?}"))?;
  let mut originals=BTreeMap::new();let mut order=vec![];let mut metas=vec![];
  for spec in &req.accounts {
@@ -35,6 +36,6 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
  }).collect();
  // Keep full runtime logs for diagnosis; compare program-generated logs separately.
  let program_logs:Vec<_>=meta.logs.iter().filter_map(|s|s.strip_prefix("Program log: ")).collect();
- println!("{}",json!({"engine":"lean-svm-jit","version":"b79f99d","mode":"eager","executionBackend":if cfg!(all(target_arch="x86_64",unix)){"native-x86-64"}else{"x86-64-byte-executor"},"outcome":if ok{"success"}else{"rejected"},"error":error,"computeUnits":meta.compute_units_consumed,"logs":program_logs,"runtimeLogs":meta.logs,"accounts":accounts,"scope":"single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison"}));Ok(())
+ println!("{}",json!({"engine":"lean-svm-jit","version":"b79f99d","mode":mode,"executionBackend":if cfg!(all(target_arch="x86_64",unix)){"native-x86-64"}else{"x86-64-byte-executor"},"outcome":if ok{"success"}else{"rejected"},"error":error,"computeUnits":meta.compute_units_consumed,"logs":program_logs,"runtimeLogs":meta.logs,"accounts":accounts,"scope":"single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison"}));Ok(())
 }
 fn main(){if let Err(e)=run(){eprintln!("{e}");std::process::exit(2);}}

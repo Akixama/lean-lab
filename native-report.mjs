@@ -26,3 +26,8 @@ export function compareThreeReports(lean,litesvm,jit){
   const checks=leanLite.checks.map((check,i)=>({field:check.field,lean:check.lean,litesvm:check.agave,jit:leanJit.checks[i].agave,match:check.match&&leanJit.checks[i].match}));
   return {match:checks.every(check=>check.match),checks,pairs:{leanLite:leanLite.match,leanJit:leanJit.match,liteJit:liteJit.match},computeUnits:{lean:lean.computeUnits,litesvm:litesvm.computeUnits,jit:jit.computeUnits},scope:'Same compiled binary, instruction and supplied accounts. Compares outcome, normalized error, program logs, account existence, balances, data and owners; compute units are shown separately. Transaction fees and consensus are outside scope.'};
 }
+export function compareFourReports(lean,litesvm,eager,lazy){
+  const base=compareThreeReports(lean,litesvm,eager),leanLazy=compareReports(lean,lazy),liteLazy=compareReports(litesvm,lazy),eagerLazy=compareReports(eager,lazy);
+  const checks=base.checks.map((check,i)=>({...check,eager:check.jit,lazy:leanLazy.checks[i].agave,match:check.match&&leanLazy.checks[i].match}));
+  return {match:checks.every(check=>check.match),checks,pairs:{...base.pairs,leanLazy:leanLazy.match,liteLazy:liteLazy.match,eagerLazy:eagerLazy.match},computeUnits:{lean:lean.computeUnits,litesvm:litesvm.computeUnits,eager:eager.computeUnits,lazy:lazy.computeUnits},scope:'Same compiled binary, instruction and supplied accounts across leansol, LiteSVM, lean-svm-jit eager and lean-svm-jit lazy. Compares outcome, normalized error, program logs and account state. Compute units are reported separately; transaction fees and consensus are outside scope.'};
+}
