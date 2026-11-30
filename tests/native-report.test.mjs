@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseLean,compareReports} from '../native-report.mjs';
+import {parseLean,compareReports,compareThreeReports} from '../native-report.mjs';
 test('Parses exact UInt64 account values and empty data',()=>{
  const r=parseLean({stdout:'result    success\nunits     1,234 of 200,000\nlog       hello\nlab-account vault 18446744073709551615 - owner\n'});
  assert.equal(r.accounts[0].lamports,'18446744073709551615');assert.equal(r.accounts[0].data,'');assert.equal(r.computeUnits,1234);assert.deepEqual(r.logs,['hello']);
@@ -13,3 +13,11 @@ test('Compares state, normalizes errors, and keeps CU separate',()=>{
  assert.equal(compareReports(a,{...b,logs:['different']}).match,false);
 });
 test('A missing execution report cannot be mistaken for success',()=>assert.throws(()=>parseLean({stdout:'usage: leansol'})));
+test('Three-engine comparison exposes a missing account',()=>{
+ const account={name:'vault',exists:true,lamports:'0',data:'ff',owner:'program'};
+ const common={outcome:'success',error:null,logs:[],computeUnits:10};
+ const lean={...common,accounts:[account]},jit={...common,accounts:[account]},litesvm={...common,accounts:[{name:'vault',exists:false,lamports:null,data:null,owner:null}]};
+ const result=compareThreeReports(lean,litesvm,jit);
+ assert.deepEqual(result.pairs,{leanLite:false,leanJit:true,liteJit:false});
+ assert.equal(result.checks.find(check=>check.field==='vault.exists')?.match,false);
+});

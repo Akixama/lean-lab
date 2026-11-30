@@ -171,6 +171,20 @@ select:focus,input[type=text]:focus{border-color:#9bdbad}
 .page-heading #export-button{margin-top:20px}
 .hero-visual{grid-row:1;height:260px}
 .hero-source{top:4px}.hero-runtime{top:104px}.hero-runtime .dial{width:78px;height:78px}.hero-runtime .dial-core{width:42px;height:42px;font-size:20px}.hero-runtime .dial:before{inset:7px}.hero-runtime .dial:after{inset:-5px}.hero-converge{bottom:3px}.hero-caption{display:none}
+
+/* Three independent execution paths from the same compiled binary. */
+.rail-track{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rail-track[data-phase=build] .rail-progress{width:16%}.rail-track[data-phase=lean] .rail-progress{width:33%}.rail-track[data-phase=agave] .rail-progress{width:50%}.rail-track[data-phase=jit] .rail-progress{width:67%}.rail-track[data-phase=compare] .rail-progress{width:88%}
+.hero-runtime{top:152px;width:112px}.hero-runtime-lean{left:0}.hero-runtime-jit{left:50%;transform:translateX(-50%)}.hero-runtime-agave{right:0}
+.hero-runtime .dial{width:78px;height:78px}.hero-runtime .dial-core{width:42px;height:42px;font-size:20px}
+.hero-runtime-jit .dial{animation-direction:reverse}.hero-runtime-jit .dial-core{background:#302a1e;border-color:#a99c67;color:#f1dfa1}
+.center-wire{animation-delay:-.75s}
+.hero-visual[data-state=jit] .hero-runtime-jit{filter:drop-shadow(0 0 15px rgba(224,202,132,.55))}
+.hero-visual[data-state=jit] .hero-runtime-jit .dial{animation-duration:4s}
+.compare-grid.has-jit{grid-template-columns:repeat(3,minmax(0,1fr))}
+.results-content .runtime-card:nth-child(3){animation-delay:.2s}
+@media(max-width:1100px){.compare-grid.has-jit{grid-template-columns:1fr}}
+@media(max-width:680px){.hero-runtime{top:124px;width:94px}.hero-runtime-lean{left:0}.hero-runtime-jit{left:50%}.hero-runtime-agave{right:0}.hero-runtime .dial{width:60px;height:60px}.hero-runtime .dial-core{width:34px;height:34px;font-size:16px}.hero-runtime strong{font-size:10px}.hero-runtime small{font-size:8px;max-width:94px;overflow:hidden;text-overflow:ellipsis}.rail-track span{font-size:8px}.rail-track span b{width:18px;height:18px;font-size:9px}}
 .execution-rail{display:none}
 .project-bar{padding:14px 18px}.project-name h2:before{content:'1. ';color:#94cba2}.project-name p{font-size:12px}
 .workbench{grid-template-columns:minmax(0,1fr) minmax(290px,330px)}

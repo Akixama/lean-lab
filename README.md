@@ -4,19 +4,19 @@ A localhost workbench for editing, compiling and comparing Lean Solana programs.
 
 ## Web preview
 
-`npm run build:web` creates `web/` for static hosting on Vercel. It lets visitors inspect the bundled Counter and Vault source, change scenario inputs, run the browser reference model, review theorem descriptions and browse upstream commits. The hosted page labels these results as a reference model. Native Lean compilation, theorem auditing and the leansol/LiteSVM comparison require the local workbench below and are not claimed by the web preview.
+`npm run build:web` creates `web/` for static hosting on Vercel. It lets visitors inspect the bundled Counter and Vault source, change scenario inputs, run the browser reference model, review theorem descriptions and browse upstream commits. The hosted page labels these results as a reference model. Native Lean compilation, theorem auditing and runtime comparison require the local workbench below and are not claimed by the web preview.
 
 ## Start
 
 On Windows, `./Start-LeanLab.ps1` starts the app in the background. Alternatively, run `npm start` in this directory, then open http://127.0.0.1:4317. Node.js 20 or newer is required. The web server has no npm dependencies and binds to localhost only.
 
-This workstation uses `toolchain.local.json` for its installed tools. Lean and leansol run inside the isolated **LeanLab** WSL distribution. The LiteSVM adapter runs on Windows. Existing WSL distributions are unchanged.
+This workstation uses `toolchain.local.json` for its installed tools. Lean and leansol run inside the isolated **LeanLab** WSL distribution. The LiteSVM and lean-svm-jit adapters run on Windows. Existing WSL distributions are unchanged.
 
 ## Use
 
 1. Choose Counter or Vault and a scenario.
-2. Keep **Native · Lean + LiteSVM** selected and click **Build & run**. The app compiles the current source if needed, then executes the same binary and instruction independently in both runtimes.
-3. Inspect state changes and runtime comparison. Rejected executions are recorded too. Equal results in one scenario are not a proof that two runtimes are equivalent.
+2. Keep **Native · 3 engines** selected and click **Build & run**. The app compiles the current source if needed, then executes the same binary and instruction independently in leansol, LiteSVM and lean-svm-jit when the runners are connected.
+3. Inspect state changes and runtime comparison. Rejected executions are recorded too. Equal results in one scenario are not a proof that the engines are equivalent.
 4. Open **Build output** for compiler diagnostics, IR, assembly, binary SHA-256, theorem axiom audit, and a downloadable `.so` file.
 5. Export a report or revisit saved scenarios in Run history. Drafts and the last 50 reports are stored in this browser.
 
@@ -28,11 +28,11 @@ The alternative **Reference model** uses exact JavaScript BigInt arithmetic to e
 
 ## What is compared
 
-The adapter compares outcome, normalized program error, program logs, and each supplied account's existence, lamports, full data bytes and owner. Both engines receive the same sBPF binary, account aliases, signer/writable flags and instruction bytes. SHA-256 hashes identify the source and binary.
+The adapters compare outcome, normalized program error, program logs, and each supplied account's existence, lamports, full data bytes and owner. All connected engines receive the same sBPF binary, account aliases, signer/writable flags and instruction bytes. SHA-256 hashes identify the source and binary.
 
-An exact-balance vault withdrawal is a useful boundary case. With 10,000,000 lamports in the vault and 2,000,000 at the destination, withdrawing exactly 10,000,000 succeeds in both engines and leaves the destination at 12,000,000. The single-instruction leansol runner reports a zero-lamport vault with its original data and owner; LiteSVM reports that account as absent after the transaction. Lean Lab shows this as a state difference. Withdrawing 10,000,001 instead is rejected by both engines, and both preserve the initial balances. `node tests/vault-boundary.mjs` reproduces these results against a running local server.
+An exact-balance vault withdrawal is a useful boundary case. With 10,000,000 lamports in the vault and 2,000,000 at the destination, withdrawing exactly 10,000,000 succeeds in all three engines and leaves the destination at 12,000,000. The single-instruction leansol runner and lean-svm-jit report a zero-lamport vault with its original data and owner; LiteSVM reports that account as absent after the transaction. Lean Lab shows this as a state difference. Withdrawing 10,000,001 instead is rejected by all three, and all preserve the initial balances. The JIT engine returns a different raw error code for rejected examples, which is shown rather than silently equated with Lean/LiteSVM errors. `node tests/vault-boundary.mjs` reproduces these results against a running local server.
 
-Measured compute units are displayed independently rather than included in agreement. LiteSVM includes Agave's transaction/runtime checks; leansol's runner processes a single instruction. Fees, the separate LiteSVM fee payer, signature cryptography, consensus, networking and RPC are outside the comparison. Signature verification is disabled in the test adapter to exercise supplied signer flags without wallets. No transactions are sent to a network.
+Measured compute units are displayed independently rather than included in agreement. LiteSVM includes Agave's transaction/runtime checks; leansol's runner processes a single instruction. The JIT adapter uses the pinned lean-svm-jit SVM transaction engine in eager mode. On Windows, the repo executes emitted x86-64 bytes through its software executor; the hardware JIT path requires x86-64 Unix. Fees, separate fee payers, signature cryptography, consensus, networking and RPC are outside the comparison. Signature verification is disabled in the test adapters to exercise supplied signer flags without wallets. No transactions are sent to a network.
 
 A build checks the submitted Lean module. The axiom audit runs Lean's `#print axioms` on top-level theorems found in the example namespace. Read the exact theorem statement and assumptions: compilation is not evidence that all desired properties are proved, and dependencies may include axioms. The audit is scoped to those reported theorems, not every declaration in the environment.
 
@@ -45,9 +45,10 @@ A build checks the submitted Lean module. The axiom audit runs Lean's `#print ax
 - `LEAN_SVM_ROOT`: compiler repository on the server filesystem.
 - `LEANSOL_BIN`: the patched leansol executable (Linux path when using WSL).
 - `LEAN_LAB_AGAVE_RUNNER`: the independent adapter executable on the server host.
+- `LEAN_LAB_JIT_RUNNER`: optional lean-svm-jit adapter executable; defaults to `native/target/release/lean-lab-jit[.exe]`.
 - `PORT`: localhost port, default 4317.
 
-Lean version: **4.36.0**. Compiler checkout: `0b534f9df7dbb53c39579a1c89f827b26ae20e42`. Runtime checkout: `323f9db1818cc2d129eab41e9fc7151eed3f4170`. LiteSVM: **0.18.2**, with Cargo.lock pinning transitive dependencies. Build the adapter using `cargo +1.97.1 build --release --locked --manifest-path native/Cargo.toml`.
+Lean version: **4.36.0**. Compiler checkout: `0b534f9df7dbb53c39579a1c89f827b26ae20e42`. Runtime checkout: `323f9db1818cc2d129eab41e9fc7151eed3f4170`. LiteSVM: **0.18.2**. lean-svm-jit is pinned to `b79f99d70fb4cae7ef5e65d4f244b7387f384a52`; Cargo.lock pins its transitive dependencies. Build both adapters using `cargo +1.97.1 build --release --locked --manifest-path native/Cargo.toml`.
 
 The runtime checkout has the small `native/leansol-report.patch` applied: it emits full account ownership/state for comparison and correctly accepts UInt64 inputs through 18446744073709551615. Apply that patch to the pinned runtime checkout, then run its standard `make` build on Linux x86-64. The patch does not change VM execution semantics.
 
@@ -59,11 +60,11 @@ Lean elaboration can execute code. Use this local app with source you trust: com
 
 `npm test` runs reference-model and report-comparison tests. `node tests/native-integration.mjs` exercises the running server with actual compilation, all bundled presets, an edited-source execution, stale-build rejection and a compiler failure. It writes a local, untracked `validation.json` containing the native reports, including any actual runtime differences.
 
-Verified on this workstation: 11 unit tests; 11 bundled native scenarios plus an edited-source scenario, with matching compared fields except for the documented exact-balance account lifecycle difference; stale-source rejection; invalid-source diagnostics; binary-download hash; and desktop/phone layout checks. The full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
+Verified on this workstation: 12 unit tests; 11 bundled native scenarios plus an edited-source scenario. The two original engines match on compared fields except for the documented exact-balance account lifecycle difference. The JIT engine matches leansol on outcome, program logs and supplied account state for the bundled scenarios; its raw error values differ on rejected executions. Stale-source rejection, invalid-source diagnostics, binary-download hash, and desktop/phone layout checks were also exercised. Full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
 
-## Possible third engine
+## Third engine
 
-[`aeyakovenko/lean-svm-jit`](https://github.com/aeyakovenko/lean-svm-jit) is a separate sBPF-to-x86-64 JIT and LiteSVM-compatible runtime. It is not integrated into Lean Lab or part of the comparisons above. A future adapter could run the same compiled binary and scenarios through it, preserving per-engine outcomes, account existence and compute units as separate evidence.
+[`aeyakovenko/lean-svm-jit`](https://github.com/aeyakovenko/lean-svm-jit) is a separate sBPF-to-x86-64 JIT and LiteSVM-compatible runtime. Lean Lab now calls its pinned Rust SVM engine through `native/src/bin/lean-lab-jit.rs`. Its proof claims belong to the upstream repo; this integration does not independently check them or establish engine equivalence.
 
 ## Attribution
 
@@ -77,5 +78,5 @@ Visual polish follows the [unslop skill by Damir Sokolovsky](https://x.com/heyda
 The dark interface and execution motion were designed after studying Noxmint and Salvo as visual references. The execution rail reflects actual build and runtime states; reduced-motion preferences disable entrance and transition animation.
 
 
-The signature illustration is an original diagram of the local execution path: one Lean source, one binary, two runtimes, and a field comparison. Its statuses and compute units update from actual runs. Counter and Vault result visuals use measured post-state; they are not decorative sample data.
+The signature illustration is an original diagram of the local execution path: one Lean source, one binary, up to three runtimes, and a field comparison. Its statuses and compute units update from actual runs. Counter and Vault result visuals use measured post-state; they are not decorative sample data.
 

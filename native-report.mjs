@@ -21,3 +21,8 @@ export function compareReports(lean,agave){
   for(const name of names){const a=lean.accounts.find(x=>x.name===name),b=agave.accounts.find(x=>x.name===name);add(name+'.exists',a?.exists??Boolean(a),b?.exists??Boolean(b));for(const field of ['lamports','data','owner'])add(name+'.'+field,a?.[field]??null,b?.[field]??null);}
   return {match:checks.every(c=>c.match),checks,computeUnits:{lean:lean.computeUnits,agave:agave.computeUnits},scope:'Same binary and instruction, supplied accounts and signer flags. Compares outcome, error, program logs, balances, data and owners. Compute units are reported separately; transaction fees and consensus are outside scope.'};
 }
+export function compareThreeReports(lean,litesvm,jit){
+  const leanLite=compareReports(lean,litesvm),leanJit=compareReports(lean,jit),liteJit=compareReports(litesvm,jit);
+  const checks=leanLite.checks.map((check,i)=>({field:check.field,lean:check.lean,litesvm:check.agave,jit:leanJit.checks[i].agave,match:check.match&&leanJit.checks[i].match}));
+  return {match:checks.every(check=>check.match),checks,pairs:{leanLite:leanLite.match,leanJit:leanJit.match,liteJit:liteJit.match},computeUnits:{lean:lean.computeUnits,litesvm:litesvm.computeUnits,jit:jit.computeUnits},scope:'Same compiled binary, instruction and supplied accounts. Compares outcome, normalized error, program logs, account existence, balances, data and owners; compute units are shown separately. Transaction fees and consensus are outside scope.'};
+}

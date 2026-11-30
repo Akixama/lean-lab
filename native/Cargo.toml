@@ -5,6 +5,7 @@ edition = "2021"
 
 [dependencies]
 litesvm = "=0.18.2"
+lean-svm-jit = { git = "https://github.com/aeyakovenko/lean-svm-jit", rev = "b79f99d70fb4cae7ef5e65d4f244b7387f384a52" }
 sha2 = "0.10.9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -5,11 +5,12 @@ import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {simulate,hex64} from './public/model.mjs';
-import {parseLean,compareReports} from './native-report.mjs';
+import {parseLean,compareReports,compareThreeReports} from './native-report.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),pub=path.join(root,'public');
 const port=Number(process.env.PORT||4317),repo=process.env.LEAN_SVM_ROOT||path.resolve(root,'../../work/lean-svm');
 let config={};try{config=JSON.parse(await readFile(path.join(root,'toolchain.local.json'),'utf8'));}catch{}
 const lake=process.env.LEAN_LAKE||config.lake||'lake',leansol=process.env.LEANSOL_BIN||config.leansol,agave=process.env.LEAN_LAB_AGAVE_RUNNER||config.agave;
+const jit=process.env.LEAN_LAB_JIT_RUNNER||config.jit||path.join(root,'native','target','release',process.platform==='win32'?'lean-lab-jit.exe':'lean-lab-jit');
 const distro=process.env.LEAN_LAB_WSL||config.wsl;
 const linuxPath=p=>p.replace(/^([A-Za-z]):[\\/]/,(_,drive)=>'/mnt/'+drive.toLowerCase()+'/').replaceAll('\\','/');
 const builds=new Map();let building=false;
@@ -23,8 +24,8 @@ const server=http.createServer(async(req,res)=>{try{
   if(req.headers.origin&&!['http://localhost:'+port,'http://127.0.0.1:'+port].includes(req.headers.origin))return send(res,403,{error:'Cross-origin requests are not allowed'});
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/api/status'){
-    const [compiler,runtime,comparison]=await Promise.all([available(lake),available(leansol),available(agave)]);
-    return send(res,200,{compiler,runtime,comparison,repo,platform:process.platform,toolchain:'Lean 4.36.0',detail:compiler?'Lean compiler detected. Build an example to verify the project.':'Lean is not installed. Reference scenarios are available; native builds require Lean 4.36.0.',runtimeDetail:runtime?'leansol is connected through the local Linux environment.':'The Lean runtime is not available. Check the local toolchain configuration.'});
+    const [compiler,runtime,comparison,jitReady]=await Promise.all([available(lake),available(leansol),available(agave),available(jit)]);
+    return send(res,200,{compiler,runtime,comparison,jit:jitReady,repo,platform:process.platform,toolchain:'Lean 4.36.0',detail:compiler?'Lean compiler detected. Build an example to verify the project.':'Lean is not installed. Reference scenarios are available; native builds require Lean 4.36.0.',runtimeDetail:runtime?'leansol is connected through the local Linux environment.':'The Lean runtime is not available. Check the local toolchain configuration.'});
   }
   if(req.method==='POST'&&url.pathname==='/api/build'){
     const b=await body(req);if(!['Counter','Vault'].includes(b.program)||typeof b.source!=='string')return send(res,400,{error:'Invalid source or program'});
@@ -58,10 +59,12 @@ const server=http.createServer(async(req,res)=>{try{
     let accounts=build.program==='Counter'?[`counter:${s.owner?'program':'system'}:1000000:${hex64(s.value)}:${flags(s.signer,s.writable)}`]:[`authority:system:1000000::${flags(s.signer,false)}`,`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.writable)}`,s.alias?`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.destWritable)}`:`destination:system:${s.destination}::${flags(false,s.destWritable)}`];
     const args=['run',build.binary,'--data',modeled.instruction,'--full'];accounts.forEach(x=>args.push('--account',x));const run=await command(leansol,args,{cwd:root,timeout:30000});
     if(run.error)return send(res,503,{error:run.error});
-    const lean=parseLean(run);let comparison=null,agaveReport=null,comparisonError=null;
+    const lean=parseLean(run);let comparison=null,agaveReport=null,comparisonError=null,jitReport=null,jitError=null,threeWay=null;
     if(agave){const other=await command(agave,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts}),timeout:30000});
       try{if(other.code!==0)throw Error(other.error||other.stderr||'Comparison runner failed');agaveReport=JSON.parse(other.stdout);comparison=compareReports(lean,agaveReport);}catch(e){comparisonError=e.message;}}
-    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,lean,agave:agaveReport,comparison,comparisonError,timestamp:new Date().toISOString()});
+    if(await available(jit)){const other=await command(jit,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts}),timeout:30000});
+      try{if(other.code!==0)throw Error(other.error||other.stderr||'JIT runner failed');jitReport=JSON.parse(other.stdout);if(agaveReport)threeWay=compareThreeReports(lean,agaveReport,jitReport);}catch(e){jitError=e.message;}}
+    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,lean,agave:agaveReport,jit:jitReport,comparison,comparisonError,threeWay,jitError,timestamp:new Date().toISOString()});
   }
   if(req.method!=='GET')return send(res,404,{error:'Not found'});
   const rel=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(pub,'.'+rel);if(!file.startsWith(pub+path.sep))return send(res,403,{error:'Forbidden'});

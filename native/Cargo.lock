@@ -1398,6 +1398,7 @@ name = "lean-lab-agave"
 version = "0.1.0"
 dependencies = [
  "hex",
+ "lean-svm-jit",
  "litesvm",
  "serde",
  "serde_json",
@@ -1406,6 +1407,20 @@ dependencies = [
  "solana-address 2.7.0",
  "solana-instruction 3.5.1",
  "solana-keypair",
+ "solana-message",
+ "solana-signer",
+ "solana-transaction",
+]
+
+[[package]]
+name = "lean-svm-jit"
+version = "0.1.0"
+source = "git+https://github.com/aeyakovenko/lean-svm-jit?rev=b79f99d70fb4cae7ef5e65d4f244b7387f384a52#b79f99d70fb4cae7ef5e65d4f244b7387f384a52"
+dependencies = [
+ "solana-account",
+ "solana-address 2.7.0",
+ "solana-clock 3.2.1",
+ "solana-instruction 3.5.1",
  "solana-message",
  "solana-signer",
  "solana-transaction",
