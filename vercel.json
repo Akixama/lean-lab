@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node build-web.mjs",
+  "outputDirectory": "web",
+  "framework": null,
+  "cleanUrls": true
+}

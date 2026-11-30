@@ -1,0 +1,31 @@
+diff --git a/client/RunProgram.lean b/client/RunProgram.lean
+index baecccc..202ce12 100644
+--- a/client/RunProgram.lean
++++ b/client/RunProgram.lean
+@@ -65,13 +65,16 @@ def isHex (s : String) : Bool := Id.run do
+ /-- A decimal number that fits in 64 bits, or `none`. -/
+ def number (s : String) : Option UInt64 := Id.run do
+   let b := s.toUTF8
+-  if b.size == 0 || b.size > 19 then
++  if b.size == 0 || b.size > 20 then
+     return none
+   let mut v : UInt64 := 0
+   for c in b do
+     if c < 48 || c > 57 then
+       return none
+-    v := v * 10 + (c - 48).toUInt64
++    let digit := (c - 48).toUInt64
++    if v > 1844674407370955161 || (v == 1844674407370955161 && digit > 5) then
++      return none
++    v := v * 10 + digit
+   return some v
+ 
+ def fail (msg : String) : IO Unit := do
+@@ -217,6 +220,7 @@ def main : IO Unit := do
+     if h2 : !(Sbpf.isRepeat metas k) ∧ j < before.size ∧ j < st.accounts.size ∧ k < names.size then
+       let was := before[j]'(by omega)
+       let now := st.accounts[j]'(by omega)
++      IO.println s!"lab-account {(names[k]'(by omega))} {now.lamports} {if now.data.size == 0 then "-" else Hex.encode now.data} {Base58.encode now.owner}"
+       if !now.executable then
+         let changed := now.lamports != was.lamports || now.data != was.data || now.owner != was.owner
+         IO.println s!"account   {Fmt.padRight (names[k]'(by omega)) 12} lamports {Fmt.padLeft (Fmt.thousands now.lamports) 14}   data {if full then Hex.encode now.data else preview now.data}{if changed then "   (changed)" else ""}"

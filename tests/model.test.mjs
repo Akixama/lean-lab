@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulate,defaults,scenario,MAX,hex64} from '../public/model.mjs';
+test('Counter increments and encodes instruction',()=>{const r=simulate('Counter',defaults.Counter);assert.equal(r.changes[0].after,'1000');assert.equal(r.instruction,'01');assert.equal(r.computeUnits,null);});
+test('Counter overflow leaves state unchanged',()=>{const r=simulate('Counter',scenario('Counter','overflow'));assert.equal(r.error,'arithmeticOverflow');assert.equal(r.changes[0].before,r.changes[0].after);});
+test('Owner and signature failures are enforced',()=>{assert.equal(simulate('Counter',scenario('Counter','owner')).error,'illegalOwner');assert.equal(simulate('Counter',scenario('Counter','reset')).error,'missingRequiredSignature');});
+test('Vault conserves the total for successful transfers',()=>{for(const amount of ['0','1','3500000','10000000']){const r=simulate('Vault',{...defaults.Vault,amount});assert.equal(r.outcome,'success');assert.equal(r.changes.reduce((n,c)=>n+BigInt(c.after),0n),12000000n);}});
+test('Vault failure scenarios preserve balances',()=>{for(const id of ['funds','signer','alias','overflow']){const r=simulate('Vault',scenario('Vault',id));assert.equal(r.outcome,'rejected');for(const c of r.changes)assert.equal(c.before,c.after);}});
+test('Input parsing is exact beyond JavaScript safe integer',()=>{assert.equal(hex64(MAX),'ffffffffffffffff');assert.throws(()=>simulate('Counter',{...defaults.Counter,value:'1.2'}));assert.throws(()=>simulate('Vault',{...defaults.Vault,amount:'-1'}));assert.throws(()=>simulate('Counter',{...defaults.Counter,value:(MAX+1n).toString()}));});
+test('Signed reset succeeds at UInt64 maximum',()=>{const r=simulate('Counter',{...defaults.Counter,value:MAX.toString(),operation:'reset',signer:true});assert.equal(r.outcome,'success');assert.equal(r.changes[0].after,'0');});
