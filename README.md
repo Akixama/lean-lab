@@ -28,7 +28,9 @@ The alternative **Reference model** uses exact JavaScript BigInt arithmetic to e
 
 ## What is compared
 
-The adapter compares outcome, normalized program error, program logs, and each supplied account's lamports, full data bytes and owner. Both engines receive the same sBPF binary, account aliases, signer/writable flags and instruction bytes. SHA-256 hashes identify the source and binary.
+The adapter compares outcome, normalized program error, program logs, and each supplied account's existence, lamports, full data bytes and owner. Both engines receive the same sBPF binary, account aliases, signer/writable flags and instruction bytes. SHA-256 hashes identify the source and binary.
+
+An exact-balance vault withdrawal is a useful boundary case. With 10,000,000 lamports in the vault and 2,000,000 at the destination, withdrawing exactly 10,000,000 succeeds in both engines and leaves the destination at 12,000,000. The single-instruction leansol runner reports a zero-lamport vault with its original data and owner; LiteSVM reports that account as absent after the transaction. Lean Lab shows this as a state difference. Withdrawing 10,000,001 instead is rejected by both engines, and both preserve the initial balances. `node tests/vault-boundary.mjs` reproduces these results against a running local server.
 
 Measured compute units are displayed independently rather than included in agreement. LiteSVM includes Agave's transaction/runtime checks; leansol's runner processes a single instruction. Fees, the separate LiteSVM fee payer, signature cryptography, consensus, networking and RPC are outside the comparison. Signature verification is disabled in the test adapter to exercise supplied signer flags without wallets. No transactions are sent to a network.
 
@@ -57,7 +59,11 @@ Lean elaboration can execute code. Use this local app with source you trust: com
 
 `npm test` runs reference-model and report-comparison tests. `node tests/native-integration.mjs` exercises the running server with actual compilation, all bundled presets, an edited-source execution, stale-build rejection and a compiler failure. It writes a local, untracked `validation.json` containing the native reports, including any actual runtime differences.
 
-Verified on this workstation: 10 unit tests; 10 bundled native scenarios plus an edited-source scenario, all with matching compared fields; stale-source rejection; invalid-source diagnostics; binary-download hash; and desktop/phone layout checks. The full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
+Verified on this workstation: 11 unit tests; 11 bundled native scenarios plus an edited-source scenario, with matching compared fields except for the documented exact-balance account lifecycle difference; stale-source rejection; invalid-source diagnostics; binary-download hash; and desktop/phone layout checks. The full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
+
+## Possible third engine
+
+[`aeyakovenko/lean-svm-jit`](https://github.com/aeyakovenko/lean-svm-jit) is a separate sBPF-to-x86-64 JIT and LiteSVM-compatible runtime. It is not integrated into Lean Lab or part of the comparisons above. A future adapter could run the same compiled binary and scenarios through it, preserving per-engine outcomes, account existence and compute units as separate evidence.
 
 ## Attribution
 

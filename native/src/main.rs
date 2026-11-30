@@ -29,7 +29,10 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
  let ix=Instruction{program_id:program,accounts:metas,data:hex::decode(&req.instruction)?};
  let mut message=Message::new(&[ix],Some(&payer.pubkey()));message.recent_blockhash=svm.latest_blockhash();let tx=Transaction::new_unsigned(message);
  let result=svm.send_transaction(tx);let (ok,error,meta)=match result{Ok(m)=>(true,None,m),Err(e)=>(false,Some(format!("{:?}",e.err)),e.meta)};
- let accounts:Vec<_>=order.iter().map(|(name,key)|{let a=svm.get_account(key).unwrap_or_else(||originals[key].clone());json!({"name":name,"lamports":a.lamports.to_string(),"data":hex::encode(a.data),"owner":a.owner.to_string()})}).collect();
+ let accounts:Vec<_>=order.iter().map(|(name,key)|match svm.get_account(key){
+  Some(a)=>json!({"name":name,"exists":true,"lamports":a.lamports.to_string(),"data":hex::encode(a.data),"owner":a.owner.to_string()}),
+  None=>json!({"name":name,"exists":false,"lamports":null,"data":null,"owner":null}),
+ }).collect();
  // Keep full runtime logs for diagnosis; compare program-generated logs separately.
  let program_logs:Vec<_>=meta.logs.iter().filter_map(|s|s.strip_prefix("Program log: ")).collect();
  println!("{}",json!({"engine":"litesvm","version":"0.18.2","outcome":if ok{"success"}else{"rejected"},"error":error,"computeUnits":meta.compute_units_consumed,"logs":program_logs,"runtimeLogs":meta.logs,"accounts":accounts,"scope":"single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison"}));Ok(())

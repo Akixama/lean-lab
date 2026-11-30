@@ -10,7 +10,7 @@ export const defaults = {
 };
 export const presets = {
   Counter:[['increment','Increment counter',{}],['overflow','Overflow boundary',{value:MAX.toString()}],['owner','Wrong owner',{owner:false}],['reset','Reset without signature',{operation:'reset',signer:false}],['readonly','Read-only account',{writable:false}]],
-  Vault:[['transfer','Transfer lamports',{}],['funds','Insufficient funds',{amount:'12000000'}],['signer','Missing signature',{signer:false}],['alias','Aliased destination',{alias:true}],['overflow','Destination overflow',{destination:MAX.toString()}]]
+  Vault:[['transfer','Transfer lamports',{}],['drain','Withdraw exact balance',{amount:'10000000'}],['funds','One lamport over balance',{amount:'10000001'}],['signer','Missing signature',{signer:false}],['alias','Aliased destination',{alias:true}],['overflow','Destination overflow',{destination:MAX.toString()}]]
 };
 export function scenario(program,id){const p=presets[program].find(x=>x[0]===id);if(!p)throw Error('Unknown scenario');return {...defaults[program],...p[2]};}
 export function simulate(program,s){

@@ -10,6 +10,7 @@ for(const program of ['Counter','Vault']){
  for(const [id] of presets[program]){
   const report=await post('/api/native-run',{buildId:build.id,source,scenario:scenario(program,id)});
   assert.ok(report.lean);assert.ok(report.agave,report.comparisonError);assert.ok(report.comparison);
+  assert.equal(report.comparison.match,program==='Vault'&&id==='drain'?false:true,`${program}/${id}: unexpected comparison result`);
   reports.push({program,preset:id,...report});console.log(program+'/'+id+': '+report.lean.outcome+'; '+(report.comparison.match?'agrees':'DIFFERS'));
  }
  if(program==='Counter'){
