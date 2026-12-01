@@ -2,6 +2,7 @@
 // Builds the bundled program on the running local server, runs a differential fuzz campaign
 // (Lean spec, leansol, LiteSVM, lean-svm-jit eager + lazy) and prints each distinct finding.
 import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 
 const base = process.env.LEAN_LAB_BASE || 'http://127.0.0.1:4317';
 const [program = 'Vault', cases = '200', seed] = process.argv.slice(2);
@@ -12,7 +13,11 @@ async function call(route, value) {
   return data;
 }
 
-const source = (await readFile(new URL(`./public/examples/${program}.lean`, import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
+// LEAN_LAB_EXAMPLES points at another lean-svm checkout's Examples/ when fuzzing that revision.
+const examples = process.env.LEAN_LAB_EXAMPLES
+  ? pathToFileURL(process.env.LEAN_LAB_EXAMPLES.replace(/[\\/]?$/, '/'))
+  : new URL('./public/examples/', import.meta.url);
+const source = (await readFile(new URL(`${program}.lean`, examples), 'utf8')).replaceAll('\r\n', '\n');
 const build = await call('/api/build', {program, source});
 console.log(`${program}: ${build.bytes}-byte binary ${build.binaryHash.slice(0, 16)}`);
 const started = await call('/api/fuzz/start', {buildId: build.id, source, cases: Number(cases), seed: seed && Number(seed)});

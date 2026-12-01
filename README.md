@@ -60,7 +60,7 @@ Lean elaboration can execute code. Use this local app with source you trust: com
 
 `npm test` runs reference-model, report-comparison and fuzzer tests. `node tests/native-integration.mjs` exercises the running server with actual compilation, all bundled presets, an edited-source execution, stale-build rejection and a compiler failure. It writes a local, untracked `validation.json` containing the native reports, including any actual runtime differences.
 
-Verified on this workstation: 23 unit tests, including the fuzzer's serializer, error decoding, comparison and classification; 11 bundled native scenarios plus an edited-source scenario. The two original engines match on compared fields except for the documented exact-balance account lifecycle difference. Eager and lazy JIT modes matched on outcome, normalized error, program logs, account state and measured compute units in all 12 runs. Both modes match leansol on outcome, program logs and supplied account state for the bundled scenarios; their raw error values differ on rejected executions. Stale-source rejection, invalid-source diagnostics, binary-download hash, and desktop/phone layout checks were also exercised. Full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
+Verified on this workstation: 24 unit tests, including the fuzzer's serializer, error decoding, comparison and classification; 11 bundled native scenarios plus an edited-source scenario. The two original engines match on compared fields except for the documented exact-balance account lifecycle difference. Eager and lazy JIT modes matched on outcome, normalized error, program logs, account state and measured compute units in all 12 runs. Both modes match leansol on outcome, program logs and supplied account state for the bundled scenarios; their raw error values differ on rejected executions. Stale-source rejection, invalid-source diagnostics, binary-download hash, and desktop/phone layout checks were also exercised. Full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
 
 ## Third engine, two modes
 
@@ -68,7 +68,7 @@ Verified on this workstation: 23 unit tests, including the fuzzer's serializer, 
 
 ## Differential fuzzer
 
-The **Fuzzer** view, or `node fuzz.mjs <Counter|Vault> [cases] [seed]` against a running server, generates account sets and instruction bytes biased toward boundaries: 0, 1, 2^32, 2^63, UInt64 max, exact balances, truncated or extended data, wrong owners, flipped signer/writable flags, missing and duplicated accounts. Each case runs five ways:
+The **Fuzzer** view, or `node fuzz.mjs <Program> [cases] [seed]` against a running server, generates account sets and instruction bytes biased toward boundaries: 0, 1, 2^32, 2^63, UInt64 max, exact balances, truncated or extended data, wrong owners, flipped signer/writable flags, missing and duplicated accounts. Programs: Counter, Vault, CompilerRegression, HashCheck and Amm from lean-svm. Each case runs five ways:
 
 | Engine | What it executes |
 |---|---|
@@ -77,29 +77,53 @@ The **Fuzzer** view, or `node fuzz.mjs <Counter|Vault> [cases] [seed]` against a
 | LiteSVM | The same binary in Agave 4.3.2 |
 | JIT eager / JIT lazy | The same binary in lean-svm-jit, both modes |
 
-`fuzz/abi.mjs` builds the input buffer byte for byte as Agave's aligned serializer does (duplicate markers, merged signer/writable flags, 10 KiB realloc padding), so the Lean spec sees the same bytes the VM sees. The Lean oracle evaluates hundreds of cases per `lake env lean --run` call.
+`fuzz/abi.mjs` builds the input buffer byte for byte as Agave's aligned serializer does (duplicate markers, merged signer/writable flags, 10 KiB realloc padding), so the Lean spec sees the same bytes the VM sees. Account names that are base58 addresses (such as the SPL Token program IDs) are used as-is by every engine. The Lean oracle evaluates hundreds of cases per `lake env lean --run` call.
 
-Outcome, decoded error, program logs and per-account state (exists, lamports, data, owner) are compared across all engines, plus eager-versus-lazy compute units. The Lean model does not roll back writes on failure, so its account state is compared only on success. Every disagreement is described by which engines split on which fields; cases with the same description form one finding, and each new finding is greedily shrunk to a minimal reproducer. Already-understood differences are tagged with an explanation rather than hidden. Campaigns are deterministic for a given seed and are saved in `fuzz-results/`.
+Outcome, decoded error, program logs and per-account state (exists, lamports, data, owner) are compared across all engines, plus eager-versus-lazy compute units. The Lean model does not roll back writes on failure, so its account state is compared only on success. Bytes a program copies from the Clock sysvar are not compared, because each runtime starts with a different default clock. Every disagreement is described by which engines split on which fields; cases with the same description form one finding, and each new finding is greedily shrunk to a minimal reproducer. Already-understood differences are tagged with an explanation rather than hidden. Campaigns are deterministic for a given seed and are saved in `fuzz-results/`.
+
+**Fuzzing another lean-svm revision.** Run a second server against another checkout, for example the latest lean-svm `main` in a git worktree:
+
+```
+PORT=4318 LEAN_SVM_ROOT=/path/to/lean-svm-main LEAN_LAB_RESULTS_DIR=fuzz-results/main node server.mjs
+LEAN_LAB_BASE=http://127.0.0.1:4318 LEAN_LAB_EXAMPLES=/path/to/lean-svm-main/Examples node fuzz.mjs CompilerRegression 800
+```
+
+`LEAN_LAB_CERTIFY=1` builds with `--certify`. The oracle detects model features (such as `callerProgramId` for PDA signer checks) from the checkout, and results record the lean-svm revision.
+
+**Math library.** `node fuzz/math-lib.mjs [cases] [seed]` evaluates `LeanSVM.Math.isqrt64`, `mulDiv64` and `mulDiv64Ceil` in Lean, as programs call them, against exact BigInt arithmetic. Inputs sit at perfect-square boundaries, the 32-bit fast-path cutoff and the 128-bit overflow boundary.
+
+**SPL Token.** The same differential approach, applied to lean-svm-jit's built-in SPL Token program against the real one, found the largest set of runtime bugs. That fuzzer runs in-process in Rust and ships with the fix in [aeyakovenko/lean-svm-jit#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5) (`tests/spl_token_differential.rs`).
 
 ### Findings
 
-First campaigns: Vault, 1,000 cases (seed 2026), and Counter, 500 cases (seed 7). Every case produced a report from all five engines, with no harness errors. Results are in `fuzz-results/vault-2026.json` and `fuzz-results/counter-7.json`.
-
-| Finding | Cases | Engines |
+| Finding | Evidence | Status |
 |---|---|---|
-| lean-svm-jit returns builtin program errors undecoded, e.g. `InsufficientFunds` as `Custom(25769803776)`. Fix: [aeyakovenko/lean-svm-jit#3](https://github.com/aeyakovenko/lean-svm-jit/pull/3) | 778 Vault, 331 Counter | JIT eager and lazy vs all others |
-| lean-svm-jit does not enforce Agave's rent-state transition. A transfer that leaves an account with 1 to 650,239 lamports (below the rent-exempt minimum for an empty account) is rejected by Agave with `InsufficientFundsForRent` and accepted by the JIT. Still present on lean-svm-jit `main` at `3539e8f`. Minimal case: a vault with 7 lamports transfers 6. | 44 Vault | LiteSVM vs JIT eager and lazy |
-| leansol does not merge signer/writable flags when the same account appears twice in an instruction. A Solana message carries one set of flags per key, so a counter passed once writable and once as signer may reset; leansol rejects with `MissingRequiredSignature`. | 4 Counter | leansol vs all others |
+| lean-svm-jit returns builtin program errors undecoded, e.g. `InsufficientFunds` as `Custom(25769803776)` | Most rejected cases in every campaign | Fix: [lean-svm-jit#3](https://github.com/aeyakovenko/lean-svm-jit/pull/3) |
+| lean-svm-jit does not enforce Agave's rent-state transitions. A transfer leaving an account with 1 to 650,239 lamports is rejected by Agave (`InsufficientFundsForRent`) and accepted by the JIT. Minimal case: a vault with 7 lamports transfers 6 | 44 of 1,000 Vault cases; 32 of 600 against lean-svm `main` | Fix: [lean-svm-jit#4](https://github.com/aeyakovenko/lean-svm-jit/pull/4) |
+| lean-svm-jit's built-in SPL Token program accepts what p-token rejects: `MintTo` into another mint's account, `TransferChecked` with the wrong mint, `CloseAccount` bypassing the close authority, burns from frozen accounts. Also stale delegates, wrapped SOL without lamports, and missing Approve/Revoke/Freeze/Thaw | 787 of 3,000 random token cases matched before; 20,000 of 20,000 after | Fix: [lean-svm-jit#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5) |
+| lean-svm-jit loses writes when an instruction names an account twice. `CloseAccount` to the owner who also signs destroyed the rent | SPL Token fuzzer | Fix: [lean-svm-jit#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5) |
+| lean-svm's CPI model ignored PDA signer seeds; all runtimes reject invalid seeds | 18 of 1,500 Amm cases on the pinned checkout | Already fixed upstream as [lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9) |
+| leansol does not merge signer/writable flags when the same account appears twice. A counter passed once writable and once as signer may reset; leansol rejects with `MissingRequiredSignature` | 4 of 500 Counter cases | leansol (MidTermDev runtime) |
 
-In no case did the Lean definition and its compiled binary disagree about the program's own checks and state changes. The Lean spec does not model rent, so it sides with the JIT on the rent finding; that is a runtime policy, not a program-logic difference.
+What held up:
 
-Known differences, labeled in the results: LiteSVM removes accounts left with zero lamports while single-instruction runners keep them, and a generated zero-lamport input account that still has data or a program owner (a state that cannot exist on chain) is loaded by Agave as an empty system account.
+- **Compiler.** In no campaign did a Lean definition and its compiled binary disagree about the program's own checks and state changes. That covers 500 CompilerRegression cases on the pinned checkout and 800 on lean-svm `main` (UInt32 wraparound, division by zero, VRange folding, inline `memset`, multi-register `Option`/`Except`/struct values through outlined helpers and loops), plus 500 HashCheck, 2,500 Counter and Vault, and 2,300 Amm cases.
+- **Compute units.** At the compute-budget boundary leansol, LiteSVM and both JIT modes stop at the same instruction: 19,950 loop iterations complete in 199,994 CUs and 19,951 fail in all four.
+- **Math library.** 300,000 `isqrt64`, `mulDiv64` and `mulDiv64Ceil` cases match exact arithmetic.
 
-Scope: the bundled Counter and Vault programs only. Agreement across engines on generated cases is evidence, not a proof of equivalence. The Lean spec models the program, not runtime policies such as rent, fees or account cleanup, so a disagreement between it and Agave on those policies is expected and labeled.
+Known differences, labeled in the results:
+
+- LiteSVM removes accounts left with zero lamports, while single-instruction runners keep them.
+- A generated zero-lamport input account that still has data or a program owner (a state that cannot exist on chain) is loaded by Agave as an empty system account.
+- The Lean model has no compute meter.
+- Cross-program calls into SPL Token fail differently in each runner once a program's own checks pass, because the harness does not install the callee programs or token accounts.
+- The lean-svm `main` model reports a rejected CPI to the program as a return code, where runtimes abort; all engines still reject.
+
+Scope: the bundled lean-svm examples. Agreement across engines on generated cases is evidence, not a proof of equivalence. The Lean spec models the program, not runtime policies such as rent, fees or account cleanup, so a disagreement between it and Agave on those policies is expected and labeled.
 
 ## Attribution
 
-Counter and Vault originate from [aeyakovenko/lean-svm](https://github.com/aeyakovenko/lean-svm), Apache-2.0; its license is included in `public/examples`. The native Lean runtime is [MidTermDev/lean-Solana-client](https://github.com/MidTermDev/lean-Solana-client), MIT. LiteSVM is an independent Agave-based testing runtime. This project is not affiliated with those authors.
+Counter, Vault and the other bundled examples originate from [aeyakovenko/lean-svm](https://github.com/aeyakovenko/lean-svm), Apache-2.0; its license is included in `public/examples`. The native Lean runtime is [MidTermDev/lean-Solana-client](https://github.com/MidTermDev/lean-Solana-client), MIT. LiteSVM is an independent Agave-based testing runtime. This project is not affiliated with those authors.
 
 Fonts load from Google Fonts with system fallbacks. Scenarios and reports stay in the visitor's browser. No wallet connection or network transaction occurs.
 

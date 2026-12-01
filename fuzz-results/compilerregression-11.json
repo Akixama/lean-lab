@@ -1,0 +1,181 @@
+{
+ "program": "CompilerRegression",
+ "seed": 11,
+ "total": 500,
+ "done": 500,
+ "agreeing": 500,
+ "outcomes": {
+  "success": 421,
+  "InvalidAccountData": 39,
+  "InvalidInstructionData": 25,
+  "IllegalOwner": 15
+ },
+ "coverage": {
+  "lean-spec": 500,
+  "leansol": 500,
+  "litesvm": 500,
+  "jit-eager": 500,
+  "jit-lazy": 500
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec+leansol+litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec+leansol+litesvm"
+    }
+   ],
+   "known": true,
+   "label": "lean-svm-jit reports builtin errors as raw Custom(n << 32)",
+   "ref": "https://github.com/aeyakovenko/lean-svm-jit/pull/3",
+   "count": 79,
+   "example": {
+    "instruction": "9de673f400000080ffffffffffffff7fcf46634e7994d9534b076bb1c8c704125e860200000000000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "9de673f400000080ffffffffffffff7fcf46634e7994d9534b076bb1c8c704125e860200000000000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidAccountData",
+    "leansol": "InvalidAccountData",
+    "litesvm": "InvalidAccountData",
+    "jit-eager": "Custom(17179869184)",
+    "jit-lazy": "Custom(17179869184)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "rawCode": "17179869184",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "computeUnits": 19,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm/build/Lab2f0c7a169c1e4d868187a10fc6bf37bf.so · 2,072 bytes · 217 instructions\nresult    InvalidAccountData\nunits     19 of 200,000\nlab-account out 10000000 3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 19,
+     "engine": "litesvm",
+     "error": "InstructionError(0, InvalidAccountData)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 19 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid account data for instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 19,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "3c4888e93ad708104e4f72300bbaff62857480ddcebbfcdc787c4ae12ab09253ba198f74306567eda8aa945d49bd7ceb73c2116a2290f656eea4b8e692809ab7ebc7b3b8185e35c35e3e1e7517e78ab086083dc6d9c45d4ae02c345547e674763497da4e055168d127ad642bc815f934a29c882afdf92cac851dffbc6558d58d063e463e37b3e70da193adcbc2ec58b2095fd9e549ec19305f6afa46a6ed19085ea5133aba6a8b32127968494c09b09d37b168e4cf891f644785d4175c9a430cfa8017ac67d579c7e8e9e715c19b102c6b87e24e504ec99a7b09f0f327a9d5aa",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 19,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-01T16:18:02.653Z",
+ "phase": "done",
+ "finishedAt": "2026-12-01T16:20:56.864Z",
+ "binaryHash": "f626ea794e884b8ae1adfcde7d335ac00f16e83862db20142525659332a595c5",
+ "sourceHash": "52e0ed6df674f8886eb2b4f1d6799be677697c4d6c0634fff3b3d8e2b8f59acf",
+ "toolchain": {
+  "lean": "4.36.0",
+  "jit": "b79f99d",
+  "litesvm": "0.18.2"
+ }
+}

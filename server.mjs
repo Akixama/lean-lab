@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFile,writeFile,mkdir,access,rm} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {spawn} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {simulate,hex64} from './public/model.mjs';
 import {parseLean,compareReports,compareThreeReports,compareFourReports} from './native-report.mjs';
@@ -37,20 +37,29 @@ async function runEngines(build,instruction,accounts){
   return {lean,agave:agaveReport,jit:jitReport,jitLazy,comparison,comparisonError,threeWay,fourWay,jitError,jitLazyError};
 }
 let fuzz=null;
+// Model features differ between lean-svm revisions; detect them from the checkout in use.
+let runtimeSource='';try{runtimeSource=await readFile(path.join(repo,'LeanSVM','Runtime.lean'),'utf8');}catch{}
+const modelOptions={callerProgramId:/callerProgramId\s*:/.test(runtimeSource)};
+const certify=process.env.LEAN_LAB_CERTIFY==='1';
+// Campaign results go under fuzz-results/, or a subfolder when fuzzing another lean-svm revision.
+const resultsDir=process.env.LEAN_LAB_RESULTS_DIR||'fuzz-results';
+const svmRevision=(spawnSync('git',['-C',repo,'rev-parse','--short','HEAD'],{encoding:'utf8'}).stdout||'').trim();
+// Bundled lean-svm examples the server will build. Counter and Vault also have playground scenarios.
+const PROGRAMS=['Counter','Vault','Amm','BondingCurve','DutchAuction','Lending','CompilerRegression','HashCheck','Noop'];
 // Runs the program's Lean definition on each case's exact input buffer (see fuzz/lean-oracle.mjs).
 async function runOracle(build,list){
   if(!Array.isArray(list)||!list.length||list.length>400)throw Error('Send between 1 and 400 cases.');
   const cases=list.map((c,i)=>({...validateCase(c),id:String(i)}));const mod='Lab'+build.id,harness=path.join(repo,'build',mod+'Oracle.lean'),input=path.join(repo,'build',mod+'Oracle-'+randomUUID().slice(0,8)+'.txt');
-  await writeFile(harness,harnessSource(mod,build.program));await writeFile(input,casesText(cases));
+  await writeFile(harness,harnessSource(mod,build.program,modelOptions));await writeFile(input,casesText(cases));
   try{const run=await command(lake,['env','lean','--run',harness,input],{timeout:600000});
     const reports=parseOracle(run.stdout,cases);if(run.code!==0||reports.some(r=>!r))throw Error('Lean oracle failed: '+(run.stdout+run.stderr+(run.error||'')).slice(-2000));
     return reports;}finally{await rm(input,{force:true});}
 }
 // Raw fuzz cases: account metas and instruction bytes. Names map to sha256 keys in every engine.
 function validateCase(c){
-  const name=/^[a-z][a-z0-9-]{0,31}$/,u64=v=>/^\d{1,20}$/.test(v)&&BigInt(v)<(1n<<64n);
+  const name=/^([a-z][a-z0-9-]{0,31}|[1-9A-HJ-NP-Za-km-z]{32,44})$/,u64=v=>/^\d{1,20}$/.test(v)&&BigInt(v)<(1n<<64n);
   if(!c||typeof c.instruction!=='string'||!/^([0-9a-f]{2}){0,1232}$/.test(c.instruction))throw Error('Instruction must be lowercase hex, at most 1232 bytes.');
-  if(!Array.isArray(c.accounts)||c.accounts.length>6)throw Error('Use at most 6 accounts.');
+  if(!Array.isArray(c.accounts)||c.accounts.length>16)throw Error('Use at most 16 accounts.');
   const accounts=c.accounts.map(a=>{
     if(!a||!name.test(a.name)||['program','system'].includes(a.name))throw Error('Invalid account name.');
     if(!(['program','system'].includes(a.owner)||name.test(a.owner)))throw Error('Invalid account owner.');
@@ -71,7 +80,7 @@ const server=http.createServer(async(req,res)=>{try{
     return send(res,200,{compiler,runtime,comparison,jit:jitReady,repo,platform:process.platform,toolchain:'Lean 4.36.0',detail:compiler?'Lean compiler detected. Build an example to verify the project.':'Lean is not installed. Reference scenarios are available; native builds require Lean 4.36.0.',runtimeDetail:runtime?'leansol is connected through the local Linux environment.':'The Lean runtime is not available. Check the local toolchain configuration.'});
   }
   if(req.method==='POST'&&url.pathname==='/api/build'){
-    const b=await body(req);if(!['Counter','Vault'].includes(b.program)||typeof b.source!=='string')return send(res,400,{error:'Invalid source or program'});
+    const b=await body(req);if(!PROGRAMS.includes(b.program)||typeof b.source!=='string'||!b.source.includes('namespace Examples.'+b.program))return send(res,400,{error:'Invalid source or program'});
     const cached=[...builds.values()].find(x=>x.program===b.program&&x.sourceHash===sha(b.source));if(cached)return send(res,200,{...cached,binary:undefined});
     if(building)return send(res,409,{error:'A build is already running.'});
     if(!await available(lake))return send(res,503,{error:'Native compiler is unavailable. Install Lean 4.36.0 and set LEAN_LAKE. No compilation or proof check was performed.'});
@@ -82,7 +91,7 @@ const server=http.createServer(async(req,res)=>{try{
       const check=await command(lake,['build','Examples.'+mod,'lean-svm']);
       if(check.code!==0)return send(res,422,{error:'Lean build failed',output:check.stdout+check.stderr+(check.error||'')});
       const binary=path.join(repo,'build',mod+'.so');
-      const compiled=await command(lake,['exe','lean-svm','build','Examples.'+mod,'Examples.'+b.program+'.entrypoint','-o',binary,'--dump-ir','--dump-asm']);
+      const compiled=await command(lake,['exe','lean-svm','build','Examples.'+mod,'Examples.'+b.program+'.entrypoint','-o',binary,'--dump-ir','--dump-asm',...(certify?['--certify']:[])]);
       if(compiled.code!==0)return send(res,422,{error:'sBPF compilation failed',output:compiled.stdout+compiled.stderr+(compiled.error||'')});
       const theoremNames=[...b.source.matchAll(/^theorem\s+([A-Za-z_][A-Za-z_0-9]*)/gm)].map(m=>'Examples.'+b.program+'.'+m[1]);
       const auditFile=path.join(repo,'build',mod+'Audit.lean');
@@ -120,14 +129,14 @@ const server=http.createServer(async(req,res)=>{try{
     const cases=Math.min(Math.max(Number(b.cases)||200,10),5000),seed=Number(b.seed)||Math.floor(Math.random()*1e9);
     fuzz={program:build.program,seed,total:cases,done:0,phase:'starting',findings:[],binaryHash:build.binaryHash,sourceHash:build.sourceHash};
     const exec={engines:async c=>{const v=validateCase(c),r=await runEngines(build,v.instruction,v.accounts.map(a=>`${a.name}:${a.owner}:${a.lamports}:${a.data}:${a.signer?'s':''}${a.writable?'w':''}`));if(r.error)throw Error(r.error);return {leansol:r.lean,litesvm:r.agave,'jit-eager':r.jit,'jit-lazy':r.jitLazy};},oracle:cs=>runOracle(build,cs)};
-    runCampaign({program:build.program,cases,seed},exec,s=>{fuzz={...s,binaryHash:build.binaryHash,sourceHash:build.sourceHash};})
-      .then(async s=>{await mkdir(path.join(root,'fuzz-results'),{recursive:true});const out=JSON.stringify({...fuzz,toolchain:{lean:'4.36.0',jit:'b79f99d',litesvm:'0.18.2'}},null,1);const name=`${s.program.toLowerCase()}-${s.seed}.json`;await writeFile(path.join(root,'fuzz-results',name),out);await writeFile(path.join(root,'fuzz-results','latest.json'),out);fuzz.saved='fuzz-results/'+name;})
+    runCampaign({program:build.program,cases,seed,source:b.source},exec,s=>{fuzz={...s,binaryHash:build.binaryHash,sourceHash:build.sourceHash};})
+      .then(async s=>{await mkdir(path.join(root,resultsDir),{recursive:true});const out=JSON.stringify({...fuzz,toolchain:{lean:'4.36.0',leanSvm:svmRevision,certify,jit:'b79f99d',litesvm:'0.18.2'}},null,1);const name=`${s.program.toLowerCase()}-${s.seed}.json`;await writeFile(path.join(root,resultsDir,name),out);await writeFile(path.join(root,resultsDir,'latest.json'),out);fuzz.saved=resultsDir+'/'+name;})
       .catch(e=>{fuzz={...fuzz,phase:'failed',error:e.message};});
     return send(res,202,{started:true,seed,cases});
   }
   if(url.pathname==='/api/fuzz/status'){
     if(fuzz)return send(res,200,fuzz);
-    try{return send(res,200,JSON.parse(await readFile(path.join(root,'fuzz-results','latest.json'),'utf8')));}catch{return send(res,200,{phase:'idle'});}
+    try{return send(res,200,JSON.parse(await readFile(path.join(root,resultsDir,'latest.json'),'utf8')));}catch{return send(res,200,{phase:'idle'});}
   }
   if(req.method!=='GET')return send(res,404,{error:'Not found'});
   const rel=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(pub,'.'+rel);if(!file.startsWith(pub+path.sep))return send(res,403,{error:'Forbidden'});

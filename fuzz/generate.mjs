@@ -72,7 +72,101 @@ function vaultCase(r) {
   return {instruction: ix, accounts};
 }
 
-export const generators = {Counter: counterCase, Vault: vaultCase};
+// ---- lean-svm's own examples beyond Counter and Vault ----------------------------------------
+
+const le = (v, n) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt.asUintN(64, BigInt(v))); return b.subarray(0, n).toString('hex'); };
+const U32_EDGES = [0n, 1n, 2n, 0x7fffffffn, 0x80000000n, 0x80000001n, 0xfffffffen, 0xffffffffn, 0x10000n, 0xffffn];
+const edgeU32 = r => r.chance(0.7) ? r.pick(U32_EDGES) : BigInt(r.int(2 ** 32));
+const mutateLen = (r, hex, p = 0.06) => r.chance(p) ? (r.chance(0.5) ? hex.slice(0, 2 * r.int(hex.length / 2)) : hex + r.bytes(1 + r.int(4))) : hex;
+
+/** Output account: random contents so a stray or missing write shows up as a data difference. */
+function outputAccount(r, name, size) {
+  let data = r.bytes(size);
+  if (r.chance(0.04)) data = r.bytes(r.pick([0, size - 1, size + 1, 8]));
+  return {name, owner: r.chance(0.04) ? 'stranger' : 'program', lamports: '10000000', data, signer: false, writable: !r.chance(0.04)};
+}
+
+// CompilerRegression: UInt32 wraparound across bit 31, VRange promotion, inline memset,
+// Nat saturation, div/mod by zero in 64 and 32 bits, shift masking, memcmp, clock and sha256.
+// Newer revisions (lean-svm main) add multi-register Option/Except/struct values through outlined
+// helpers and a loop that runs `natSeed` times, and grow the output account to 256 bytes. There,
+// natSeed stays small, with a slice near the 200k compute-unit budget, where engines must agree on
+// exactly when execution runs out.
+function compilerRegressionCase(r, {source = ''} = {}) {
+  const looped = source.includes('sumOptLoop'), size = /dlen == 256/.test(source) ? 256 : 224;
+  const div = r.pick([0n, 1n, 2n, 3n, 999n, 1000n, 1001n, 1n << 32n, (1n << 32n) + 1n, (1n << 32n) + 1000n, 0xffffffffn, MAX_U64, r.u64(), BigInt(r.int(5000))]);
+  const seed = !looped ? edgeU64(r) : r.chance(0.15) ? BigInt(r.pick([0, 1, 2, 3])) : r.chance(0.75) ? BigInt(r.int(3000)) : BigInt(5000 + r.int(60000));
+  const ix = [0, 1, 2, 3, 4, 5].map(() => le(edgeU32(r), 4)).join('')
+    + le(r.int(256), 1) + le(r.chance(0.3) ? r.pick([0, 255, 128, 127]) : r.int(256), 1)
+    + le(seed, 8) + le(div, 8);
+  return {instruction: mutateLen(r, ix), accounts: [outputAccount(r, 'out', size)]};
+}
+
+// HashCheck: sha256 of the instruction bytes (lengths around the 55/56/64-byte padding edges) and Clock.slot.
+function hashCheckCase(r) {
+  const len = r.chance(0.7) ? r.pick([0, 1, 31, 32, 55, 56, 57, 63, 64, 65, 119, 120, 127, 128, 129]) : r.int(300);
+  return {instruction: r.bytes(len), accounts: [outputAccount(r, 'state', 40)]};
+}
+
+// Amm. Expected amounts are computed exactly here, so slippage limits can sit on the boundary.
+const isqrt = n => { if (n < 2n) return n; let x = n, y = (x + 1n) >> 1n; while (y < x) { x = y; y = (x + n / x) >> 1n; } return x; };
+const mulDiv = (a, b, d) => { if (d === 0n) return null; const q = (a * b) / d; return q > MAX_U64 ? null : q; };
+const TOKEN = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', TOKEN22 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
+const AMOUNT_EDGES = [0n, 1n, 2n, 3n, 1000n, 9999n, 10000n, 10001n, 0xffffffffn, 1n << 32n, (1n << 32n) + 1n, 1n << 40n, 1n << 63n, MAX_U64 - 1n, MAX_U64];
+const amount = r => r.chance(0.55) ? r.pick(AMOUNT_EDGES) : r.chance(0.5) ? BigInt(r.int(2 ** 31)) : r.u64();
+
+function poolData(r, {init = 1, fee, resA, resB, lp, bump = 254}) {
+  const head = le(init, 1) + le(bump, 1) + le(r.int(10), 1) + le(r.int(10), 1) + le(fee, 2) + '0000';
+  return head + keyBytes('vault-a').toString('hex') + keyBytes('vault-b').toString('hex') + le(resA, 8) + le(resB, 8) + le(lp, 8) + '00'.repeat(24);
+}
+const tokenProgram = r => r.chance(0.92) ? r.pick([TOKEN, TOKEN, TOKEN22]) : 'not-a-token-program';
+const plain = (name, extra = {}) => ({name, owner: 'system', lamports: '10000000', data: '', signer: false, writable: false, ...extra});
+// Pick a limit at, just past, or away from the exact result. `expected` null means the math itself fails.
+const limit = (r, expected) => expected === null ? amount(r) : r.pick([expected, expected + 1n, expected, expected + 1n, expected - 1n, 0n, amount(r)]);
+
+function ammCase(r) {
+  const op = r.chance(0.85) ? r.pick([0, 1, 2, 2, 3]) : r.int(6);
+  const fee = r.chance(0.8) ? BigInt(r.pick([0, 1, 30, 300, 999, 1000])) : BigInt(r.pick([1001, 10000, 10001, 65535, r.int(65536)]));
+  const resA = amount(r), resB = amount(r), lpSup = r.chance(0.3) ? 0n : amount(r);
+  const pool = {name: 'pool', owner: r.chance(0.04) ? 'stranger' : 'program', lamports: '10000000', signer: false, writable: !r.chance(0.04),
+    data: poolData(r, {init: r.chance(0.94) ? 1 : 0, fee: fee & 0xffffn, resA, resB, lp: lpSup})};
+  const user = plain('user', {signer: !r.chance(0.05), writable: true});
+  let accounts, ix;
+  if (op === 0) {
+    pool.data = r.chance(0.85) ? '00'.repeat(120) : pool.data;
+    accounts = [pool, plain(r.chance(0.92) ? 'vault-a' : 'vault-b'), plain('vault-b')];
+    ix = '00' + le(r.int(256), 1) + le(r.int(20), 1) + le(r.int(20), 1) + le(fee, 2);
+  } else if (op === 1) {
+    const a = amount(r), b = amount(r);
+    const expected = lpSup === 0n ? isqrt(BigInt.asUintN(64, a * b)) : (() => { const x = mulDiv(a, lpSup, resA), y = mulDiv(b, lpSup, resB); return x === null || y === null ? null : (x < y ? x : y); })();
+    accounts = [user, pool, plain('mint-a'), plain('mint-b'), plain('vault-a', {writable: true}), plain('vault-b', {writable: true}),
+      plain('user-a', {writable: true}), plain('user-b', {writable: true}), plain(tokenProgram(r)), plain(tokenProgram(r))];
+    ix = '01' + le(a, 8) + le(b, 8) + le(limit(r, expected), 8);
+  } else if (op === 2) {
+    const dir = r.chance(0.9) ? r.int(2) : r.int(256), amtIn = amount(r);
+    const [rin, rout] = dir === 0 ? [resA, resB] : [resB, resA];
+    const after = mulDiv(amtIn, BigInt.asUintN(64, 10000n - fee), 10000n);
+    const out = after === null || rin + after > MAX_U64 ? null : mulDiv(after, rout, rin + after);
+    const [vin, vout] = dir === 0 ? ['vault-a', 'vault-b'] : ['vault-b', 'vault-a'];
+    accounts = [user, pool, plain('pda-auth'), plain('mint-in'), plain('mint-out'), plain(vin, {writable: true}), plain(vout, {writable: true}),
+      plain('user-in', {writable: true}), plain('user-out', {writable: true}), plain(tokenProgram(r)), plain(tokenProgram(r))];
+    ix = '02' + le(dir, 1) + le(amtIn, 8) + le(limit(r, out), 8);
+  } else {
+    const burn = r.chance(0.7) && lpSup > 0n ? BigInt.asUintN(64, r.pick([lpSup, lpSup - 1n, lpSup / 2n, 1n])) : amount(r);
+    const outA = mulDiv(burn, resA, lpSup), outB = mulDiv(burn, resB, lpSup);
+    accounts = [user, pool, plain('pda-auth'), plain('mint-a'), plain('mint-b'), plain('vault-a', {writable: true}), plain('vault-b', {writable: true}),
+      plain('user-a', {writable: true}), plain('user-b', {writable: true}), plain(tokenProgram(r)), plain(tokenProgram(r))];
+    ix = '03' + le(burn, 8) + le(limit(r, outA), 8) + le(limit(r, outB), 8);
+  }
+  if (r.chance(0.05)) accounts = accounts.slice(0, r.int(accounts.length));
+  return {instruction: mutateLen(r, ix, 0.04), accounts};
+}
+
+// Bytes that hold environment input rather than program results: the Clock sysvar copied out by
+// the program. Runtimes start with different default clocks, so these bytes are not compared.
+export const volatileData = {CompilerRegression: {out: [[144, 184]]}, HashCheck: {state: [[32, 40]]}};
+
+export const generators = {Counter: counterCase, Vault: vaultCase, CompilerRegression: compilerRegressionCase, HashCheck: hashCheckCase, Amm: ammCase};
 
 /** Candidate simplifications of a case, used to shrink a finding to a minimal reproducer. */
 export function simplifications(c) {

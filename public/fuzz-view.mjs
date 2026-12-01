@@ -47,7 +47,7 @@ function render(s) {
       <h2>Differential fuzzer</h2>
       <p>Random and boundary inputs go to five executions of the same program. Every disagreement is grouped into a finding and shrunk to a minimal case.</p>
       <label class="field-label" for="fz-program">Program</label>
-      <div class="select-wrap"><select id="fz-program"><option>Vault</option><option>Counter</option></select></div>
+      <div class="select-wrap"><select id="fz-program"><option>Vault</option><option>Counter</option><option>Amm</option><option>CompilerRegression</option><option>HashCheck</option></select></div>
       <div class="field-row"><div><label class="field-label" for="fz-cases">Cases</label><input type="text" id="fz-cases" value="200" inputmode="numeric"></div>
       <div><label class="field-label" for="fz-seed">Seed</label><input type="text" id="fz-seed" placeholder="random" inputmode="numeric"></div></div>
       <button class="button primary full fz-start" id="fz-start" ${running || hosted ? 'disabled' : ''}>${running ? 'Campaign running…' : '▶ Start campaign'}</button>

@@ -98,3 +98,19 @@ test('segments cover every non-zero byte', () => {
   for (const [o, h] of segments(buffer)) Buffer.from(h, 'hex').copy(rebuilt, o);
   assert.deepEqual(rebuilt, buffer);
 });
+
+test('a new difference is never merged into a known finding with the same engine split', async () => {
+  const {runCampaign} = await import('../fuzz/campaign.mjs');
+  const rep = (outcome, error) => ({outcome, error, logs: [], accounts: [], computeUnits: 1});
+  let call = 0;
+  // Case 1: every engine fails inside a CPI (known). Case 2: same split, but LiteSVM aborts differently (new).
+  const runs = [
+    {leansol: rep('rejected', 'call to a program that is not loaded: X'), litesvm: rep('rejected', 'UnsupportedProgramId'), 'jit-eager': rep('rejected', 'Custom(18)'), 'jit-lazy': rep('rejected', 'Custom(18)')},
+    {leansol: rep('rejected', 'call to a program that is not loaded: X'), litesvm: rep('rejected', 'ProgramFailedToComplete'), 'jit-eager': rep('rejected', 'Custom(18)'), 'jit-lazy': rep('rejected', 'Custom(18)')},
+  ];
+  const exec = {engines: async () => runs[call++ % 2], oracle: async cs => cs.map(() => rep('rejected', 'Custom(1)'))};
+  const s = await runCampaign({program: 'Counter', cases: 2, batch: 1, concurrency: 1, shrink: false}, exec);
+  assert.equal(s.findings.filter(f => f.known).length, 1);
+  assert.equal(s.findings.filter(f => !f.known).length, 1);
+  assert.equal(s.agreeing, 1);
+});

@@ -1,0 +1,776 @@
+{
+ "program": "CompilerRegression",
+ "seed": 21,
+ "total": 800,
+ "done": 800,
+ "agreeing": 800,
+ "outcomes": {
+  "success": 575,
+  "InvalidAccountData": 61,
+  "ProgramFailedToComplete": 96,
+  "InvalidInstructionData": 40,
+  "IllegalOwner": 28
+ },
+ "coverage": {
+  "lean-spec": 800,
+  "leansol": 800,
+  "litesvm": 800,
+  "jit-eager": 800,
+  "jit-lazy": 800
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec+leansol+litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec+leansol+litesvm"
+    }
+   ],
+   "known": true,
+   "label": "lean-svm-jit reports builtin errors as raw Custom(n << 32)",
+   "ref": "https://github.com/aeyakovenko/lean-svm-jit/pull/3",
+   "count": 129,
+   "example": {
+    "instruction": "feffffff00000000ffff000001000080000001000200000072721405000000000000ffffffffffffffff646d",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "4401bf6b4e694055",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "feffffff00000000ffff000001000080000001000200000072721405000000000000ffffffffffffffff646d",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "4401bf6b4e694055",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidAccountData",
+    "leansol": "InvalidAccountData",
+    "litesvm": "InvalidAccountData",
+    "jit-eager": "Custom(17179869184)",
+    "jit-lazy": "Custom(17179869184)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "rawCode": "17179869184",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "4401bf6b4e694055",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "computeUnits": 42,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "4401bf6b4e694055",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Labc7ff153f7d0c484bbb1568afdfd866bd.so · 2,824 bytes · 311 instructions\nresult    InvalidAccountData\nunits     42 of 200,000\nlab-account out 10000000 4401bf6b4e694055 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 4401bf6b4e694055\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "4401bf6b4e694055",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 42,
+     "engine": "litesvm",
+     "error": "InstructionError(0, InvalidAccountData)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 42 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid account data for instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "4401bf6b4e694055",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 42,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "4401bf6b4e694055",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 42,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "outcome: lean-spec | leansol+litesvm+jit-eager+jit-lazy",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | leansol+litesvm+jit-eager+jit-lazy"
+    }
+   ],
+   "known": true,
+   "label": "Compute budget exhausted in every runtime; the Lean model has no compute meter",
+   "ref": null,
+   "count": 96,
+   "example": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "leansol": "compute budget exceeded",
+    "litesvm": "ProgramFailedToComplete",
+    "jit-eager": "OutOfCompute",
+    "jit-lazy": "OutOfCompute"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "558dd7f100000000bff25057000000009d529e2a00000000880100000000000003da000000000000e803000000000000e80300000000000006000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffababababababababababababababababababababec7000d70000000000000000fdffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad6500000001000000298408000100000006da0000000000000ad5d55c000000002200000001000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "compute budget exceeded",
+     "computeUnits": 200000,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Labc7ff153f7d0c484bbb1568afdfd866bd.so · 2,824 bytes · 311 instructions\nresult    compute budget exceeded\nunits     200,000 of 200,000\nlab-account out 10000000 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "litesvm",
+     "error": "InstructionError(0, ProgramFailedToComplete)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 200000 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: exceeded CUs meter at BPF instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec | leansol | litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec | leansol | litesvm"
+    }
+   ],
+   "known": true,
+   "label": "Compute budget exhausted in every runtime; the Lean model has no compute meter",
+   "ref": null,
+   "count": 96,
+   "example": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "leansol": "compute budget exceeded",
+    "litesvm": "ProgramFailedToComplete",
+    "jit-eager": "OutOfCompute",
+    "jit-lazy": "OutOfCompute"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "558dd7f100000000bff25057000000009d529e2a00000000880100000000000003da000000000000e803000000000000e80300000000000006000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffababababababababababababababababababababec7000d70000000000000000fdffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad6500000001000000298408000100000006da0000000000000ad5d55c000000002200000001000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "compute budget exceeded",
+     "computeUnits": 200000,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Labc7ff153f7d0c484bbb1568afdfd866bd.so · 2,824 bytes · 311 instructions\nresult    compute budget exceeded\nunits     200,000 of 200,000\nlab-account out 10000000 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "litesvm",
+     "error": "InstructionError(0, ProgramFailedToComplete)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 200000 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: exceeded CUs meter at BPF instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "program logs: lean-spec | leansol+litesvm+jit-eager+jit-lazy",
+   "diffs": [
+    {
+     "field": "program logs",
+     "split": "lean-spec | leansol+litesvm+jit-eager+jit-lazy"
+    }
+   ],
+   "known": true,
+   "label": "Compute budget exhausted in every runtime; the Lean model has no compute meter",
+   "ref": null,
+   "count": 96,
+   "example": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "leansol": "compute budget exceeded",
+    "litesvm": "ProgramFailedToComplete",
+    "jit-eager": "OutOfCompute",
+    "jit-lazy": "OutOfCompute"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "558dd7f100000000bff25057000000009d529e2a00000000880100000000000003da000000000000e803000000000000e80300000000000006000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffababababababababababababababababababababec7000d70000000000000000fdffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad6500000001000000298408000100000006da0000000000000ad5d55c000000002200000001000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "compute budget exceeded",
+     "computeUnits": 200000,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Labc7ff153f7d0c484bbb1568afdfd866bd.so · 2,824 bytes · 311 instructions\nresult    compute budget exceeded\nunits     200,000 of 200,000\nlab-account out 10000000 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "litesvm",
+     "error": "InstructionError(0, ProgramFailedToComplete)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 200000 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: exceeded CUs meter at BPF instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "out.state: lean-spec | leansol+litesvm+jit-eager+jit-lazy",
+   "diffs": [
+    {
+     "field": "out.state",
+     "split": "lean-spec | leansol+litesvm+jit-eager+jit-lazy"
+    }
+   ],
+   "known": true,
+   "label": "Compute budget exhausted in every runtime; the Lean model has no compute meter",
+   "ref": null,
+   "count": 96,
+   "example": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "558dd7710000008001000000420dafa8ffffff7f63ad6155799604da0000000000000100000001000000",
+    "accounts": [
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "10000000",
+      "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "leansol": "compute budget exceeded",
+    "litesvm": "ProgramFailedToComplete",
+    "jit-eager": "OutOfCompute",
+    "jit-lazy": "OutOfCompute"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "558dd7f100000000bff25057000000009d529e2a00000000880100000000000003da000000000000e803000000000000e80300000000000006000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffababababababababababababababababababababec7000d70000000000000000fdffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad6500000001000000298408000100000006da0000000000000ad5d55c000000002200000001000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "compute budget exceeded",
+     "computeUnits": 200000,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Labc7ff153f7d0c484bbb1568afdfd866bd.so · 2,824 bytes · 311 instructions\nresult    compute budget exceeded\nunits     200,000 of 200,000\nlab-account out 10000000 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   out          lamports     10,000,000   data 0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "litesvm",
+     "error": "InstructionError(0, ProgramFailedToComplete)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 200000 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: exceeded CUs meter at BPF instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0e66c021f01d234d18629f6705b0a82ef93479702d83df75d856b2f4a738748b5a1b06d771191b37a1350ca03ff474d82d808779d7119412c95e6cede1ed723760799353771e3e9c004e6bec99da5331723e22e7642d7eefeaf1dc951ff9624dc03f0caaa474622aa295b992f6152a909b949000ec12ca2aa2da4ae0ec7000d777032d7112f20242102bf1460d5d8f6ae3ea77a8031bdf5c2d1a847d35d3bc329621417ccea0efc3f3e498cf721a8e77da2aae56f2cb356447e827a5905aa60f8f23b341819c9a40a6f07d34cafa83d8629c66df6df9e8629148e083a9bcc8660f611e0e152ac4da0d0321d94a3981af229c356d1b983483aeed6baacc403d04",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 200000,
+     "engine": "lean-svm-jit",
+     "error": "OutOfCompute",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-01T18:05:13.141Z",
+ "phase": "done",
+ "finishedAt": "2026-12-01T18:10:03.673Z",
+ "binaryHash": "1d2d25b5dfb5cd93daac503ba359f2ec66e1815bf74c44d3cbd931c5fd741c0e",
+ "sourceHash": "ed52aad2ee1671009bea7c84cdb8c31e2e65b2973e4e15e206fcfa52250692a5",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "25e5445",
+  "certify": false,
+  "jit": "b79f99d",
+  "litesvm": "0.18.2"
+ }
+}

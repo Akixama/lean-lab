@@ -1,0 +1,1968 @@
+{
+ "program": "Amm",
+ "seed": 24,
+ "total": 800,
+ "done": 800,
+ "agreeing": 784,
+ "outcomes": {
+  "InvalidArgument": 129,
+  "IncorrectProgramId": 310,
+  "success": 93,
+  "UnsupportedProgramId": 49,
+  "AccountAlreadyInitialized": 14,
+  "UninitializedAccount": 33,
+  "IllegalOwner": 30,
+  "ArithmeticOverflow": 23,
+  "InvalidAccountData": 22,
+  "NotEnoughAccountKeys": 32,
+  "MissingRequiredSignature": 27,
+  "InvalidInstructionData": 11,
+  "ProgramFailedToComplete": 16,
+  "InsufficientFunds": 11
+ },
+ "coverage": {
+  "lean-spec": 800,
+  "leansol": 800,
+  "litesvm": 800,
+  "jit-eager": 800,
+  "jit-lazy": 800
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec+leansol+litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec+leansol+litesvm"
+    }
+   ],
+   "known": true,
+   "label": "lean-svm-jit reports builtin errors as raw Custom(n << 32)",
+   "ref": "https://github.com/aeyakovenko/lean-svm-jit/pull/3",
+   "count": 642,
+   "example": {
+    "instruction": "014794cba67a88b400ffffffff000000000000000000010000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "014794cba67a88b400ffffffff000000000000000000010000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidArgument",
+    "leansol": "InvalidArgument",
+    "litesvm": "InvalidArgument",
+    "jit-eager": "Custom(8589934592)",
+    "jit-lazy": "Custom(8589934592)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidArgument",
+     "rawCode": "8589934592",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "mint-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidArgument",
+     "computeUnits": 588,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "mint-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Lab8d2ad756f79f4402b5cc96093df11044.so · 11,136 bytes · 1,350 instructions\nresult    InvalidArgument\nunits     588 of 200,000\nlab-account user 10000000 - 11111111111111111111111111111111\naccount   user         lamports     10,000,000   data \nlab-account pool 10000000 01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   pool         lamports     10,000,000   data 01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000\nlab-account mint-a 10000000 - 11111111111111111111111111111111\naccount   mint-a       lamports     10,000,000   data \nlab-account mint-b 10000000 - 11111111111111111111111111111111\naccount   mint-b       lamports     10,000,000   data \nlab-account vault-a 10000000 - 11111111111111111111111111111111\naccount   vault-a      lamports     10,000,000   data \nlab-account vault-b 10000000 - 11111111111111111111111111111111\naccount   vault-b      lamports     10,000,000   data \nlab-account user-a 10000000 - 11111111111111111111111111111111\naccount   user-a       lamports     10,000,000   data \nlab-account user-b 10000000 - 11111111111111111111111111111111\naccount   user-b       lamports     10,000,000   data \nlab-account TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA 10000000 - 11111111111111111111111111111111\naccount   TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA lamports     10,000,000   data \nlab-account TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb 10000000 - 11111111111111111111111111111111\naccount   TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb lamports     10,000,000   data \n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 588,
+     "engine": "litesvm",
+     "error": "InstructionError(0, InvalidArgument)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 588 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid program argument"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 588,
+     "engine": "lean-svm-jit",
+     "error": "Custom(8589934592)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe05032c0100007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1103dcf790000000000feffffffffffffff0300000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 588,
+     "engine": "lean-svm-jit",
+     "error": "Custom(8589934592)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec | leansol | litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec | leansol | litesvm"
+    }
+   ],
+   "known": true,
+   "label": "Reached a cross-program call; callee programs and token accounts are not installed in the harness, so each runner fails the call differently",
+   "ref": null,
+   "count": 49,
+   "example": {
+    "instruction": "020001000000000000000000000000000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "pda-auth",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-in",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-out",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-in",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-out",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "020001000000000000000000000000000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "pda-auth",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-in",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-out",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-in",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-out",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "Custom(1)",
+    "leansol": "call to a program that is not loaded: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "litesvm": "UnsupportedProgramId",
+    "jit-eager": "Custom(18)",
+    "jit-lazy": "Custom(18)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "Custom(1)",
+     "rawCode": "1",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "pda-auth",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-in",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-in",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "call to a program that is not loaded: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+     "computeUnits": 1742,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "pda-auth",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-in",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-in",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-out",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "10000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Lab8d2ad756f79f4402b5cc96093df11044.so · 11,136 bytes · 1,350 instructions\nresult    call to a program that is not loaded: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\nunits     1,742 of 200,000\nlab-account user 10000000 - 11111111111111111111111111111111\naccount   user         lamports     10,000,000   data \nlab-account pool 10000000 01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   pool         lamports     10,000,000   data 01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000\nlab-account pda-auth 10000000 - 11111111111111111111111111111111\naccount   pda-auth     lamports     10,000,000   data \nlab-account mint-in 10000000 - 11111111111111111111111111111111\naccount   mint-in      lamports     10,000,000   data \nlab-account mint-out 10000000 - 11111111111111111111111111111111\naccount   mint-out     lamports     10,000,000   data \nlab-account vault-a 10000000 - 11111111111111111111111111111111\naccount   vault-a      lamports     10,000,000   data \nlab-account vault-b 10000000 - 11111111111111111111111111111111\naccount   vault-b      lamports     10,000,000   data \nlab-account user-in 10000000 - 11111111111111111111111111111111\naccount   user-in      lamports     10,000,000   data \nlab-account user-out 10000000 - 11111111111111111111111111111111\naccount   user-out     lamports     10,000,000   data \nlab-account TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb 10000000 - 11111111111111111111111111111111\naccount   TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb lamports     10,000,000   data \nlab-account TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA 10000000 - 11111111111111111111111111111111\naccount   TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA lamports     10,000,000   data \n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pda-auth",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 1742,
+     "engine": "litesvm",
+     "error": "InstructionError(0, UnsupportedProgramId)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1742 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Unsupported program id"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pda-auth",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 1742,
+     "engine": "lean-svm-jit",
+     "error": "Custom(18)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe0308000000007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11042fd84450000000000000000010000000000000000000080000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "pda-auth",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "mint-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-in",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "user-out",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 1742,
+     "engine": "lean-svm-jit",
+     "error": "Custom(18)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "new: error: jit-eager+jit-lazy | lean-spec | leansol | litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec | leansol | litesvm"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 16,
+   "example": {
+    "instruction": "039273e5d37004ea7f0100000000000000ffffffff00000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "1",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "pda-auth",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "039273e5d37004ea7f0100000000000000ffffffff00000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "pda-auth",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "Custom(1)",
+    "leansol": "the seeds do not derive a valid program address",
+    "litesvm": "ProgramFailedToComplete",
+    "jit-eager": "SyscallAbort",
+    "jit-lazy": "SyscallAbort"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "Custom(1)",
+     "rawCode": "1",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "1",
+       "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "pda-auth",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "the seeds do not derive a valid program address",
+     "computeUnits": 3677,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "1",
+       "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "pda-auth",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm-main/build/Lab8d2ad756f79f4402b5cc96093df11044.so · 11,136 bytes · 1,350 instructions\nresult    the seeds do not derive a valid program address\nunits     3,677 of 200,000\nlab-account user 0 - 11111111111111111111111111111111\naccount   user         lamports              0   data \nlab-account pool 1 01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   pool         lamports              1   data 01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000\nlab-account pda-auth 0 - 11111111111111111111111111111111\naccount   pda-auth     lamports              0   data \nlab-account mint-a 0 - 11111111111111111111111111111111\naccount   mint-a       lamports              0   data \nlab-account mint-b 0 - 11111111111111111111111111111111\naccount   mint-b       lamports              0   data \nlab-account vault-a 0 - 11111111111111111111111111111111\naccount   vault-a      lamports              0   data \nlab-account vault-b 0 - 11111111111111111111111111111111\naccount   vault-b      lamports              0   data \nlab-account user-a 0 - 11111111111111111111111111111111\naccount   user-a       lamports              0   data \nlab-account user-b 0 - 11111111111111111111111111111111\naccount   user-b       lamports              0   data \nlab-account TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb 0 - 11111111111111111111111111111111\naccount   TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb lamports              0   data \nlab-account TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA 0 - 11111111111111111111111111111111\naccount   TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA lamports              0   data \n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user",
+       "owner": null
+      },
+      {
+       "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "pda-auth",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": null
+      }
+     ],
+     "computeUnits": 3676,
+     "engine": "litesvm",
+     "error": "InstructionError(0, ProgramFailedToComplete)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3676 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Could not create program address with signer seeds: Provided seeds do not result in a valid address"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "pda-auth",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "mint-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "mint-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 3676,
+     "engine": "lean-svm-jit",
+     "error": "SyscallAbort",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fe0500e90300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d1100300000000000000000000000000008025e7caa7e108d4ff000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "pool",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "pda-auth",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "mint-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "mint-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "vault-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "vault-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user-a",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "user-b",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "0",
+       "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 3676,
+     "engine": "lean-svm-jit",
+     "error": "SyscallAbort",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": true
+  }
+ ],
+ "startedAt": "2026-12-01T18:16:28.832Z",
+ "phase": "done",
+ "finishedAt": "2026-12-01T18:22:33.912Z",
+ "binaryHash": "a08501e1eaa6fab789a55cf00c978da475acb12662fb3010207bc9a157175c92",
+ "sourceHash": "3a9806a58525af2df3a5feef61d738c48c2762897badf3ef266fca63a76bb9b5",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "25e5445",
+  "certify": false,
+  "jit": "b79f99d",
+  "litesvm": "0.18.2"
+ }
+}

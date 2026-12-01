@@ -1,11 +1,14 @@
 // Lean specification oracle: evaluates the program's own `entrypoint` definition, the exact definition
 // the theorems are stated about, with `SolanaM.runEntry` over the serialized input buffer. No sBPF,
 // no compiler: this is what the source means in lean-svm's SvmState model.
-import {serializeInput, segments, base58} from './abi.mjs';
+import {serializeInput, segments, base58, PROGRAM_KEY} from './abi.mjs';
 
 export const INPUT_BASE = 0x400000000n;
 
-export function harnessSource(module, program) {
+// `callerProgramId`: newer lean-svm models (with CPI PDA-signer checks) carry the executing program's
+// ID in SvmState; set it so signer seeds derive against the same program ID the runtimes use.
+export function harnessSource(module, program, {callerProgramId = false} = {}) {
+  const caller = callerProgramId ? `, callerProgramId := [${[...PROGRAM_KEY].join(', ')}]` : '';
   return `import LeanSVM
 import Examples.${module}
 open LeanSVM
@@ -26,7 +29,7 @@ def toHex (bs : List UInt8) : String :=
 def runCase (id : String) (buf : ByteArray) (accs : List Nat) : IO Unit := do
   let base : UInt64 := ${INPUT_BASE}
   let size := buf.size.toUInt64
-  let s : SvmState := { mem := fun a => if a >= base && a - base < size then buf.get! (a - base).toNat else 0 }
+  let s : SvmState := { mem := fun a => if a >= base && a - base < size then buf.get! (a - base).toNat else 0${caller} }
   let (code, s') := SolanaM.runEntry (Examples.${program}.entrypoint base) s
   IO.println s!"case {id} code {code}"
   for off in accs do

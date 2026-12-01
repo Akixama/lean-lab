@@ -9,9 +9,20 @@ const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const sha256 = s => createHash('sha256').update(s).digest();
 export const PROGRAM_KEY = sha256('program-under-test');
 
+/** A base58 string that decodes to 32 bytes is used as the address itself, as in every runner. */
+export function base58Decode(text) {
+  let n = 0n;
+  for (const c of text) { const v = ALPHABET.indexOf(c); if (v < 0) return null; n = n * 58n + BigInt(v); }
+  let hex = n.toString(16); if (hex.length % 2) hex = '0' + hex;
+  const body = n === 0n ? Buffer.alloc(0) : Buffer.from(hex, 'hex');
+  let zeros = 0; for (const c of text) { if (c !== '1') break; zeros++; }
+  return Buffer.concat([Buffer.alloc(zeros), body]);
+}
+
 export function keyBytes(name) {
   if (name === 'program') return PROGRAM_KEY;
   if (name === 'system') return Buffer.alloc(32);
+  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(name)) { const b = base58Decode(name); if (b && b.length === 32) return b; }
   return sha256(name);
 }
 
