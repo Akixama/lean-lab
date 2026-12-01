@@ -1,0 +1,656 @@
+{
+ "program": "Counter",
+ "seed": 7,
+ "total": 500,
+ "done": 500,
+ "agreeing": 496,
+ "outcomes": {
+  "InvalidAccountData": 103,
+  "InvalidInstructionData": 90,
+  "success": 164,
+  "ArithmeticOverflow": 26,
+  "IllegalOwner": 41,
+  "NotEnoughAccountKeys": 27,
+  "MissingRequiredSignature": 49
+ },
+ "coverage": {
+  "lean-spec": 500,
+  "leansol": 500,
+  "litesvm": 500,
+  "jit-eager": 500,
+  "jit-lazy": 500
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec+leansol+litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec+leansol+litesvm"
+    }
+   ],
+   "known": true,
+   "label": "lean-svm-jit reports builtin errors as raw Custom(n << 32)",
+   "ref": "https://github.com/aeyakovenko/lean-svm-jit/pull/3",
+   "count": 331,
+   "example": {
+    "instruction": "25",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1",
+      "data": "0100000000000000",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "25",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1",
+      "data": "0100000000000000",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidAccountData",
+    "leansol": "InvalidAccountData",
+    "litesvm": "InvalidAccountData",
+    "jit-eager": "Custom(17179869184)",
+    "jit-lazy": "Custom(17179869184)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "rawCode": "17179869184",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "1",
+       "data": "0100000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "computeUnits": 18,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "1",
+       "data": "0100000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm/build/Lab08a4e96e19734a0794435c9e1c577840.so · 1,256 bytes · 115 instructions\nresult    InvalidAccountData\nunits     18 of 200,000\nlab-account counter 1 0100000000000000 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   counter      lamports              1   data 0100000000000000\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0100000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 18,
+     "engine": "litesvm",
+     "error": "InstructionError(0, InvalidAccountData)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 18 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid account data for instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0100000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 18,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0100000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 18,
+     "engine": "lean-svm-jit",
+     "error": "Custom(17179869184)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "counter.state: lean-spec+litesvm+jit-eager+jit-lazy | leansol ; error: lean-spec+litesvm+jit-eager+jit-lazy | leansol ; outcome: lean-spec+litesvm+jit-eager+jit-lazy | leansol ; program logs: lean-spec+litesvm+jit-eager+jit-lazy | leansol",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec+litesvm+jit-eager+jit-lazy | leansol"
+    },
+    {
+     "field": "error",
+     "split": "lean-spec+litesvm+jit-eager+jit-lazy | leansol"
+    },
+    {
+     "field": "program logs",
+     "split": "lean-spec+litesvm+jit-eager+jit-lazy | leansol"
+    },
+    {
+     "field": "counter.state",
+     "split": "lean-spec+litesvm+jit-eager+jit-lazy | leansol"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 4,
+   "example": {
+    "instruction": "03",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1",
+      "data": "0100000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1",
+      "data": "0100000000000000",
+      "signer": true,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "03",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1000000",
+      "data": "0100000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "1000000",
+      "data": "0100000000000000",
+      "signer": true,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "leansol": "MissingRequiredSignature",
+    "litesvm": "success",
+    "jit-eager": "success",
+    "jit-lazy": "success"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "1",
+       "data": "0000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "MissingRequiredSignature",
+     "computeUnits": 58,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "1",
+       "data": "0100000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm/build/Lab08a4e96e19734a0794435c9e1c577840.so · 1,256 bytes · 115 instructions\nresult    MissingRequiredSignature\nunits     58 of 200,000\nlab-account counter 1 0100000000000000 Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   counter      lamports              1   data 0100000000000000\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "0000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 59,
+     "engine": "litesvm",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 59 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "0000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 59,
+     "engine": "lean-svm-jit",
+     "error": null,
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "success",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "0000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 59,
+     "engine": "lean-svm-jit",
+     "error": null,
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "success",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": true
+  },
+  {
+   "signature": "error: jit-eager+jit-lazy | lean-spec+leansol | litesvm",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "jit-eager+jit-lazy | lean-spec+leansol | litesvm"
+    }
+   ],
+   "known": true,
+   "label": "Zero-lamport input account with data or owner: Agave loads it as an empty system account (not a reachable on-chain state)",
+   "ref": null,
+   "count": 5,
+   "example": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidInstructionData",
+    "leansol": "InvalidInstructionData",
+    "litesvm": "IllegalOwner",
+    "jit-eager": "Custom(12884901888)",
+    "jit-lazy": "Custom(12884901888)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidInstructionData",
+     "rawCode": "12884901888",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "0",
+       "data": "23991399918757dd",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidInstructionData",
+     "computeUnits": 49,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "0",
+       "data": "23991399918757dd",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm/build/Lab08a4e96e19734a0794435c9e1c577840.so · 1,256 bytes · 115 instructions\nresult    InvalidInstructionData\nunits     49 of 200,000\nlab-account counter 0 23991399918757dd Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   counter      lamports              0   data 23991399918757dd\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "counter",
+       "owner": null
+      }
+     ],
+     "computeUnits": 28,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 28 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "23991399918757dd",
+       "exists": true,
+       "lamports": "0",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 49,
+     "engine": "lean-svm-jit",
+     "error": "Custom(12884901888)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "23991399918757dd",
+       "exists": true,
+       "lamports": "0",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 49,
+     "engine": "lean-svm-jit",
+     "error": "Custom(12884901888)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "counter.state: leansol+jit-eager+jit-lazy | litesvm",
+   "diffs": [
+    {
+     "field": "counter.state",
+     "split": "leansol+jit-eager+jit-lazy | litesvm"
+    }
+   ],
+   "known": true,
+   "label": "LiteSVM removes accounts left with zero lamports; single-instruction runners keep them",
+   "ref": null,
+   "count": 7,
+   "example": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidInstructionData",
+    "leansol": "InvalidInstructionData",
+    "litesvm": "IllegalOwner",
+    "jit-eager": "Custom(12884901888)",
+    "jit-lazy": "Custom(12884901888)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidInstructionData",
+     "rawCode": "12884901888",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "0",
+       "data": "23991399918757dd",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "leansol": {
+     "engine": "leansol",
+     "outcome": "rejected",
+     "error": "InvalidInstructionData",
+     "computeUnits": 49,
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "0",
+       "data": "23991399918757dd",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "output": "program   /mnt/c/Users/hp/Documents/Codex/2026-11-29/https-github-com-aeyakovenko-lean-svm/work/lean-svm/build/Lab08a4e96e19734a0794435c9e1c577840.so · 1,256 bytes · 115 instructions\nresult    InvalidInstructionData\nunits     49 of 200,000\nlab-account counter 0 23991399918757dd Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR\naccount   counter      lamports              0   data 23991399918757dd\n"
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "counter",
+       "owner": null
+      }
+     ],
+     "computeUnits": 28,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 28 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "jit-eager": {
+     "accounts": [
+      {
+       "data": "23991399918757dd",
+       "exists": true,
+       "lamports": "0",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 49,
+     "engine": "lean-svm-jit",
+     "error": "Custom(12884901888)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "eager",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    },
+    "jit-lazy": {
+     "accounts": [
+      {
+       "data": "23991399918757dd",
+       "exists": true,
+       "lamports": "0",
+       "name": "counter",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 49,
+     "engine": "lean-svm-jit",
+     "error": "Custom(12884901888)",
+     "executionBackend": "x86-64-byte-executor",
+     "logs": [],
+     "mode": "lazy",
+     "outcome": "rejected",
+     "runtimeLogs": [],
+     "scope": "single instruction in the lean-svm-jit SVM engine; supplied signer flags, separate fee payer excluded from account comparison",
+     "version": "b79f99d"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-01T15:41:40.470Z",
+ "phase": "done",
+ "finishedAt": "2026-12-01T15:43:43.907Z",
+ "binaryHash": "3471f8b58586f753fe2cb86d82640a181dece639f337759095d733f160719e7b",
+ "sourceHash": "b246b14bb84183bedcfaedde9e9a0c0a398899493a67daa3aa0d6709aa4ea3d4",
+ "toolchain": {
+  "lean": "4.36.0",
+  "jit": "b79f99d",
+  "litesvm": "0.18.2"
+ }
+}

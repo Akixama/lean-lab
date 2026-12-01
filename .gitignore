@@ -5,3 +5,4 @@ node_modules/
 toolchain.local.json
 validation.json
 *.log
+fuzz-results/latest.json

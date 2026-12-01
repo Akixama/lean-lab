@@ -1,10 +1,10 @@
-export function parseLean(run) {
+export function parseLean(run, allowEmpty=false) {
   const output=run.stdout||'';
   const outcome=output.match(/^result\s+(.+)$/m)?.[1]?.trim();
   if(!outcome)throw Error(run.error||run.stderr||'Lean runtime did not return an execution report');
   const units=output.match(/^units\s+([\d,]+) of/m)?.[1];
   const accounts=[...output.matchAll(/^lab-account (\S+) (\d+) (\S+) (\S+)$/gm)].map(([,name,lamports,data,owner])=>({name,exists:true,lamports,data:data==='-'?'':data,owner}));
-  if(!accounts.length)throw Error('Lean runtime is missing the Lean Lab account reporting patch');
+  if(!accounts.length&&!allowEmpty)throw Error('Lean runtime is missing the Lean Lab account reporting patch');
   return {engine:'leansol',outcome:outcome==='success'?'success':'rejected',error:outcome==='success'?null:outcome,computeUnits:units?Number(units.replaceAll(',','')):null,logs:[...output.matchAll(/^log\s{7}(.*)$/gm)].map(m=>m[1]),accounts,output};
 }
 export function normalizeError(error){

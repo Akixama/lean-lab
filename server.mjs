@@ -1,11 +1,13 @@
 import http from 'node:http';
-import {readFile,writeFile,mkdir,access} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,access,rm} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {simulate,hex64} from './public/model.mjs';
 import {parseLean,compareReports,compareThreeReports,compareFourReports} from './native-report.mjs';
+import {harnessSource,casesText,parseOracle} from './fuzz/lean-oracle.mjs';
+import {runCampaign} from './fuzz/campaign.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),pub=path.join(root,'public');
 const port=Number(process.env.PORT||4317),repo=process.env.LEAN_SVM_ROOT||path.resolve(root,'../../work/lean-svm');
 let config={};try{config=JSON.parse(await readFile(path.join(root,'toolchain.local.json'),'utf8'));}catch{}
@@ -17,6 +19,47 @@ const builds=new Map();let building=false;
 const sha=s=>createHash('sha256').update(s).digest('hex');
 async function command(exe,args,{cwd=repo,input,timeout=600000}={}){return new Promise(resolve=>{let out='',err='',done=false;let p;const finish=(code,error)=>{if(done)return;done=true;clearTimeout(timer);resolve({code,stdout:out,stderr:err,error});};const timer=setTimeout(()=>{p?.kill();finish(-1,'Command timed out');},timeout);try{const inLinux=distro&&(exe===lake||exe===leansol);if(inLinux){args=['-d',distro,'--cd',linuxPath(cwd),'--exec',exe,...args.map(linuxPath)];exe='wsl.exe';}p=spawn(exe,args,{cwd,shell:false,windowsHide:true});p.stdout.on('data',d=>{out+=d;if(out.length>2000000){p.kill();finish(-1,'Output limit exceeded');}});p.stderr.on('data',d=>{err+=d;if(err.length>2000000){p.kill();finish(-1,'Output limit exceeded');}});p.on('error',e=>finish(-1,e.message));p.on('close',code=>finish(code));p.stdin.end(input||'');}catch(e){finish(-1,e.message);}});}
 async function available(exe){if(!exe)return false;const r=await command(exe,[exe===leansol?'--help':'--version'],{cwd:root,timeout:distro&&(exe===lake||exe===leansol)?20000:5000});return !r.error&&r.code===0;}
+async function runEngines(build,instruction,accounts){
+  const args=['run',build.binary,'--data',instruction,'--full'];accounts.forEach(x=>args.push('--account',x));const run=await command(leansol,args,{cwd:root,timeout:30000});
+  if(run.error)return {error:run.error};
+  const lean=parseLean(run,accounts.length===0);let comparison=null,agaveReport=null,comparisonError=null,jitReport=null,jitError=null,threeWay=null,jitLazy=null,jitLazyError=null,fourWay=null;
+  if(agave){const other=await command(agave,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction,accounts}),timeout:30000});
+    try{if(other.code!==0)throw Error(other.error||other.stderr||'Comparison runner failed');agaveReport=JSON.parse(other.stdout);comparison=compareReports(lean,agaveReport);}catch(e){comparisonError=e.message;}}
+  if(await available(jit)){
+    const input=mode=>JSON.stringify({binary:build.binary,program:build.program,instruction,accounts,mode});
+    for(const mode of ['eager','lazy']){
+      const other=await command(jit,[],{cwd:root,input:input(mode),timeout:30000});
+      try{if(other.code!==0)throw Error(other.error||other.stderr||`JIT ${mode} runner failed`);const report=JSON.parse(other.stdout);if(report.mode!==mode)throw Error(`JIT runner returned the wrong mode: ${report.mode}`);if(mode==='eager')jitReport=report;else jitLazy=report;}catch(e){if(mode==='eager')jitError=e.message;else jitLazyError=e.message;}
+    }
+    if(agaveReport&&jitReport)threeWay=compareThreeReports(lean,agaveReport,jitReport);
+    if(agaveReport&&jitReport&&jitLazy)fourWay=compareFourReports(lean,agaveReport,jitReport,jitLazy);
+  }
+  return {lean,agave:agaveReport,jit:jitReport,jitLazy,comparison,comparisonError,threeWay,fourWay,jitError,jitLazyError};
+}
+let fuzz=null;
+// Runs the program's Lean definition on each case's exact input buffer (see fuzz/lean-oracle.mjs).
+async function runOracle(build,list){
+  if(!Array.isArray(list)||!list.length||list.length>400)throw Error('Send between 1 and 400 cases.');
+  const cases=list.map((c,i)=>({...validateCase(c),id:String(i)}));const mod='Lab'+build.id,harness=path.join(repo,'build',mod+'Oracle.lean'),input=path.join(repo,'build',mod+'Oracle-'+randomUUID().slice(0,8)+'.txt');
+  await writeFile(harness,harnessSource(mod,build.program));await writeFile(input,casesText(cases));
+  try{const run=await command(lake,['env','lean','--run',harness,input],{timeout:600000});
+    const reports=parseOracle(run.stdout,cases);if(run.code!==0||reports.some(r=>!r))throw Error('Lean oracle failed: '+(run.stdout+run.stderr+(run.error||'')).slice(-2000));
+    return reports;}finally{await rm(input,{force:true});}
+}
+// Raw fuzz cases: account metas and instruction bytes. Names map to sha256 keys in every engine.
+function validateCase(c){
+  const name=/^[a-z][a-z0-9-]{0,31}$/,u64=v=>/^\d{1,20}$/.test(v)&&BigInt(v)<(1n<<64n);
+  if(!c||typeof c.instruction!=='string'||!/^([0-9a-f]{2}){0,1232}$/.test(c.instruction))throw Error('Instruction must be lowercase hex, at most 1232 bytes.');
+  if(!Array.isArray(c.accounts)||c.accounts.length>6)throw Error('Use at most 6 accounts.');
+  const accounts=c.accounts.map(a=>{
+    if(!a||!name.test(a.name)||['program','system'].includes(a.name))throw Error('Invalid account name.');
+    if(!(['program','system'].includes(a.owner)||name.test(a.owner)))throw Error('Invalid account owner.');
+    if(!u64(String(a.lamports)))throw Error('Lamports must be a UInt64.');
+    if(typeof a.data!=='string'||!/^([0-9a-f]{2}){0,4096}$/.test(a.data))throw Error('Account data must be lowercase hex, at most 4096 bytes.');
+    return {name:a.name,owner:a.owner,lamports:String(a.lamports),data:a.data,signer:Boolean(a.signer),writable:Boolean(a.writable)};
+  });
+  return {instruction:c.instruction,accounts};
+}
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){let s='';for await(const b of req){s+=b;if(s.length>200000)throw Error('Request too large');}return JSON.parse(s||'{}');}
 const server=http.createServer(async(req,res)=>{try{
@@ -57,21 +100,34 @@ const server=http.createServer(async(req,res)=>{try{
     const modeled=simulate(build.program,b.scenario);if(!leansol)return send(res,503,{error:'leansol is not configured. Set LEANSOL_BIN before native execution.'});
     const s=b.scenario,hash=x=>sha(x),flags=(sign,w)=>`${sign?'s':''}${w?'w':''}`;
     let accounts=build.program==='Counter'?[`counter:${s.owner?'program':'system'}:1000000:${hex64(s.value)}:${flags(s.signer,s.writable)}`]:[`authority:system:1000000::${flags(s.signer,false)}`,`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.writable)}`,s.alias?`vault:${s.owner?'program':'system'}:${s.value}:${hash(s.authority?'authority':'stranger')}:${flags(false,s.destWritable)}`:`destination:system:${s.destination}::${flags(false,s.destWritable)}`];
-    const args=['run',build.binary,'--data',modeled.instruction,'--full'];accounts.forEach(x=>args.push('--account',x));const run=await command(leansol,args,{cwd:root,timeout:30000});
-    if(run.error)return send(res,503,{error:run.error});
-    const lean=parseLean(run);let comparison=null,agaveReport=null,comparisonError=null,jitReport=null,jitError=null,threeWay=null,jitLazy=null,jitLazyError=null,fourWay=null;
-    if(agave){const other=await command(agave,[],{cwd:root,input:JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts}),timeout:30000});
-      try{if(other.code!==0)throw Error(other.error||other.stderr||'Comparison runner failed');agaveReport=JSON.parse(other.stdout);comparison=compareReports(lean,agaveReport);}catch(e){comparisonError=e.message;}}
-    if(await available(jit)){
-      const input=mode=>JSON.stringify({binary:build.binary,program:build.program,instruction:modeled.instruction,accounts,mode});
-      for(const mode of ['eager','lazy']){
-        const other=await command(jit,[],{cwd:root,input:input(mode),timeout:30000});
-        try{if(other.code!==0)throw Error(other.error||other.stderr||`JIT ${mode} runner failed`);const report=JSON.parse(other.stdout);if(report.mode!==mode)throw Error(`JIT runner returned the wrong mode: ${report.mode}`);if(mode==='eager')jitReport=report;else jitLazy=report;}catch(e){if(mode==='eager')jitError=e.message;else jitLazyError=e.message;}
-      }
-      if(agaveReport&&jitReport)threeWay=compareThreeReports(lean,agaveReport,jitReport);
-      if(agaveReport&&jitReport&&jitLazy)fourWay=compareFourReports(lean,agaveReport,jitReport,jitLazy);
-    }
-    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,lean,agave:agaveReport,jit:jitReport,jitLazy,comparison,comparisonError,threeWay,fourWay,jitError,jitLazyError,timestamp:new Date().toISOString()});
+    const r=await runEngines(build,modeled.instruction,accounts);if(r.error)return send(res,503,{error:r.error});
+    return send(res,200,{engine:'native',program:build.program,scenario:b.scenario,sourceHash:build.sourceHash,binaryHash:build.binaryHash,...r,timestamp:new Date().toISOString()});
+  }
+  if(req.method==='POST'&&url.pathname==='/api/fuzz-run'){
+    const b=await body(req),build=builds.get(b.buildId);if(!build||build.sourceHash!==sha(b.source||''))return send(res,409,{error:'Build the current source before fuzzing.'});
+    if(!leansol)return send(res,503,{error:'leansol is not configured.'});
+    const c=validateCase(b.case);const r=await runEngines(build,c.instruction,c.accounts.map(a=>`${a.name}:${a.owner}:${a.lamports}:${a.data}:${a.signer?'s':''}${a.writable?'w':''}`));
+    if(r.error)return send(res,503,{error:r.error});return send(res,200,{case:c,...r});
+  }
+  if(req.method==='POST'&&url.pathname==='/api/lean-oracle'){
+    const b=await body(req),build=builds.get(b.buildId);if(!build||build.sourceHash!==sha(b.source||''))return send(res,409,{error:'Build the current source before running the Lean oracle.'});
+    if(!Array.isArray(b.cases)||!b.cases.length||b.cases.length>400)return send(res,400,{error:'Send between 1 and 400 cases.'});
+    return send(res,200,{reports:await runOracle(build,b.cases)});
+  }
+  if(req.method==='POST'&&url.pathname==='/api/fuzz/start'){
+    const b=await body(req),build=builds.get(b.buildId);if(!build||build.sourceHash!==sha(b.source||''))return send(res,409,{error:'Build the current source before fuzzing.'});
+    if(fuzz&&!['done','failed'].includes(fuzz.phase))return send(res,409,{error:'A fuzz campaign is already running.'});
+    const cases=Math.min(Math.max(Number(b.cases)||200,10),5000),seed=Number(b.seed)||Math.floor(Math.random()*1e9);
+    fuzz={program:build.program,seed,total:cases,done:0,phase:'starting',findings:[],binaryHash:build.binaryHash,sourceHash:build.sourceHash};
+    const exec={engines:async c=>{const v=validateCase(c),r=await runEngines(build,v.instruction,v.accounts.map(a=>`${a.name}:${a.owner}:${a.lamports}:${a.data}:${a.signer?'s':''}${a.writable?'w':''}`));if(r.error)throw Error(r.error);return {leansol:r.lean,litesvm:r.agave,'jit-eager':r.jit,'jit-lazy':r.jitLazy};},oracle:cs=>runOracle(build,cs)};
+    runCampaign({program:build.program,cases,seed},exec,s=>{fuzz={...s,binaryHash:build.binaryHash,sourceHash:build.sourceHash};})
+      .then(async s=>{await mkdir(path.join(root,'fuzz-results'),{recursive:true});const out=JSON.stringify({...fuzz,toolchain:{lean:'4.36.0',jit:'b79f99d',litesvm:'0.18.2'}},null,1);const name=`${s.program.toLowerCase()}-${s.seed}.json`;await writeFile(path.join(root,'fuzz-results',name),out);await writeFile(path.join(root,'fuzz-results','latest.json'),out);fuzz.saved='fuzz-results/'+name;})
+      .catch(e=>{fuzz={...fuzz,phase:'failed',error:e.message};});
+    return send(res,202,{started:true,seed,cases});
+  }
+  if(url.pathname==='/api/fuzz/status'){
+    if(fuzz)return send(res,200,fuzz);
+    try{return send(res,200,JSON.parse(await readFile(path.join(root,'fuzz-results','latest.json'),'utf8')));}catch{return send(res,200,{phase:'idle'});}
   }
   if(req.method!=='GET')return send(res,404,{error:'Not found'});
   const rel=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(pub,'.'+rel);if(!file.startsWith(pub+path.sep))return send(res,403,{error:'Forbidden'});
