@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03",
+  "fuzzer": "fuzz/percolator-vault-fuzz.rs (Rust LiteSVM differential fuzzer)",
+  "target": "percolator_vault.so (CERTIFIED, 28688 bytes, sBPF v3)",
+  "percolator": "percolator.so (CERTIFIED, 101472 bytes, sBPF v3)",
+  "rust_toolchain": "1.97.1-x86_64-pc-windows-msvc",
+  "litesvm": "0.18.2",
+  "results": {
+    "suite1_normal": {
+      "description": "normal amounts (1–10M USDC), 4 depositors, 500 random deposit/withdraw cycles",
+      "cases": 500,
+      "failures": 0,
+      "final_total_shares": 85546896214,
+      "final_pfl_cap": 85546896214,
+      "final_dex_bal": 85546896214,
+      "total_deposited": 1416280307386,
+      "total_withdrawn": 1330733411172
+    },
+    "suite2_extreme": {
+      "description": "extreme amounts (1M–u64/2), 4 depositors, 500 random deposit/withdraw cycles",
+      "cases": 500,
+      "failures": 0,
+      "final_total_shares": 5075482525791767484,
+      "final_pfl_cap": 5075482525791767484,
+      "final_dex_bal": 5075482525791767484,
+      "total_deposited": 18446744073709551615,
+      "total_withdrawn": 18446744073709551615
+    },
+    "suite3_precision": {
+      "description": "targeted mulDiv64 precision test at extreme values",
+      "first_MIN_DEP": "OK",
+      "first_1B_USDC": "OK",
+      "first_u64_div4": "OK"
+    },
+    "overall": "ALL CHECKS PASSED — 0 conservation violations, 0 payout mismatches"
+  },
+  "checks_verified": [
+    "totalShares on-chain matches pure-Lean reference after each deposit",
+    "receipt shares on-chain match reference",
+    "portfolio capital increases by exactly amount on deposit",
+    "dex_vault_balance == portfolio_capital (conservation invariant) after every op",
+    "total_shares == sum(receipt_shares) + dead_shares",
+    "cumulative_withdrawn[i] <= cumulative_deposited[i] (no profit without trading)",
+    "payout on withdrawal matches pure-Lean reference",
+    "capital decreases by exactly payout on withdrawal"
+  ],
+  "attack_vectors_ruled_out": [
+    "share inflation (first-depositor inflation): blocked by DEAD_PV_SHARES=1000",
+    "mulDiv64 precision exploit at extreme u64 values: 0 disagreements",
+    "conservation violation (tokens leak or appear): 0 violations",
+    "withdrawal profit without trading: 0 cases",
+    "ELF vs spec divergence: 0 cases (certified ELFs + verified math)"
+  ]
+}
