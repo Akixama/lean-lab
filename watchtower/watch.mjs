@@ -13,6 +13,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {git} from './lib/process.mjs';
 import {summarize} from './lib/summary.mjs';
+import {mainnetFeatures} from './lib/reference.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const resultsDir = path.join(here, 'results');
@@ -66,7 +67,7 @@ export async function checkCommit(target, dir, sha, {scale = 1, suites, programs
   log(`[${target.id}] ${info.short} ${info.message.slice(0, 70)}`);
   const started = Date.now();
   const result = await runConformance({target, checkout: dir, targetDir: process.env.WATCHTOWER_CARGO_TARGET || path.join(workDir, `target-${target.id}`), out, scale, suites, programs,
-    log: line => { if (/^\s*(Compiling lean-svm-jit|Finished|Running|error(\[|:))|identical eager/.test(line)) log('  ' + line.trim()); }});
+    log: line => { if (/^\s*(Compiling lean-svm-jit|Finished|Running|error(\[|:))|identical |replayed|exporting|building/.test(line)) log('  ' + line.trim()); }});
   const record = {target: target.id, ...info, checkedAt: new Date().toISOString(), seconds: Math.round((Date.now() - started) / 1000), scale};
   const report = await readJson(out, null);
   if (result.code === 0 && report) Object.assign(record, {status: 'ok'}, report);
@@ -81,7 +82,8 @@ async function save(target, record) {
   await writeFile(path.join(dir, `${record.sha}.json`), JSON.stringify(record, null, 1));
   const config = await readJson(path.join(here, 'targets.json'), {});
   const index = await readJson(path.join(resultsDir, 'index.json'), {targets: []});
-  index.reference = config.reference;
+  const features = await mainnetFeatures();
+  index.reference = {...config.reference, ...(features ? {mainnetSlot: features.slot, addedFeatures: features.missing.map(f => f.name)} : {})};
   let entry = index.targets.find(t => t.id === target.id);
   if (!entry) { entry = {id: target.id, commits: []}; index.targets.push(entry); }
   Object.assign(entry, {name: target.name, about: target.about, repo: target.repo, branch: target.branch});
@@ -105,7 +107,7 @@ async function pass(o) {
       const record = await checkCommit(target, dir, sha, {...o, programs: o.programs || await corpusPrograms()});
       await save(target, record);
       const s = summarize(record);
-      console.log(`[${target.id}] ${s.short}: ${s.status}${s.cases ? `, ${s.cases} cases, identical eager ${s.identical.eager} lazy ${s.identical.lazy}, ${s.findings} finding groups` : ''}`);
+      console.log(`[${target.id}] ${s.short}: ${s.status}${s.cases ? `, ${s.cases} cases, identical ${Object.entries(s.identical).map(([e, n]) => `${e} ${n}`).join(', ')}, ${s.findings} finding groups` : ''}`);
     }
   }
 }

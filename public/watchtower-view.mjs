@@ -10,6 +10,8 @@ const SEVERITY = [
 ];
 const severity = d => SEVERITY.find(([, , test]) => test(d))[0];
 const pct = (n, d) => d ? Math.round(1000 * n / d) / 10 : 0;
+// Engines differ per target (eager and lazy for lean-svm-jit, leansol for Lean Client); score the worst.
+const worst = identical => { const v = Object.values(identical || {}); return v.length ? Math.min(...v) : 0; };
 
 async function load(route) {
   const url = hosted ? route.replace('/api/watchtower', 'watchtower') + '.json' : route;
@@ -19,7 +21,7 @@ async function load(route) {
 }
 
 function scoreBar(c) {
-  const ok = pct(Math.min(c.identical.eager, c.identical.lazy), c.cases);
+  const ok = pct(worst(c.identical), c.cases);
   return `<span class="wt-bar" title="${ok}% identical"><i style="width:${ok}%"></i></span>`;
 }
 
@@ -45,28 +47,34 @@ function detailHTML() {
   if (detail.status !== 'ok' || !detail.suites) {
     return `<div class="wt-detail"><h3>${esc(detail.short)} · ${esc(detail.status)}</h3><pre class="wt-log">${esc(detail.log || 'No result.')}</pre></div>`;
   }
+  const engines = detail.engines || Object.keys(detail.suites[0]?.identical || {});
   const findings = detail.suites.flatMap(s => s.divergences.map(d => [s.name, d]))
     .sort((a, b) => SEVERITY.findIndex(x => x[0] === severity(a[1])) - SEVERITY.findIndex(x => x[0] === severity(b[1])) || b[1].count - a[1].count);
   return `<div class="wt-detail">
     <div class="wt-detail-head"><div><div class="eyebrow">${esc(detail.target)} · ${esc(detail.short)}</div><h3>${esc(detail.message)}</h3>
     <p>${esc(detail.author)} · ${esc((detail.date || '').slice(0, 10))} · checked in ${esc(detail.seconds)} s against ${esc(detail.reference)}</p></div></div>
-    <table class="wt-suites"><thead><tr><th>Suite</th><th>Cases</th><th>Identical (eager)</th><th>Identical (lazy)</th><th>Finding groups</th></tr></thead><tbody>
+    <table class="wt-suites"><thead><tr><th>Suite</th><th>Cases</th>${engines.map(e => `<th>Identical (${esc(e)})</th>`).join('')}<th>Finding groups</th></tr></thead><tbody>
     ${detail.suites.map(s => `<tr title="${esc(s.about)}"><td><strong>${esc(s.name)}</strong><small>${esc(s.about)}</small></td><td>${s.cases}</td>
-      <td>${s.identical.eager} <span class="wt-pct">${pct(s.identical.eager, s.cases)}%</span></td><td>${s.identical.lazy} <span class="wt-pct">${pct(s.identical.lazy, s.cases)}%</span></td>
+      ${engines.map(e => `<td>${s.identical[e] ?? 0} <span class="wt-pct">${pct(s.identical[e] ?? 0, s.cases)}%</span></td>`).join('')}
       <td>${s.divergences.length}</td></tr>`).join('')}</tbody></table>
     <h4>Divergences <span>${findings.length} groups, each with its first reproducer</span></h4>
     ${findings.length ? findings.map(([suite, d]) => findingHTML(suite, d)).join('') : '<p class="wt-clean">Every case identical to Agave: outcome, error, every account byte, logs and compute units.</p>'}
   </div>`;
 }
 
+const latestScore = t => { const c = t.commits[0]; return c?.cases ? worst(c.identical) / c.cases : -1; };
+
 function render() {
-  const targets = index?.targets || [];
+  // ranked by the latest commit's score
+  const targets = [...(index?.targets || [])].sort((a, b) => latestScore(b) - latestScore(a));
+  const ref = index?.reference || {};
+  const synced = ref.mainnetSlot ? `<p class="wt-sync">Mainnet features as of slot ${Number(ref.mainnetSlot).toLocaleString()}${ref.addedFeatures?.length ? ` · ${ref.addedFeatures.length} newer than LiteSVM turned on` : ''}</p>` : '';
   root.innerHTML = `
   <div class="wt-top">
-    <div class="wt-ref"><span class="wt-dot"></span><div><small>Reference</small><strong>${esc(index?.reference?.name || 'LiteSVM')}</strong><p>${esc(index?.reference?.about || '')}</p></div></div>
-    ${targets.map(t => { const c = t.commits[0]; return `<div class="wt-target"><div><small>Tracked runtime</small><strong>${esc(t.name)}</strong><p>${esc(t.about)}</p>
+    <div class="wt-ref"><span class="wt-dot"></span><div><small>Reference</small><strong>${esc(ref.name || 'LiteSVM')}</strong><p>${esc(ref.about || '')}</p>${synced}</div></div>
+    ${targets.map((t, rank) => { const c = t.commits[0]; return `<div class="wt-target"><div><small>#${rank + 1} · Tracked runtime</small><strong>${esc(t.name)}</strong><p>${esc(t.about)}</p>
       <a href="${esc(t.repo.replace(/\.git$/, ''))}" target="_blank" rel="noreferrer">${esc(t.repo.replace('https://github.com/', '').replace(/\.git$/, ''))} ↗</a></div>
-      ${c && c.cases ? `<div class="wt-score"><b>${pct(Math.min(c.identical.eager, c.identical.lazy), c.cases)}%</b><span>identical at ${esc(c.short)}</span><span>${c.cases.toLocaleString()} cases · ${c.behavior} behavior groups</span></div>` : ''}</div>`; }).join('')}
+      ${c && c.cases ? `<div class="wt-score"><b>${pct(worst(c.identical), c.cases)}%</b><span>identical at ${esc(c.short)}</span><span>${c.cases.toLocaleString()} cases · ${c.behavior} behavior groups</span></div>` : ''}</div>`; }).join('')}
   </div>
   ${targets.length ? `<div class="wt-grid">
     <section class="wt-timeline"><h4>Commits <span>${hosted ? 'snapshot' : 'newest first'}</span></h4>${targets.map(t => t.commits.map(c => commitRow(t, c)).join('')).join('')}</section>
@@ -87,6 +95,6 @@ export async function renderWatchtower(el, isHosted) {
   root = el; hosted = isHosted;
   try { index = await load('/api/watchtower'); } catch { index = {targets: []}; }
   render();
-  const first = index.targets[0]?.commits[0];
-  if (first && !selected) open(index.targets[0].id, first.sha);
+  const top = [...index.targets].sort((a, b) => latestScore(b) - latestScore(a))[0];
+  if (top?.commits[0] && !selected) open(top.id, top.commits[0].sha);
 }

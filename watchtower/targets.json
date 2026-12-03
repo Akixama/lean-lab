@@ -1,7 +1,7 @@
 {
   "reference": {
-    "name": "LiteSVM 0.18.2",
-    "about": "Agave 4.3 program runtime with mainnet features; runs the real SPL Token (p-token), Token-2022 and ATA programs"
+    "name": "Agave 4.3 at mainnet's features",
+    "about": "LiteSVM 0.18.2 with every feature live on mainnet-beta, read from the chain. Real SPL Token, Token-2022 and ATA programs."
   },
   "targets": [
     {
@@ -13,6 +13,15 @@
       "adapter": "lean-svm-jit",
       "crate": "crates/lean-svm-jit",
       "toolchain": "1.97.1"
+    },
+    {
+      "id": "lean-client",
+      "name": "Lean Client",
+      "about": "Solana validator client written in Lean 4; its bank applies each signed transaction (leansol tx): fee, budget, instructions, rent, commit or roll back",
+      "repo": "https://github.com/MidTermDev/lean-Solana-client.git",
+      "branch": "main",
+      "adapter": "lean-client",
+      "wsl": "LeanLab"
     }
   ]
 }

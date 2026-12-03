@@ -150,6 +150,7 @@ macro_rules! execute {
         for (_, key, acc) in &$case.accounts {
             if let Some(a) = acc { svm.set_account(*key, a.clone()).unwrap(); }
         }
+        let mut wire = vec![];
         let snapshot = if let Some(e) = load_error {
             Snapshot { outcome: "ProgramLoadRejected".into(), raw_error: e, compute_units: 0, logs: vec![], accounts: vec![] }
         } else {
@@ -157,6 +158,7 @@ macro_rules! execute {
             let mut signers: Vec<&Keypair> = vec![&payer];
             signers.extend($case.signers.iter());
             let tx = VersionedTransaction::try_new(VersionedMessage::Legacy(msg), &signers).unwrap();
+            wire = wire_transaction(&tx);
             let (outcome, raw_error, compute_units, logs) = match svm.send_transaction(tx) {
                 Ok(m) => ("ok".to_string(), String::new(), m.compute_units_consumed, program_logs(&m.logs)),
                 Err(f) => { let raw = format!("{:?}", f.err); ($normalize(&raw), raw, f.meta.compute_units_consumed, program_logs(&f.meta.logs)) }
@@ -166,16 +168,107 @@ macro_rules! execute {
             }).collect();
             Snapshot { outcome, raw_error, compute_units, logs, accounts }
         };
-        snapshot
+        (snapshot, wire)
     }};
 }
 
-fn run_reference(case: &Case) -> Snapshot {
-    execute!(ReferenceSvm::new(), case, normalize_reference)
+/// The reference result and the exact signed transaction it ran (Solana wire format).
+fn run_reference(case: &Case) -> (Snapshot, Vec<u8>) {
+    execute!(reference_svm(), case, normalize_reference)
+}
+
+/// LiteSVM with its mainnet feature set, plus any feature ids in WATCHTOWER_FEATURES (comma-separated):
+/// for features mainnet turned on after the LiteSVM release.
+fn reference_svm() -> ReferenceSvm {
+    let extra = std::env::var("WATCHTOWER_FEATURES").unwrap_or_default();
+    if extra.trim().is_empty() { return ReferenceSvm::new(); }
+    let mut features = ReferenceSvm::mainnet_feature_set();
+    for id in extra.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+        features.activate(&id.parse::<Address>().expect("WATCHTOWER_FEATURES: a base58 feature id"), 0);
+    }
+    // LiteSVM::new()'s steps, with the features set first: the program runtime is built from them.
+    ReferenceSvm::default().with_feature_set(features).with_builtins().with_lamports(1_000_000_000_000_000_000)
+        .with_sysvars().with_feature_accounts().with_default_programs().with_sigverify(true).with_blockhash_check(true)
 }
 
 fn run_target(case: &Case, mode: JitMode) -> Snapshot {
-    execute!(TargetSvm::new().with_jit_mode(mode), case, normalize_target)
+    execute!(TargetSvm::new().with_jit_mode(mode), case, normalize_target).0
+}
+
+fn shortvec(out: &mut Vec<u8>, mut n: usize) {
+    loop {
+        let byte = (n & 0x7f) as u8;
+        n >>= 7;
+        if n == 0 { out.push(byte); return; }
+        out.push(byte | 0x80);
+    }
+}
+
+/// A legacy transaction in the wire format wallets and RPC nodes pass around.
+fn wire_transaction(tx: &VersionedTransaction) -> Vec<u8> {
+    let VersionedMessage::Legacy(m) = &tx.message else { unreachable!("cases are legacy transactions") };
+    let mut out = vec![];
+    shortvec(&mut out, tx.signatures.len());
+    for s in &tx.signatures { out.extend_from_slice(s.as_ref()); }
+    out.extend([m.header.num_required_signatures, m.header.num_readonly_signed_accounts, m.header.num_readonly_unsigned_accounts]);
+    shortvec(&mut out, m.account_keys.len());
+    for k in &m.account_keys { out.extend_from_slice(k.as_ref()); }
+    out.extend_from_slice(m.recent_blockhash.as_ref());
+    shortvec(&mut out, m.instructions.len());
+    for ix in &m.instructions {
+        out.push(ix.program_id_index);
+        shortvec(&mut out, ix.accounts.len());
+        out.extend_from_slice(&ix.accounts);
+        shortvec(&mut out, ix.data.len());
+        out.extend_from_slice(&ix.data);
+    }
+    out
+}
+
+fn base64(data: &[u8]) -> String {
+    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
+    for c in data.chunks(3) {
+        let n = ((c[0] as u32) << 16) | ((*c.get(1).unwrap_or(&0) as u32) << 8) | *c.get(2).unwrap_or(&0) as u32;
+        for i in 0..4 { out.push(if i <= c.len() { A[((n >> (18 - 6 * i)) & 63) as usize] as char } else { '=' }); }
+    }
+    out
+}
+
+// ---------------------------------------------------------------------------------------------
+// Export: each case as a signed transaction, its accounts before, its programs and the reference
+// result, so runtimes without a Rust API (e.g. Lean Client's `leansol tx`) can be checked.
+
+struct Exporter { dir: std::path::PathBuf, cases: std::fs::File, programs: std::collections::HashSet<String> }
+static EXPORT: std::sync::Mutex<Option<Exporter>> = std::sync::Mutex::new(None);
+
+fn snapshot_json(s: &Snapshot) -> String {
+    let accounts: Vec<String> = s.accounts.iter().map(|(name, a)| match a {
+        Some((l, o, d)) => format!("{{\"name\":{},\"state\":{{\"lamports\":\"{l}\",\"owner\":{},\"data\":{}}}}}", json_str(name), json_str(o), json_str(d)),
+        None => format!("{{\"name\":{},\"state\":null}}", json_str(name)),
+    }).collect();
+    format!("{{\"outcome\":{},\"raw\":{},\"computeUnits\":{},\"logs\":[{}],\"accounts\":[{}]}}",
+        json_str(&s.outcome), json_str(&s.raw_error), s.compute_units, s.logs.iter().map(|l| json_str(l)).collect::<Vec<_>>().join(","), accounts.join(","))
+}
+
+fn export_case(suite: &str, n: u64, case: &Case, reference: &Snapshot, wire: &[u8]) {
+    let mut guard = EXPORT.lock().unwrap();
+    let Some(ex) = guard.as_mut() else { return };
+    let mut programs = vec![];
+    for (id, elf) in &case.programs {
+        let name = format!("{}.so", hex(&Sha256::hash_slices(&[elf])));
+        if ex.programs.insert(name.clone()) { std::fs::write(ex.dir.join("programs").join(&name), elf).unwrap(); }
+        programs.push(format!("{{\"id\":{},\"file\":{}}}", json_str(&id.to_string()), json_str(&format!("programs/{name}"))));
+    }
+    let accounts: Vec<String> = case.accounts.iter().map(|(name, key, acc)| match acc {
+        Some(a) => format!("{{\"name\":{},\"key\":{},\"owner\":{},\"lamports\":\"{}\",\"data\":{}}}", json_str(name), json_str(&key.to_string()), json_str(&a.owner.to_string()), a.lamports, json_str(&hex(&a.data))),
+        None => format!("{{\"name\":{},\"key\":{},\"absent\":true}}", json_str(name), json_str(&key.to_string())),
+    }).collect();
+    let payer = Keypair::new_from_array([7u8; 32]).pubkey();
+    let line = format!("{{\"suite\":{},\"n\":{n},\"describe\":{},\"tx\":{},\"payer\":{},\"payerLamports\":\"100000000000\",\"slot\":{},\"accounts\":[{}],\"programs\":[{}],\"reference\":{}}}\n",
+        json_str(suite), json_str(&case.describe), json_str(&base64(wire)), json_str(&payer.to_string()), CLOCK.slot, accounts.join(","), programs.join(","), snapshot_json(reference));
+    use std::io::Write;
+    ex.cases.write_all(line.as_bytes()).unwrap();
 }
 
 /// Which aspects differ: outcome (success vs failure), error, account state, logs, compute units.
@@ -224,8 +317,10 @@ impl SuiteReport {
     }
 
     fn record(&mut self, case: &Case) {
-        let reference = run_reference(case);
+        let (reference, wire) = run_reference(case);
+        export_case(self.name, self.cases, case, &reference, &wire);
         self.cases += 1;
+        if std::env::var("WATCHTOWER_EXPORT_ONLY").is_ok() { return; }
         for (i, (mode, label)) in [(JitMode::Eager, "eager"), (JitMode::OnTheFly, "lazy")].into_iter().enumerate() {
             let target = run_target(case, mode);
             let diff = differences(&reference, &target);
@@ -679,6 +774,12 @@ fn watchtower() {
     let enabled = |name: &str| only.as_ref().map_or(true, |o| o.iter().any(|s| s == name));
     let started = std::time::Instant::now();
     let mut reports = vec![];
+    if let Ok(dir) = std::env::var("WATCHTOWER_EXPORT") {
+        let dir = std::path::PathBuf::from(dir);
+        std::fs::create_dir_all(dir.join("programs")).expect("create export directory");
+        let cases = std::fs::File::create(dir.join("cases.jsonl")).expect("create cases.jsonl");
+        *EXPORT.lock().unwrap() = Some(Exporter { dir, cases, programs: Default::default() });
+    }
 
     if enabled("sbpf") {
         let mut s = SuiteReport::new("sbpf", "Generated sBPF v3 programs: long ALU/memory sequences, bounded loops, branches, memset/memcpy/memmove/memcmp and logging syscalls, custom and builtin return codes");
@@ -726,6 +827,10 @@ fn watchtower() {
     json.push_str(&reports.iter().map(|s| s.json()).collect::<Vec<_>>().join(","));
     json.push_str("]}");
     std::fs::write(&out, json).expect("write WATCHTOWER_OUT");
+    if let Some(ex) = EXPORT.lock().unwrap().as_ref() {
+        let suites: Vec<String> = reports.iter().map(|s| format!("{{\"name\":{},\"about\":{},\"cases\":{}}}", json_str(s.name), json_str(s.about), s.cases)).collect();
+        std::fs::write(ex.dir.join("suites.json"), format!("[{}]", suites.join(","))).expect("write suites.json");
+    }
     for s in &reports {
         let groups: u64 = s.groups.values().map(|g| g.count).sum();
         println!("{:<11} {:>5} cases  identical eager {:>5} lazy {:>5}  divergent results {groups}", s.name, s.cases, s.identical[0], s.identical[1]);

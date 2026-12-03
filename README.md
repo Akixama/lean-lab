@@ -1,18 +1,134 @@
 # Lean Lab
 
-A localhost workbench for editing, compiling and comparing Lean Solana programs. It builds on aeyakovenko/lean-svm and MidTermDev's Lean runtime; it is a developer tool, not a validator or a new AMM.
+**An independent conformance lab for Solana runtimes.** Solana now has more than one implementation of its
+execution rules: Agave, Firedancer, and new ones written in Lean. They must all agree, byte for byte, or the
+network forks. Lean Lab checks that they do. It replays the same signed transactions through each runtime,
+compares every result with Agave as it runs on mainnet today, and publishes a score for each commit along
+with a reproducer for every divergence.
 
-## Web preview
+Lean Lab has no stake in any runtime it checks. It does not use their test suites. It brings its own corpus
+and its own reference, and it reads the reference's rules from the chain itself.
+
+| | |
+|---|---|
+| [**Watchtower**](#watchtower) | Per-commit conformance record for every tracked runtime, against Agave with mainnet's live feature set |
+| [**Differential fuzzer**](#differential-fuzzer) | Five-way fuzzing of Lean programs: the Lean specification, leansol, LiteSVM and both JIT modes |
+| [**Workbench**](#workbench) | Edit, compile, prove and run a Lean Solana program in three engines from one page |
+| [**Mainnet feature tracker**](#the-reference) | Reads which runtime features are live on mainnet-beta and keeps the reference in step |
+
+### Scoreboard
+
+The same 2,550 transactions in each runtime, compared with Agave 4.3 at mainnet's features as of slot
+477,131,709 (3 December 2026). Identical means the same outcome, error, every byte of every account, program
+logs and compute units.
+
+| Runtime | Commit | Identical | sBPF | System | SPL Token | Token-2022 | ATA | Lean programs |
+|---|---|---|---|---|---|---|---|---|
+| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) (`leansol tx`) | `25ba439` | **2,312 (90.7%)** | 224/300 | 389/400 | 375/400 | 370/400 | 204/300 | 750/750 |
+| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) (eager and lazy) | `78c404a` | **1,881 (73.8%)** | 253/300 | 78/400 | 400/400 | 400/400 | 0/300 | 750/750 |
+
+### What it has found
+
+| Runtime | Finding | Status |
+|---|---|---|
+| lean-svm-jit | Builtin program errors returned undecoded (`InsufficientFunds` as `Custom(25769803776)`) | Fixed upstream ([#3](https://github.com/aeyakovenko/lean-svm-jit/pull/3)) |
+| lean-svm-jit | Rent-state transitions not enforced | Fixed upstream ([#4](https://github.com/aeyakovenko/lean-svm-jit/pull/4)) |
+| lean-svm-jit | Built-in SPL Token accepted what the real program rejects; writes lost when an instruction names an account twice | Fixed upstream ([#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5)) |
+| lean-svm-jit | Token-2022 diverged from the real program | Fixed upstream ([#6](https://github.com/aeyakovenko/lean-svm-jit/issues/6)) |
+| lean-svm-jit | System program and Associated Token Account diverge from Agave | Fix open ([#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7)) |
+| lean-svm-jit | Runs the program-input ABI from before slot 473,904,000. Mainnet now maps account data directly and rejects a write past an account's data (`InvalidRealloc`); the JIT commits it | New |
+| Lean Client | Post-transaction balance check predates SIMD-0392 (live since slot 443,664,000): an account below the rent minimum may lose lamports but not gain them, and may change owner. Agave enforces the reverse | New |
+| Lean Client | Divide-by-zero and other non-memory VM faults charge only the units used; Agave charges the whole budget (`deplete_cu_meter_on_vm_failure`, live since slot 327,888,000) | New |
+| Lean Client | `leansol tx` assumes rent of 6,960 lamports a byte; mainnet charges 5,080 since slot 446,256,000. Its feature table also lacks the two SIMD-0437 rent steps | New |
+| Lean Client | `leansol` rejects lamport amounts of 20 digits (10^19 and above), which are valid u64 balances | New |
+| leansol (Lean runtime) | Signer and writable flags not merged when an account appears twice | Reported |
+| lean-svm | CPI model ignored PDA signer seeds | Already fixed upstream ([lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9)) |
+
+Details and reproducers: [watchtower/FINDINGS.md](watchtower/FINDINGS.md).
+
+Lean Client is also ahead of the reference LiteSVM release: it already runs mainnet's new program-input ABI
+(`virtual_address_space_adjustments`, `account_data_direct_mapping`, `direct_account_pointers_in_program_input`).
+Watchtower found this when Lean Client's sBPF results were right and LiteSVM 0.18.2's were stale. That is why
+the reference now reads its features from the chain.
+
+## Watchtower
+
+Watchtower is a public, per-commit conformance record for Solana runtimes. The same transaction should produce
+byte-identical results on every runtime. Watchtower checks each new commit of each tracked runtime against the
+reference and publishes a score per commit, with a reproducer for every divergence.
+
+### The reference
+
+Agave 4.3's program runtime (through LiteSVM 0.18.2), running the real SPL Token (p-token), Token-2022 and
+Associated Token Account programs, **with mainnet's features as they are live on chain**.
+`node watchtower/mainnet-features.mjs` reads every Agave 4.3 feature account from mainnet-beta and writes
+`watchtower/reference/mainnet-features.json`. Any feature that is live on mainnet but off in the LiteSVM release
+is turned on for the reference. At slot 477,131,709 that was four runtime features, all activated in the last
+three weeks: `virtual_address_space_adjustments`, `account_data_direct_mapping`,
+`direct_account_pointers_in_program_input` and `enable_sha512_syscall`. One feature works the other way:
+LiteSVM installs p-token as SPL Token (`replace_spl_token_with_p_token`), which mainnet has not turned on yet.
+Every runtime gets the same program ELF, so the token suites check the runtime, not which token program it runs.
+
+### Tracked runtimes
+
+`watchtower/targets.json` lists them; each names an adapter in `watchtower/adapters/<adapter>/`.
+
+| Runtime | Adapter | How it is driven |
+|---|---|---|
+| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) | `lean-svm-jit` | A Rust conformance runner is copied into the checked-out commit as an integration test, so it builds against that exact commit. Checked in eager and lazy compilation modes |
+| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) | `lean-client` | `leansol` is built at the checked-out commit (Linux; through WSL on Windows). Every case is replayed as its signed wire transaction with `leansol tx`, with the accounts before and the programs it calls |
+
+The corpus is exported once from the reference with the exact signed transactions, accounts and programs. Any
+runtime that can apply a signed transaction can therefore be checked: a new target needs only an adapter that
+replays `cases.jsonl` and writes the same JSON.
+
+### Compared per case
+
+Outcome, decoded error, every byte of every account, program logs and exact compute units. Runtime-specific
+error spellings are mapped onto Agave's (a VM access violation is Agave's `ProgramFailedToComplete`), and the raw
+error is kept in every reproducer. `leansol tx` does not print return data, so `Program return:` lines are left
+out of Lean Client's comparison.
+
+### Corpus, seeded and deterministic
+
+| Suite | What it covers |
+|---|---|
+| `sbpf` | Generated sBPF v3 programs: long ALU and memory sequences, bounded loops, branches, stores just past the end of account data, `memset`/`memcpy`/`memmove`/`memcmp` and logging syscalls, custom and builtin return codes |
+| `system` | System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures |
+| `spl-token`, `token-2022` | 13 token instruction variants over random mints and token accounts: wrong mints, frozen and uninitialized accounts, delegates, wrapped SOL, close authorities |
+| `ata` | Associated Token Account Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs |
+| `programs` | Every `.so` in `watchtower/corpus/` with generic inputs; ships with five Lean-compiled lean-svm examples |
+
+### Run it
+
+```
+node watchtower/mainnet-features.mjs      # refresh the reference's feature set from mainnet-beta
+node watchtower/watch.mjs                 # check the latest commit of every target (new commits only after that)
+node watchtower/watch.mjs --target lean-client --commit origin/main
+node watchtower/watch.mjs --last 8        # also check recent commits not yet checked
+node watchtower/watch.mjs --interval 15   # keep watching; poll every 15 minutes
+node watchtower/check-program.mjs my_program.so   # bring your own program
+```
+
+Results go to `watchtower/results/` (an index plus one JSON per commit) and appear in the **Watchtower** view.
+`npm run build:web` includes them in the static site, so committing results publishes them. Watchtower only checks
+while it runs; started from a workstation, it watches while that machine is on.
+
+## Workbench
+
+A localhost workbench for editing, compiling and comparing Lean Solana programs. It builds on aeyakovenko/lean-svm and MidTermDev's Lean runtime.
+
+### Web preview
 
 `npm run build:web` creates `web/` for static hosting on Vercel. It lets visitors inspect the bundled Counter and Vault source, change scenario inputs, run the browser reference model, review theorem descriptions and browse upstream commits. The hosted page labels these results as a reference model. Native Lean compilation, theorem auditing and runtime comparison require the local workbench below and are not claimed by the web preview.
 
-## Start
+### Start
 
 On Windows, `./Start-LeanLab.ps1` starts the app in the background. Alternatively, run `npm start` in this directory, then open http://127.0.0.1:4317. Node.js 20 or newer is required. The web server has no npm dependencies and binds to localhost only.
 
 This workstation uses `toolchain.local.json` for its installed tools. Lean and leansol run inside the isolated **LeanLab** WSL distribution. The LiteSVM and lean-svm-jit adapters run on Windows. Existing WSL distributions are unchanged.
 
-## Use
+### Use
 
 1. Choose Counter or Vault and a scenario.
 2. Keep **Native · 3 engines** selected and click **Build & run**. The app compiles the current source if needed, then executes the same binary and instruction independently in leansol, LiteSVM and both eager and lazy modes of lean-svm-jit when the runners are connected.
@@ -26,7 +142,7 @@ The source must retain `Examples.Counter.entrypoint` or `Examples.Vault.entrypoi
 
 The alternative **Reference model** uses exact JavaScript BigInt arithmetic to explain the bundled examples. It does not execute Lean, measure compute units, or check proofs. Source edits disable that mode until the bundled source is restored.
 
-## What is compared
+### What is compared
 
 The adapters compare outcome, normalized program error, program logs, and each supplied account's existence, lamports, full data bytes and owner. All connected engines receive the same sBPF binary, account aliases, signer/writable flags and instruction bytes. SHA-256 hashes identify the source and binary.
 
@@ -36,7 +152,7 @@ Measured compute units are displayed independently rather than included in agree
 
 A build checks the submitted Lean module. The axiom audit runs Lean's `#print axioms` on top-level theorems found in the example namespace. Read the exact theorem statement and assumptions: compilation is not evidence that all desired properties are proved, and dependencies may include axioms. The audit is scoped to those reported theorems, not every declaration in the environment.
 
-## Toolchain and reproduction
+### Toolchain and reproduction
 
 `toolchain.local.json` contains executable paths and the WSL distribution name. Environment variables override it:
 
@@ -56,13 +172,13 @@ The server creates uniquely named Lean modules and compiled artifacts in the com
 
 Lean elaboration can execute code. Use this local app with source you trust: compilation is not an untrusted-code sandbox. The server rejects foreign origins and non-local Host headers. Do not expose it publicly.
 
-## Validation
+### Validation
 
 `npm test` runs reference-model, report-comparison and fuzzer tests. `node tests/native-integration.mjs` exercises the running server with actual compilation, all bundled presets, an edited-source execution, stale-build rejection and a compiler failure. It writes a local, untracked `validation.json` containing the native reports, including any actual runtime differences.
 
 Verified on this workstation: 24 unit tests, including the fuzzer's serializer, error decoding, comparison and classification; 11 bundled native scenarios plus an edited-source scenario. The two original engines match on compared fields except for the documented exact-balance account lifecycle difference. Eager and lazy JIT modes matched on outcome, normalized error, program logs, account state and measured compute units in all 12 runs. Both modes match leansol on outcome, program logs and supplied account state for the bundled scenarios; their raw error values differ on rejected executions. Stale-source rejection, invalid-source diagnostics, binary-download hash, and desktop/phone layout checks were also exercised. Full native reports are in the generated local `validation.json`. Counter compiled to 1,256 bytes and Vault to 1,952 bytes. The theorem audits report native `bv_decide` axiom dependencies in addition to Lean logical axioms; no zero-axiom claim is made.
 
-## Third engine, two modes
+### Third engine, two modes
 
 [`aeyakovenko/lean-svm-jit`](https://github.com/aeyakovenko/lean-svm-jit) is a separate sBPF-to-x86-64 JIT and LiteSVM-compatible runtime. Lean Lab calls its pinned Rust SVM engine through `native/src/bin/lean-lab-jit.rs` twice per scenario: once with `JitMode::Eager`, once with `JitMode::OnTheFly`. Reports label the mode and execution backend. Its proof claims belong to the upstream repo; this integration does not independently check them or establish engine equivalence. A repeated-program cache and native Linux x86-64 performance comparison remain future experiments.
 
@@ -120,37 +236,6 @@ Known differences, labeled in the results:
 - The lean-svm `main` model reports a rejected CPI to the program as a return code, where runtimes abort; all engines still reject.
 
 Scope: the bundled lean-svm examples. Agreement across engines on generated cases is evidence, not a proof of equivalence. The Lean spec models the program, not runtime policies such as rent, fees or account cleanup, so a disagreement between it and Agave on those policies is expected and labeled.
-
-## Watchtower
-
-Watchtower is a public, per-commit conformance record for Solana runtimes. The same transaction should produce byte-identical results on every runtime. Watchtower checks each new commit of each tracked runtime against a reference and publishes a score per commit, with a reproducer for every divergence.
-
-- **Reference:** LiteSVM 0.18.2 (Agave 4.3 with mainnet features), which runs the real SPL Token (p-token), Token-2022 and Associated Token Account programs.
-- **Tracked runtimes** are listed in `watchtower/targets.json`. Each one names an adapter in `watchtower/adapters/<adapter>/`. The first target is [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit), checked in eager and lazy compilation modes. Its adapter copies a Rust conformance runner into the checked-out commit as an integration test, so the runner always builds against that exact commit and its pinned dependencies.
-- **Compared per case:** outcome, decoded error, every byte of every account, program logs and exact compute units. Runtime-specific error spellings are mapped onto Agave's (for example a VM access violation is Agave's `ProgramFailedToComplete`); the raw error is kept in every reproducer.
-
-Corpus, seeded and deterministic:
-
-| Suite | What it covers |
-|---|---|
-| `sbpf` | Generated sBPF v3 programs: long ALU and memory sequences, bounded loops, branches, `memset`/`memcpy`/`memmove`/`memcmp` and logging syscalls, custom and builtin return codes |
-| `system` | System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures |
-| `spl-token`, `token-2022` | 13 token instruction variants over random mints and token accounts: wrong mints, frozen and uninitialized accounts, delegates, wrapped SOL, close authorities |
-| `ata` | Associated Token Account Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs |
-| `programs` | Every `.so` in `watchtower/corpus/` with generic inputs; ships with five Lean-compiled lean-svm examples |
-
-Run it:
-
-```
-node watchtower/watch.mjs                 # check the latest commit of every target (new commits only after that)
-node watchtower/watch.mjs --last 8        # also check recent commits not yet checked
-node watchtower/watch.mjs --interval 15   # keep watching; poll every 15 minutes
-node watchtower/check-program.mjs my_program.so   # bring your own program
-```
-
-Results go to `watchtower/results/` (an index plus one JSON per commit) and appear in the **Watchtower** view. `npm run build:web` includes them in the static site, so committing results publishes them. Adding a runtime means adding a target entry and an adapter that runs the runner (or an equivalent) against that runtime and writes the same JSON.
-
-Watchtower only checks while it runs; started from a workstation, it watches while that machine is on.
 
 ## Attribution
 

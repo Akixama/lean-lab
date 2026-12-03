@@ -6,11 +6,12 @@ import {copyFile, readFile, writeFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {run} from '../../lib/process.mjs';
+import {referenceFeatures} from '../../lib/reference.mjs';
 
 const RUNNER = fileURLToPath(new URL('./watchtower_conformance.rs', import.meta.url));
 const TEST = 'watchtower_conformance';
 
-export async function runConformance({target, checkout, targetDir, out, scale = 1, suites, programs = [], log = () => {}}) {
+export async function runConformance({target, checkout, targetDir, out, scale = 1, suites, programs = [], env: extraEnv = {}, log = () => {}}) {
   const crate = path.join(checkout, target.crate);
   const testFile = path.join(crate, 'tests', TEST + '.rs');
   const cargoToml = path.join(crate, 'Cargo.toml');
@@ -23,8 +24,10 @@ export async function runConformance({target, checkout, targetDir, out, scale = 
       CARGO_TARGET_DIR: targetDir,
       WATCHTOWER_OUT: out,
       WATCHTOWER_SCALE: String(scale),
+      WATCHTOWER_FEATURES: await referenceFeatures(),
       ...(suites ? {WATCHTOWER_SUITES: suites.join(',')} : {}),
       ...(programs.length ? {WATCHTOWER_PROGRAMS: programs.join(';')} : {}),
+      ...extraEnv,
     };
     const toolchain = target.toolchain ? [`+${target.toolchain}`] : [];
     const result = await run('cargo', [...toolchain, 'test', '--release', '--test', TEST, '--', '--nocapture'], {cwd: crate, env, timeout: 60 * 60 * 1000, onLine: log});

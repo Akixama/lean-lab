@@ -40,3 +40,49 @@ test('every tracked target names an adapter that exists', async () => {
     assert.equal(typeof adapter.runConformance, 'function');
   }
 });
+
+test('leansol tx output parses into Agave-shaped logs, outcome and accounts', async () => {
+  const {parse} = await import('../watchtower/adapters/lean-client/index.mjs');
+  const c = {accounts: [
+    {name: 'payer', key: 'P', owner: '11111111111111111111111111111111', lamports: '100', data: ''},
+    {name: 'state', key: 'S', owner: 'Prog', lamports: '7', data: '00'},
+    {name: 'fresh', key: 'F', absent: true},
+  ]};
+  const out = [
+    'result       InstructionError(0, Custom(3))',
+    'units        211 of 200,000',
+    'log          Error: Account not associated with this Mint',
+    'log          data: AQI=',
+    'log          consumption: 199789 units remaining',
+    'account      P            100 →             90 lamports   (changed)',
+    'account      S              7 →              0 lamports   (closed)',
+    '             data ',
+    'account      F              0 →          1,000 lamports   (created)',
+    '             data abcd',
+    '             owner Prog',
+  ].join('\n');
+  const r = parse(out, c);
+  assert.equal(r.outcome, 'Custom(3)');
+  assert.equal(r.computeUnits, 211);
+  assert.deepEqual(r.logs, ['Program log: Error: Account not associated with this Mint', 'Program data: AQI=', 'Program consumption: 199789 units remaining']);
+  assert.deepEqual(r.accounts, [
+    {name: 'payer', state: {lamports: '90', owner: '11111111111111111111111111111111', data: ''}},
+    {name: 'state', state: null},
+    {name: 'fresh', state: {lamports: '1000', owner: 'Prog', data: 'abcd'}},
+  ]);
+});
+
+test('the reference turns on exactly the mainnet features LiteSVM lacks', async () => {
+  const {referenceFeatures, mainnetFeatures} = await import('../watchtower/lib/reference.mjs');
+  const snapshot = await mainnetFeatures();
+  assert.ok(snapshot, 'watchtower/reference/mainnet-features.json is committed');
+  const saved = process.env.WATCHTOWER_FEATURES;
+  delete process.env.WATCHTOWER_FEATURES;
+  try {
+    assert.equal(await referenceFeatures(), snapshot.missing.map(f => f.id).join(','));
+    process.env.WATCHTOWER_FEATURES = '';
+    assert.equal(await referenceFeatures(), '', 'the environment overrides the snapshot');
+  } finally {
+    if (saved === undefined) delete process.env.WATCHTOWER_FEATURES; else process.env.WATCHTOWER_FEATURES = saved;
+  }
+});
