@@ -10,14 +10,14 @@
      "message": "Round 46: hot fwd rel8 compaction (sub-10MB Lazy / 10.35 B/slot Eager), L1-fused .text copy+tag (18.0ms setup, 6.32x Agave), universal test-zero & 0xD1 pow2 shifts + Lean proofs + README",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:04:39.880Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-03T23:11:16.231Z",
+     "cases": 2827,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2082,
+      "lazy": 2079
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 124,
+     "behavior": 30,
      "suites": [
       {
        "name": "sbpf",
@@ -72,6 +72,15 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 20
       }
      ]
     },
@@ -451,13 +460,13 @@
      "message": "A program's input before and after it runs in the model: half of checking a compiled program against its Lean source",
      "author": "MidTermDev",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:07:37.102Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-03T23:13:36.399Z",
+     "cases": 2815,
      "identical": {
-      "leansol": 2312
+      "leansol": 2556
      },
-     "findings": 66,
-     "behavior": 11,
+     "findings": 71,
+     "behavior": 12,
      "suites": [
       {
        "name": "sbpf",
@@ -506,6 +515,15 @@
         "leansol": 750
        },
        "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 265,
+       "skipped": 12,
+       "identical": {
+        "leansol": 244
+       },
+       "findings": 5
       }
      ]
     }
@@ -527,5 +545,5 @@
    "enable_sha512_syscall"
   ]
  },
- "updatedAt": "2026-12-03T22:23:37.652Z"
+ "updatedAt": "2026-12-03T23:13:36.407Z"
 }

@@ -1,6 +1,6 @@
 // The reference is LiteSVM with mainnet's features as of the last `node watchtower/mainnet-features.mjs`:
 // the features mainnet turned on after the LiteSVM release are turned on for it too.
-import {readFile} from 'node:fs/promises';
+import {readFile, access} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -15,4 +15,15 @@ export async function mainnetFeatures() {
 export async function referenceFeatures() {
   if (process.env.WATCHTOWER_FEATURES !== undefined) return process.env.WATCHTOWER_FEATURES;
   return ((await mainnetFeatures())?.missing || []).map(f => f.id).join(',');
+}
+
+/** The `mainnet` suite's snapshot directory (watchtower/mainnet-programs.mjs), or '' if it is not on this machine. */
+export async function mainnetSnapshot() {
+  if (process.env.WATCHTOWER_MAINNET !== undefined) return process.env.WATCHTOWER_MAINNET;
+  try {
+    const {snapshotSlot} = JSON.parse(await readFile(path.join(path.dirname(file), 'mainnet-programs.json'), 'utf8'));
+    const dir = path.join(path.dirname(file), '..', '.work', 'mainnet', String(snapshotSlot));
+    await access(path.join(dir, 'cases.txt'));
+    return dir;
+  } catch { return ''; }
 }

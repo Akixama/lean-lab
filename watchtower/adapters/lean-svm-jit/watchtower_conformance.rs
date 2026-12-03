@@ -11,6 +11,8 @@
 //!   WATCHTOWER_SCALE     multiplier for the number of cases per suite (default 1)
 //!   WATCHTOWER_SUITES    comma-separated subset of suites
 //!   WATCHTOWER_PROGRAMS  ';'-separated .so paths for the `programs` suite
+//!   WATCHTOWER_MAINNET   a snapshot directory from watchtower/mainnet-programs.mjs for the `mainnet` suite
+//!   WATCHTOWER_FEATURES  comma-separated feature ids to turn on in the reference (mainnet's, newer than LiteSVM)
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -192,7 +194,67 @@ fn reference_svm() -> ReferenceSvm {
 }
 
 fn run_target(case: &Case, mode: JitMode) -> Snapshot {
+    if let Some((dir, lines)) = ISOLATE.lock().unwrap().clone() { return run_target_isolated(&dir, &lines, mode); }
     execute!(TargetSvm::new().with_jit_mode(mode), case, normalize_target).0
+}
+
+/// Mainnet cases run each target engine in a child process, so a crash (such as running out of memory)
+/// is recorded as that engine's result instead of ending the run. Holds (snapshot dir, the case's lines).
+static ISOLATE: std::sync::Mutex<Option<(String, String)>> = std::sync::Mutex::new(None);
+
+fn snapshot_lines(s: &Snapshot) -> String {
+    let mut o = String::new();
+    let _ = writeln!(o, "{}\n{}\n{}\n{}", hex(s.outcome.as_bytes()), hex(s.raw_error.as_bytes()), s.compute_units, s.logs.len());
+    for l in &s.logs { let _ = writeln!(o, "{}", hex(l.as_bytes())); }
+    let _ = writeln!(o, "{}", s.accounts.len());
+    for (name, a) in &s.accounts {
+        match a { Some((l, owner, data)) => { let _ = writeln!(o, "{} {l} {owner} {}", hex(name.as_bytes()), if data.is_empty() { "-" } else { data }); }
+                  None => { let _ = writeln!(o, "{} -", hex(name.as_bytes())); } }
+    }
+    o
+}
+
+fn parse_snapshot(text: &str) -> Option<Snapshot> {
+    let mut it = text.lines();
+    let s = |h: &str| String::from_utf8(unhex(if h.is_empty() { "-" } else { h })).ok();
+    let outcome = s(it.next()?)?;
+    let raw_error = s(it.next()?)?;
+    let compute_units = it.next()?.parse().ok()?;
+    let logs = (0..it.next()?.parse::<usize>().ok()?).map(|_| it.next().and_then(s)).collect::<Option<Vec<_>>>()?;
+    let accounts = (0..it.next()?.parse::<usize>().ok()?).map(|_| {
+        let f: Vec<&str> = it.next()?.split(' ').collect();
+        Some((s(f[0])?, if f[1] == "-" { None } else { Some((f[1].parse().ok()?, f[2].to_string(), if f[3] == "-" { String::new() } else { f[3].to_string() })) }))
+    }).collect::<Option<Vec<_>>>()?;
+    Some(Snapshot { outcome, raw_error, compute_units, logs, accounts })
+}
+
+fn run_target_isolated(dir: &str, lines: &str, mode: JitMode) -> Snapshot {
+    let tmp = std::env::temp_dir().join(format!("watchtower-{}-{}", std::process::id(), matches!(mode, JitMode::Eager)));
+    let (case_file, out_file) = (tmp.with_extension("case"), tmp.with_extension("out"));
+    std::fs::write(&case_file, lines).expect("write the case for the child");
+    let _ = std::fs::remove_file(&out_file);
+    let child = std::process::Command::new(std::env::current_exe().expect("current exe"))
+        .args(["--exact", "watchtower", "--nocapture", "--test-threads", "1"])
+        .env("WATCHTOWER_CHILD", format!("{dir}|{}|{}|{}", case_file.display(), if matches!(mode, JitMode::Eager) { "eager" } else { "lazy" }, out_file.display()))
+        .stdout(std::process::Stdio::null()).stderr(std::process::Stdio::piped()).output();
+    let snapshot = std::fs::read_to_string(&out_file).ok().and_then(|t| parse_snapshot(&t));
+    let _ = (std::fs::remove_file(&case_file), std::fs::remove_file(&out_file));
+    snapshot.unwrap_or_else(|| {
+        let why = child.map(|o| { let e = String::from_utf8_lossy(&o.stderr).to_string(); format!("{}: {}", o.status, e.lines().filter(|l| !l.trim().is_empty()).last().unwrap_or("")) })
+            .unwrap_or_else(|e| e.to_string());
+        Snapshot { outcome: "RuntimeCrashed".into(), raw_error: why, compute_units: 0, logs: vec![], accounts: vec![] }
+    })
+}
+
+/// In the child: run one engine on one case and write its snapshot.
+fn child_main(spec: &str) {
+    let f: Vec<&str> = spec.split('|').collect();
+    let text = std::fs::read_to_string(f[1]).expect("read the case");
+    let mode = if f[2] == "eager" { JitMode::Eager } else { JitMode::OnTheFly };
+    mainnet_cases_in(&text, f[0], |case, _| {
+        let s = execute!(TargetSvm::new().with_jit_mode(mode), case, normalize_target).0;
+        std::fs::write(f[3], snapshot_lines(&s)).expect("write the snapshot");
+    });
 }
 
 fn shortvec(out: &mut Vec<u8>, mut n: usize) {
@@ -317,12 +379,16 @@ impl SuiteReport {
     }
 
     fn record(&mut self, case: &Case) {
+        let verbose = std::env::var("WATCHTOWER_VERBOSE").is_ok();
         let (reference, wire) = run_reference(case);
+        if verbose { eprintln!("  reference: {} {} CU", reference.outcome, reference.compute_units); }
         export_case(self.name, self.cases, case, &reference, &wire);
         self.cases += 1;
         if std::env::var("WATCHTOWER_EXPORT_ONLY").is_ok() { return; }
         for (i, (mode, label)) in [(JitMode::Eager, "eager"), (JitMode::OnTheFly, "lazy")].into_iter().enumerate() {
+            if verbose { eprintln!("  {label}: running"); }
             let target = run_target(case, mode);
+            if verbose { eprintln!("  {label}: {} {} CU", target.outcome, target.compute_units); }
             let diff = differences(&reference, &target);
             if diff.is_empty() { self.identical[i] += 1; continue; }
             let key = (label.to_string(), diff.join("+"), reference.outcome.clone(), target.outcome.clone());
@@ -765,9 +831,62 @@ fn program_case(r: &mut Rng, n: u64, path: &str, elf: &[u8]) -> Case {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Suite: what mainnet runs — real instructions to the most-called deployed programs, with the current
+// state of every account they name (written by watchtower/mainnet-programs.mjs)
+
+fn unhex(s: &str) -> Vec<u8> {
+    if s == "-" { return vec![]; }
+    (0..s.len() / 2).map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).expect("hex")).collect()
+}
+
+/// Calls `each` with every case in the snapshot and the lines that describe it, one at a time (the
+/// snapshot can be large).
+fn mainnet_cases(dir: &str, each: impl FnMut(&Case, &str)) {
+    let text = std::fs::read_to_string(std::path::Path::new(dir).join("cases.txt")).unwrap_or_else(|e| panic!("read {dir}/cases.txt: {e}"));
+    mainnet_cases_in(&text, dir, each);
+}
+
+fn mainnet_cases_in(text: &str, dir: &str, mut each: impl FnMut(&Case, &str)) {
+    let key = |s: &str| s.parse::<Address>().unwrap_or_else(|_| panic!("address {s}"));
+    let mut elfs: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    let (mut describe, mut program, mut data) = (String::new(), Address::default(), vec![]);
+    let (mut metas, mut signers, mut accounts, mut programs) = (vec![], vec![], vec![], vec![]);
+    let mut start = 0;
+    let mut offset = 0;
+    for line in text.lines() {
+        offset += line.len() + 1;
+        let (tag, rest) = line.split_once(' ').unwrap_or((line, ""));
+        let f: Vec<&str> = rest.split(' ').collect();
+        match tag {
+            "D" => describe = rest.to_string(),
+            "I" => { program = key(f[0]); data = unhex(f[1]); }
+            "M" => metas.push(if f[2] == "1" { AccountMeta::new(key(f[0]), f[1] == "1") } else { AccountMeta::new_readonly(key(f[0]), f[1] == "1") }),
+            "S" => { let mut seed = [0u8; 32]; seed.copy_from_slice(&unhex(f[0])); signers.push(Keypair::new_from_array(seed)); }
+            "A" => accounts.push((f[0].to_string(), key(f[0]), Some(Account { lamports: f[2].parse().expect("lamports"), data: unhex(f[3]), owner: key(f[1]), executable: false, rent_epoch: 0 }))),
+            "X" => accounts.push((f[0].to_string(), key(f[0]), None)),
+            "P" => {
+                let elf = elfs.entry(f[1].to_string()).or_insert_with(|| std::fs::read(std::path::Path::new(dir).join(f[1])).unwrap_or_else(|e| panic!("read {}: {e}", f[1]))).clone();
+                programs.push((key(f[0]), elf));
+            }
+            "E" => {
+                let case = Case {
+                    programs: std::mem::take(&mut programs), accounts: std::mem::take(&mut accounts),
+                    instruction: Instruction { program_id: program, accounts: std::mem::take(&mut metas), data: std::mem::take(&mut data) },
+                    signers: std::mem::take(&mut signers), describe: std::mem::take(&mut describe),
+                };
+                each(&case, &text[start..offset.min(text.len())]);
+                start = offset;
+            }
+            _ => {}
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
 
 #[test]
 fn watchtower() {
+    if let Ok(spec) = std::env::var("WATCHTOWER_CHILD") { return child_main(&spec); }
     let out = std::env::var("WATCHTOWER_OUT").expect("set WATCHTOWER_OUT to the output JSON path");
     let scale: u64 = std::env::var("WATCHTOWER_SCALE").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
     let only: Option<Vec<String>> = std::env::var("WATCHTOWER_SUITES").ok().map(|v| v.split(',').map(|s| s.trim().to_string()).collect());
@@ -819,6 +938,26 @@ fn watchtower() {
                 let elf = std::fs::read(path).unwrap_or_else(|e| panic!("read {path}: {e}"));
                 for n in 0..150 * scale { s.record(&program_case(&mut r, n, path, &elf)); }
             }
+            reports.push(s);
+        }
+    }
+
+    if enabled("mainnet") {
+        if let Ok(dir) = std::env::var("WATCHTOWER_MAINNET") {
+            let mut s = SuiteReport::new("mainnet", "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name");
+            let mut n: u64 = 0;
+            mainnet_cases(&dir, |case, lines| {
+                if std::env::var("WATCHTOWER_VERBOSE").is_ok() { eprintln!("mainnet {n}: {}", case.describe); }
+                n += 1;
+                // WATCHTOWER_CASES=a-b: only cases a..b (for isolating one)
+                if let Ok(range) = std::env::var("WATCHTOWER_CASES") {
+                    let (a, b) = range.split_once('-').unwrap_or((&range, &range));
+                    if n - 1 < a.parse().unwrap_or(0) || n - 1 > b.parse().unwrap_or(u64::MAX) { return; }
+                }
+                *ISOLATE.lock().unwrap() = Some((dir.clone(), lines.to_string()));
+                s.record(case);
+                *ISOLATE.lock().unwrap() = None;
+            });
             reports.push(s);
         }
     }

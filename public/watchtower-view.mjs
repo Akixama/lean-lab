@@ -54,7 +54,7 @@ function detailHTML() {
     <div class="wt-detail-head"><div><div class="eyebrow">${esc(detail.target)} · ${esc(detail.short)}</div><h3>${esc(detail.message)}</h3>
     <p>${esc(detail.author)} · ${esc((detail.date || '').slice(0, 10))} · checked in ${esc(detail.seconds)} s against ${esc(detail.reference)}</p></div></div>
     <table class="wt-suites"><thead><tr><th>Suite</th><th>Cases</th>${engines.map(e => `<th>Identical (${esc(e)})</th>`).join('')}<th>Finding groups</th></tr></thead><tbody>
-    ${detail.suites.map(s => `<tr title="${esc(s.about)}"><td><strong>${esc(s.name)}</strong><small>${esc(s.about)}</small></td><td>${s.cases}</td>
+    ${detail.suites.map(s => `<tr title="${esc(s.about)}"><td><strong>${esc(s.name)}</strong><small>${esc(s.about)}</small></td><td>${s.cases}${s.skipped ? `<small>${s.skipped} skipped</small>` : ''}</td>
       ${engines.map(e => `<td>${s.identical[e] ?? 0} <span class="wt-pct">${pct(s.identical[e] ?? 0, s.cases)}%</span></td>`).join('')}
       <td>${s.divergences.length}</td></tr>`).join('')}</tbody></table>
     <h4>Divergences <span>${findings.length} groups, each with its first reproducer</span></h4>

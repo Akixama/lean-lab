@@ -6,7 +6,7 @@ import {copyFile, readFile, writeFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {run} from '../../lib/process.mjs';
-import {referenceFeatures} from '../../lib/reference.mjs';
+import {referenceFeatures, mainnetSnapshot} from '../../lib/reference.mjs';
 
 const RUNNER = fileURLToPath(new URL('./watchtower_conformance.rs', import.meta.url));
 const TEST = 'watchtower_conformance';
@@ -25,6 +25,7 @@ export async function runConformance({target, checkout, targetDir, out, scale = 
       WATCHTOWER_OUT: out,
       WATCHTOWER_SCALE: String(scale),
       WATCHTOWER_FEATURES: await referenceFeatures(),
+      WATCHTOWER_MAINNET: await mainnetSnapshot(),
       ...(suites ? {WATCHTOWER_SUITES: suites.join(',')} : {}),
       ...(programs.length ? {WATCHTOWER_PROGRAMS: programs.join(';')} : {}),
       ...extraEnv,

@@ -1,12 +1,17 @@
 # Watchtower findings, 3 December 2026
 
+Corpus: 2,827 transactions, including 277 real instructions from mainnet blocks at slot 477,144,123 to the 14
+most-called deployed programs (`watchtower/reference/mainnet-programs.json`).
+
 Reference: Agave 4.3 (LiteSVM 0.18.2) with every feature live on mainnet-beta at slot 477,131,709
 (`watchtower/reference/mainnet-features.json`). Feature activation slots below are read from the feature
 accounts on mainnet. Every finding has reproducers in the commit's result file under `watchtower/results/`.
 
 ## Lean Client (MidTermDev/lean-Solana-client) at `25ba439`
 
-2,312 of 2,550 cases identical (90.7%). Every Lean-compiled program in the corpus is identical (750 of 750).
+2,556 of 2,815 cases identical (90.8%); 12 mainnet cases are skipped because their accounts exceed the 128 KiB
+limit on a command-line argument, which is how `leansol tx` takes account data. Every Lean-compiled program in
+the corpus is identical (750 of 750), and 244 of 265 mainnet instructions.
 
 ### 1. The post-transaction balance check predates SIMD-0392
 
@@ -48,10 +53,22 @@ to 6,333 at slot 444,096,000 (`set_lamports_per_byte_to_6333`, SIMD-0437) and to
 
 With the default patched to 5,080, ATA goes from 204 to 300 of 300 identical and System from 389 to 395 of 400.
 
+It shows up in a deployed program. On Pump.fun's `SweepCreatorFee` (transaction
+`pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z`, instruction 2), Agave
+logs "Nothing to sweep for fee bucket 1" and uses 27,484 units. `leansol tx` moves 627,920 lamports from
+`CrChvQweorRMtMjg8tqqzWPpQGHMho2UPn4w626kDmR7` to `H96AWBkpN6E1WtQMRnH8eqAH8VMDoaEF8JH3Ly7FTu88` and uses 29,459.
+Rebuilt with rent at 5,080, `leansol tx` reports exactly what Agave does.
+
 ### 4. Lamport amounts of 20 digits are refused
 
 `RunProgram.number` (`client/RunProgram.lean:66`) rejects strings longer than 19 digits. Balances from 10^19 to
 2^64 − 1 are valid. That affects 55 token cases whose accounts hold `u64::MAX − 5` lamports.
+
+### 5. Compute differs by 420 units in a bonding-curve program
+
+13 instructions to `6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB` (logs `BondingCurveV3`, `BuyExactQuoteInV2`) end in
+the same Anchor `ConstraintSeeds` error with the same logs on both, but Agave reports 41,764 units and Lean Client
+41,344. The cause is not isolated yet.
 
 ### Not a finding: Lean Client is ahead of LiteSVM
 
@@ -62,9 +79,29 @@ features it scores 224, and every remaining sBPF divergence is finding 2 except 
 
 ## lean-svm-jit (aeyakovenko/lean-svm-jit) at `78c404a`
 
-1,881 of 2,550 cases identical (73.8%), the same in eager and lazy modes.
+2,082 (eager) and 2,079 (lazy) of 2,827 cases identical (73.6%). Mainnet instructions: 201 and 198 of 277.
 
-### 5. The program-input ABI is the one from before slot 473,904,000
+### 6. `sol_log_data` writes no log
+
+`crates/lean-svm-jit/src/syscalls.rs:307` charges the syscall's compute and returns without recording
+`Program data: …`. Anchor's `emit!` uses it, so the events of deployed programs never appear in the logs. 37 of
+the 277 mainnet instructions differ only by these lines: 24 PumpSwap `BoostBuyAndBurn` instructions that
+succeed, and 13 PumpSwap instructions that fail the same way on both.
+
+### 7. Lazy mode runs out of memory on a Phoenix instruction
+
+Phoenix instruction 0 of `2J12QdP7ztVVGgiRAiit1PvG3i9BVJP44s2FqLwjKWmRiJdBDuGPu8xUQfAr5x9BkDNw4kfVJY4pVRPfj3G3pRdg`
+succeeds on Agave and in eager mode, with identical results (155,639 units). In `JitMode::OnTheFly` the process
+fails to allocate memory and aborts (3 instructions; measured on Windows, where the JIT runs emitted code through
+the repository's software executor).
+
+### 8. CPI privilege escalation has the wrong error
+
+`crates/lean-svm-jit/src/runtime.rs:725` and `:728` reject a CPI that asks for a signer or writable privilege the
+caller lacks, as Agave does, but return `Custom(8)` and `Custom(5)` rather than `PrivilegeEscalation` (5 FLASHX
+instructions).
+
+### 9. The program-input ABI is the one from before slot 473,904,000
 
 None of the three ABI features above are implemented. With account data mapped directly, a store past the end of
 a writable account's data fails with `InvalidRealloc`, and a read past the end of a read-only account's data fails
@@ -73,7 +110,9 @@ with `AccountDataTooSmall`. lean-svm-jit treats the 10 KiB realloc padding as or
 units. Reproducer: sBPF case 4.
 lean-svm-jit is LiteSVM-compatible by design, and LiteSVM 0.18.2 predates these features too.
 
-### 6. System program and Associated Token Account
+### 10. System program and Associated Token Account
 
-78 of 400 System cases and 0 of 300 ATA cases identical. Fix open:
+78 of 400 System cases and 0 of 300 ATA cases identical. On mainnet this stops Anchor programs that take the
+Associated Token program as an account: 21 Pump.fun and `6Vo3245e…` instructions fail with
+`InvalidProgramExecutable` (Anchor 3009, "Program account is not executable"). Fix open:
 [aeyakovenko/lean-svm-jit#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7).

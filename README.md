@@ -15,17 +15,22 @@ and its own reference, and it reads the reference's rules from the chain itself.
 | [**Differential fuzzer**](#differential-fuzzer) | Five-way fuzzing of Lean programs: the Lean specification, leansol, LiteSVM and both JIT modes |
 | [**Workbench**](#workbench) | Edit, compile, prove and run a Lean Solana program in three engines from one page |
 | [**Mainnet feature tracker**](#the-reference) | Reads which runtime features are live on mainnet-beta and keeps the reference in step |
+| [**Mainnet programs**](#what-mainnet-runs) | Real instructions to the deployed programs most mainnet transactions call (PumpSwap, Pump.fun, Phoenix, Meteora, Metaplex and more), run on every runtime |
 
 ### Scoreboard
 
-The same 2,550 transactions in each runtime, compared with Agave 4.3 at mainnet's features as of slot
-477,131,709 (3 December 2026). Identical means the same outcome, error, every byte of every account, program
-logs and compute units.
+The same 2,827 transactions in each runtime, compared with Agave 4.3 at mainnet's features as of slot
+477,131,709 (3 December 2026). 277 of them are real instructions from mainnet blocks at slot 477,144,123 to the
+14 deployed programs most transactions call. Identical means the same outcome, error, every byte of every
+account, program logs and compute units.
 
-| Runtime | Commit | Identical | sBPF | System | SPL Token | Token-2022 | ATA | Lean programs |
-|---|---|---|---|---|---|---|---|---|
-| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) (`leansol tx`) | `25ba439` | **2,312 (90.7%)** | 224/300 | 389/400 | 375/400 | 370/400 | 204/300 | 750/750 |
-| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) (eager and lazy) | `78c404a` | **1,881 (73.8%)** | 253/300 | 78/400 | 400/400 | 400/400 | 0/300 | 750/750 |
+| Runtime | Commit | Identical | sBPF | System | SPL Token | Token-2022 | ATA | Lean programs | Mainnet programs |
+|---|---|---|---|---|---|---|---|---|---|
+| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) (`leansol tx`) | `25ba439` | **2,556 of 2,815 (90.8%)** | 224/300 | 389/400 | 375/400 | 370/400 | 204/300 | 750/750 | 244/265 |
+| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) (eager / lazy) | `78c404a` | **2,082 / 2,079 of 2,827 (73.6%)** | 253/300 | 78/400 | 400/400 | 400/400 | 0/300 | 750/750 | 201 / 198 of 277 |
+
+`leansol tx` takes account data as command-line arguments, so 12 mainnet instructions whose accounts exceed
+Linux's 128 KiB argument limit (Phoenix order books) are skipped for Lean Client and left out of its total.
 
 ### What it has found
 
@@ -36,10 +41,15 @@ logs and compute units.
 | lean-svm-jit | Built-in SPL Token accepted what the real program rejects; writes lost when an instruction names an account twice | Fixed upstream ([#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5)) |
 | lean-svm-jit | Token-2022 diverged from the real program | Fixed upstream ([#6](https://github.com/aeyakovenko/lean-svm-jit/issues/6)) |
 | lean-svm-jit | System program and Associated Token Account diverge from Agave | Fix open ([#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7)) |
+| lean-svm-jit | `sol_log_data` charges compute but never writes the `Program data:` log, so Anchor events such as PumpSwap's are lost to anyone reading logs. 37 mainnet instructions | New |
+| lean-svm-jit | Lazy mode runs out of memory on a real Phoenix instruction that Agave and eager mode both complete in 155,639 units | New |
+| lean-svm-jit | A CPI privilege escalation is reported as `Custom(8)` / `Custom(5)` instead of `PrivilegeEscalation` | New |
 | lean-svm-jit | Runs the program-input ABI from before slot 473,904,000. Mainnet now maps account data directly and rejects a write past an account's data (`InvalidRealloc`); the JIT commits it | New |
 | Lean Client | Post-transaction balance check predates SIMD-0392 (live since slot 443,664,000): an account below the rent minimum may lose lamports but not gain them, and may change owner. Agave enforces the reverse | New |
 | Lean Client | Divide-by-zero and other non-memory VM faults charge only the units used; Agave charges the whole budget (`deplete_cu_meter_on_vm_failure`, live since slot 327,888,000) | New |
 | Lean Client | `leansol tx` assumes rent of 6,960 lamports a byte; mainnet charges 5,080 since slot 446,256,000. Its feature table also lacks the two SIMD-0437 rent steps | New |
+| Lean Client | The stale rent shows up in a real program: on Pump.fun's `SweepCreatorFee`, `leansol tx` moves 627,920 lamports out of a creator vault where Agave logs "Nothing to sweep". With rent at 5,080 it matches Agave exactly | New |
+| Lean Client | Compute differs by 420 units in a bonding-curve program (`6Vo3245e…`) on a path that ends in a seeds-constraint error (13 instructions); cause not yet isolated | Investigating |
 | Lean Client | `leansol` rejects lamport amounts of 20 digits (10^19 and above), which are valid u64 balances | New |
 | leansol (Lean runtime) | Signer and writable flags not merged when an account appears twice | Reported |
 | lean-svm | CPI model ignored PDA signer seeds | Already fixed upstream ([lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9)) |
@@ -98,11 +108,31 @@ out of Lean Client's comparison.
 | `spl-token`, `token-2022` | 13 token instruction variants over random mints and token accounts: wrong mints, frozen and uninitialized accounts, delegates, wrapped SOL, close authorities |
 | `ata` | Associated Token Account Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs |
 | `programs` | Every `.so` in `watchtower/corpus/` with generic inputs; ships with five Lean-compiled lean-svm examples |
+| `mainnet` | Real instructions from recent mainnet blocks to the most-called deployed programs, on the current state of every account they name ([below](#what-mainnet-runs)) |
+
+### What mainnet runs
+
+Built-in programs (System, Token, Token-2022, ATA, Memo) are the whole of only about 6% of mainnet
+transactions; the rest call deployed programs. `node watchtower/mainnet-programs.mjs` reads recent finalized
+blocks, ranks the deployed programs by how many transactions call them, and keeps up to 20 real top-level
+instructions to each of the top 15, chosen across their instruction kinds. It records:
+
+- the exact instruction data and account list;
+- the current state of every account named, from the chain;
+- the ELF of every program the instruction can reach (loader v2, v3 and v4 programs are read from the chain).
+
+Nobody can sign as the original wallets, so each signer is replaced by a keypair Watchtower holds, and its
+public key is swapped inside every account's data too, so authority checks still line up. Accounts hold today's
+state rather than the state at that slot, so an instruction may now fail (a slippage check, a stale price) where
+it succeeded on chain. Every runtime still gets the same inputs, so they must still agree. The snapshot in
+`watchtower/reference/mainnet-programs.json` lists the programs, their share of transactions and the SHA-256 of
+each ELF. A JIT engine runs each mainnet case in a child process, so a crash is recorded as that engine's result.
 
 ### Run it
 
 ```
 node watchtower/mainnet-features.mjs      # refresh the reference's feature set from mainnet-beta
+node watchtower/mainnet-programs.mjs      # snapshot real instructions to the most-called mainnet programs
 node watchtower/watch.mjs                 # check the latest commit of every target (new commits only after that)
 node watchtower/watch.mjs --target lean-client --commit origin/main
 node watchtower/watch.mjs --last 8        # also check recent commits not yet checked

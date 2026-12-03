@@ -12,7 +12,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {run, git} from '../../lib/process.mjs';
 import {groupKey, differences, normalizeError, programLogs} from '../../lib/compare.mjs';
-import {referenceFeatures} from '../../lib/reference.mjs';
+import {referenceFeatures, mainnetSnapshot} from '../../lib/reference.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const watchtower = path.resolve(here, '..', '..');
@@ -30,7 +30,8 @@ function inLinux(target, cwd, cmd, args, opts = {}) {
 async function referenceCorpus({scale, suites, programs, log}) {
   const runner = await readFile(path.join(watchtower, 'adapters', 'lean-svm-jit', 'watchtower_conformance.rs'));
   const features = await referenceFeatures();
-  const key = createHash('sha256').update(runner).update(JSON.stringify({scale, suites, features, programs: programs.map(p => path.basename(p))})).digest('hex').slice(0, 16);
+  const mainnet = path.basename(await mainnetSnapshot());
+  const key = createHash('sha256').update(runner).update(JSON.stringify({scale, suites, features, mainnet, programs: programs.map(p => path.basename(p))})).digest('hex').slice(0, 16);
   const dir = path.join(work, 'reference', key);
   if (await exists(path.join(dir, 'done'))) return dir;
   log(`  exporting the reference corpus (${key})`);
@@ -52,11 +53,17 @@ async function referenceCorpus({scale, suites, programs, log}) {
 
 const quote = s => `'${String(s).replaceAll("'", "'\\''")}'`;
 
+// Linux limits one argument to 128 KiB and all of them to about 2 MiB; `leansol tx` takes each account's
+// data as an argument, so a case with a larger account cannot be given to it (it is counted as skipped).
+const MAX_ARG = 120_000, MAX_ARGS = 1_500_000;
+
+/** The shell command for one case, or null if its accounts are too large for `leansol tx`'s arguments. */
 function commandFor(c, refDir) {
   const args = ['./build/leansol', 'tx', c.tx, '--full', '--slot', c.slot, '--programs', linux(path.join(watchtower, 'reference', 'programs')),
     '--account', `${c.payer}:system:${c.payerLamports}:`];
   for (const a of c.accounts) if (!a.absent) args.push('--account', `${a.key}:${a.owner}:${a.lamports}:${a.data}`);
   for (const p of c.programs) args.push('--program', `${p.id}=${linux(path.join(refDir, p.file))}`);
+  if (args.some(a => String(a).length > MAX_ARG) || args.reduce((n, a) => n + String(a).length + 1, 0) > MAX_ARGS) return null;
   return args.map(quote).join(' ');
 }
 
@@ -103,7 +110,7 @@ export async function runConformance({target, checkout, out, scale = 1, suites, 
   const batchFile = path.join(checkout, '.watchtower-batch.sh');
   for (let i = 0; i < cases.length; i += 250) {
     const lines = ['#!/bin/sh'];
-    cases.slice(i, i + 250).forEach((c, j) => lines.push(`echo "@@case ${i + j}"`, `${commandFor(c, refDir)} 2>&1`, 'echo "@@end"'));
+    cases.slice(i, i + 250).forEach((c, j) => { const cmd = commandFor(c, refDir); if (cmd) lines.push(`echo "@@case ${i + j}"`, `${cmd} 2>&1`, 'echo "@@end"'); else outputs.set(i + j, null); });
     await writeFile(batchFile, lines.join('\n') + '\n');
     const r = await inLinux(target, checkout, 'sh', ['.watchtower-batch.sh'], {timeout: 60 * 60 * 1000});
     // Full stdout (the combined `output` is capped); each case's output sits between its markers.
@@ -113,9 +120,10 @@ export async function runConformance({target, checkout, out, scale = 1, suites, 
   await rm(batchFile, {force: true});
 
   const meta = JSON.parse(await readFile(path.join(refDir, 'suites.json'), 'utf8'));
-  const bySuite = new Map(meta.map(s => [s.name, {name: s.name, about: s.about, cases: 0, identical: {leansol: 0}, groups: new Map()}]));
+  const bySuite = new Map(meta.map(s => [s.name, {name: s.name, about: s.about, cases: 0, skipped: 0, identical: {leansol: 0}, groups: new Map()}]));
   cases.forEach((c, i) => {
     const s = bySuite.get(c.suite);
+    if (outputs.get(i) === null) { s.skipped++; return; }
     s.cases++;
     const target = parse(outputs.get(i) ?? 'no output', c);
     // `leansol tx` does not print return data, so Agave's "Program return:" lines are left out here.
@@ -136,6 +144,6 @@ export async function runConformance({target, checkout, out, scale = 1, suites, 
     suites: [...bySuite.values()].map(({groups, ...s}) => ({...s, divergences: [...groups.values()]})),
   };
   await writeFile(out, JSON.stringify(report));
-  for (const s of report.suites) log(`${s.name.padEnd(11)} ${String(s.cases).padStart(5)} cases  identical leansol ${String(s.identical.leansol).padStart(5)}`);
+  for (const s of report.suites) log(`${s.name.padEnd(11)} ${String(s.cases).padStart(5)} cases  identical leansol ${String(s.identical.leansol).padStart(5)}${s.skipped ? `  (${s.skipped} skipped: accounts too large for leansol tx arguments)` : ''}`);
   return {code: 0, output: ''};
 }

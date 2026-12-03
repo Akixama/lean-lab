@@ -1,0 +1,157 @@
+{
+ "snapshotSlot": 477144123,
+ "takenAt": "2026-12-03T22:48:31.406Z",
+ "rpc": "https://api.mainnet-beta.solana.com",
+ "blocks": 8,
+ "transactions": 1486,
+ "programs": [
+  {
+   "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "name": "PumpSwap AMM",
+   "share": 11.3,
+   "instructions": 20,
+   "elf": {
+    "sha256": "c75b6c042e6111965915ebafaba02fd4b241ff508326f6d7c83873910bba1722",
+    "size": 10485715
+   }
+  },
+  {
+   "id": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+   "name": "Phoenix: Eternal",
+   "share": 10,
+   "instructions": 20,
+   "elf": {
+    "sha256": "de072ffb995179fc20629f9eed1537ae43e02521edc0cba3d4c724d2409f4698",
+    "size": 3624048
+   }
+  },
+  {
+   "id": "ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch",
+   "name": null,
+   "share": 7,
+   "instructions": 20,
+   "elf": {
+    "sha256": "9aa224b440c70fc35c578d4a9326005fbc23beb8f67576b00e39396409e0d0cf",
+    "size": 139728
+   }
+  },
+  {
+   "id": "CBwB3t6HL8LwNGFKBZrQXozR96FC9QgwFJjA8EuiEmr1",
+   "name": null,
+   "share": 4.9,
+   "instructions": 20,
+   "elf": {
+    "sha256": "324b1b5c43abb61451e1afdae62792a72cec8bfebc72aef5a37797136f67bfcb",
+    "size": 45776
+   }
+  },
+  {
+   "id": "dijkbkCAKfFTCxQg3u1pg82gVU1jJGHBBRcteD11mBu",
+   "name": null,
+   "share": 4.4,
+   "instructions": 20,
+   "elf": {
+    "sha256": "007ada99ea0ea86c867cffa038a282e9b9bb96749f9de645883c02ac355db49a",
+    "size": 512
+   }
+  },
+  {
+   "id": "Tri3NG4HkZ6DddYPKoX2ehgkqFtDuej9Aspw5BmvSo4",
+   "name": null,
+   "share": 3,
+   "instructions": 20,
+   "elf": {
+    "sha256": "0863b4523f3fed6f7e492f0992a8f49670f0f33a1316e8a749777c1abf464a13",
+    "size": 107496
+   }
+  },
+  {
+   "id": "orafZ4BdfzikRRg498P23vG3EdEyMR7bYoYcD2zcwiD",
+   "name": null,
+   "share": 2.4,
+   "instructions": 20,
+   "elf": {
+    "sha256": "5447aea03983e8b87c5b95b84115fd5c6836af4d2629819efcd014c3bf5cb365",
+    "size": 38344
+   }
+  },
+  {
+   "id": "DiabLokxisGR8P4Qqp2QL6PmBhhVsdzPstCE4WoLxc5z",
+   "name": null,
+   "share": 2.3,
+   "instructions": 0,
+   "elf": null
+  },
+  {
+   "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+   "name": "Meteora DAMM v2",
+   "share": 2.3,
+   "instructions": 20,
+   "elf": {
+    "sha256": "967ff9fb161eec2e62f66d2c899100739fb747c445f697b8625c86b31b9a2022",
+    "size": 2174352
+   }
+  },
+  {
+   "id": "FLASHX8DrLbgeR8FcfNV1F5krxYcYMUdBkrP1EPBtxB9",
+   "name": null,
+   "share": 2,
+   "instructions": 20,
+   "elf": {
+    "sha256": "62db69621f1751c0979c482168e681b487da305216773381cb3d737f862cc849",
+    "size": 211360
+   }
+  },
+  {
+   "id": "W1LDCARDa67SPBG7TFpQivHnEZXRtxCFP13ysEd1bWR",
+   "name": null,
+   "share": 1.9,
+   "instructions": 20,
+   "elf": {
+    "sha256": "8530aa5ec8453c1cf86523441953b5b155d788e08313ab8f6b00195cc76c253b",
+    "size": 3469
+   }
+  },
+  {
+   "id": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+   "name": "Metaplex Token Metadata",
+   "share": 1.8,
+   "instructions": 20,
+   "elf": {
+    "sha256": "31f0a627dba051a938de650464e55cc5397a4be0fd496929c1f9cf02fe5e9011",
+    "size": 793991
+   }
+  },
+  {
+   "id": "6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB",
+   "name": null,
+   "share": 1.8,
+   "instructions": 17,
+   "elf": {
+    "sha256": "12bcda536d79d979421c6f53cacc55ddc116af37b455dcd0ae788eafd943e0b6",
+    "size": 2191448
+   }
+  },
+  {
+   "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "name": "Pump.fun",
+   "share": 1.7,
+   "instructions": 20,
+   "elf": {
+    "sha256": "4df2b92842f6b6c0ed8e44c0834615e088c0cf362994c8b58dfdd1ce68ad266f",
+    "size": 10485715
+   }
+  },
+  {
+   "id": "tickUcsEQegChaAuo9VYQQztB4ZGApY6ZT4FkULWY6N",
+   "name": null,
+   "share": 1.6,
+   "instructions": 20,
+   "elf": {
+    "sha256": "5175c37ac9bd55bfb71492953f3085c76bfc0353e35c33fc5621f146a1cc7ff6",
+    "size": 148368
+   }
+  }
+ ],
+ "cases": 277
+}

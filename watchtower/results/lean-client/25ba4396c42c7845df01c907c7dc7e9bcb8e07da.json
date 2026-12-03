@@ -5,20 +5,21 @@
  "date": "2026-12-03T21:25:33Z",
  "author": "MidTermDev",
  "message": "A program's input before and after it runs in the model: half of checking a compiled program against its Lean source",
- "checkedAt": "2026-12-03T22:07:37.102Z",
- "seconds": 173,
+ "checkedAt": "2026-12-03T23:13:36.399Z",
+ "seconds": 138,
  "scale": 1,
  "status": "ok",
  "reference": "litesvm 0.18.2 (Agave)",
  "engines": [
   "leansol"
  ],
- "durationMs": 172758,
+ "durationMs": 138087,
  "suites": [
   {
    "name": "sbpf",
    "about": "Generated sBPF v3 programs: long ALU/memory sequences, bounded loops, branches, memset/memcpy/memmove/memcmp and logging syscalls, custom and builtin return codes",
    "cases": 300,
+   "skipped": 0,
    "identical": {
     "leansol": 224
    },
@@ -45,6 +46,7 @@
    "name": "system",
    "about": "System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures",
    "cases": 400,
+   "skipped": 0,
    "identical": {
     "leansol": 389
    },
@@ -87,6 +89,7 @@
    "name": "spl-token",
    "about": "SPL Token (p-token): 13 instruction variants over random mints and token accounts",
    "cases": 400,
+   "skipped": 0,
    "identical": {
     "leansol": 375
    },
@@ -297,6 +300,7 @@
    "name": "token-2022",
    "about": "Token-2022: the same instruction variants on base-size accounts",
    "cases": 400,
+   "skipped": 0,
    "identical": {
     "leansol": 370
    },
@@ -547,6 +551,7 @@
    "name": "ata",
    "about": "Associated Token Account: Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs",
    "cases": 300,
+   "skipped": 0,
    "identical": {
     "leansol": 204
    },
@@ -597,10 +602,62 @@
    "name": "programs",
    "about": "Supplied program binaries with generic inputs: random instruction data and account sets",
    "cases": 750,
+   "skipped": 0,
    "identical": {
     "leansol": 750
    },
    "divergences": []
+  },
+  {
+   "name": "mainnet",
+   "about": "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name",
+   "cases": 265,
+   "skipped": 12,
+   "identical": {
+    "leansol": 244
+   },
+   "divergences": [
+    {
+     "engine": "leansol",
+     "kinds": "logs",
+     "reference": "ok",
+     "target": "ok",
+     "count": 2,
+     "example": "PumpSwap AMM instruction 2 of 5b9xow5sJQzciaxDgAnrGSxdTbeMNEaqhEffg3RA1wV3MViwkVNc4TvhqXko91R93DiJTeq3KUHXNYieHeLfSN8Q (slot 477144091), data 694406af000723a2\ntransaction: AoiUDDMMqfb7bBr+Q0QqijHTa+GuhsrqFys1liprz5K1QgvwyhpzDkHHN+/R417+i3XR3Tb4xZYELCVDsr3jaQgKIyfvMSOYVazE8FJMMPp7VMrABnzhOpAlLCXUfa6I9TXG3i2inDxUOa3uONUBH4rl0q8NYidkBCKbsPzPv6cAAgAHDupKbGPinFIKvvVQexMuxfmVR3auvr57kkIe6mkURtIsiMl8+dxk446Krnw364vuyXapgSXWkezhCguesJ8+oYkGm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAARTMKdSHj+up6pOa0kWHF0jacu3vto8eVOsZnl6bHrcfFoAA8IFJwq9qsU/rnyh0QeoGLR2/gWwllI9PiSxBE68g2xY3Ml2TM1Y71v7usHwky0C50DVU9hp7x0PabtNvWYlxDpj81jmGK3CLSNs5CNQHOUU3ovvKGvDPnsNAgpCRBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/AwU3vyCXsZ2lCUIGLtlQGX0KY0xVtVxtNT4CQwY6ahjiQumRP4fVaoZ8RzS0uwU0yM7bgpL6u73K2mFjiHhcNaM1K2MH1fk0kp8NlOBlmB2nv7QkaOisVGSEF070oMkneVKcJUog59hwLm4YHmJHBOSFuR6cbYvtzvschaUWHRe+TrvNMzuRnUYdvsuIhnsQbwnGyOi8I0lqAQnixKO59+u661KeW/MLhXcTGBhtF7Zs3Pyat/HmMp9LYzFgYJxjgEJDQ0BCgMCBQQLBggHDAkYaUQGrwAHI6ILVAMXAAAAAP+Bqk+PAAAA\nreference: ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\",\"Program log: Instruction: Burn\",\"Program data: Z/RSHyz1d3dQtFRlAAAAANd1zy6hAAAAC1QDFwAAAAAAAAAAAAAAANfM00cAAAAAqkHA8SejAABN419dEwAAAAtUAxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALVAMXAAAAAAtUAxcAAAAA+TrvNMzuRnUYdvsuIhnsQbwnGyOi8I0lqAQnixKO59+M1K2MH1fk0kp8NlOBlmB2nv7QkaOisVGSEF070oMknQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiXEOmPzWOYYrcItI2zkI1Ac5RTei+8oa8M+ew0CCkJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhTOyf6385knR8ozude2ewqRcJW+NdAGDv8Gz82yNRXwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4GqT48AAAASAAAAYnV5X2V4YWN0X3F1b3RlX2luAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzxA/XAwAAAAAAAAAAAAAAAdWAuDlebgMAAAAAAAAAAAAAAAAAAAAAACXcnD4AAAAAAAAAAAAAAAA=\",\"Program data: P0UcFjBcwrlQtFRlAAAAABTMKdSHj+up6pOa0kWHF0jacu3vto8eVOsZnl6bHrcfB9K3N3IawafY31w3EO3whqU1FvBx5WctC8rCn7nfa8P5Ou80zO5GdRh2+y4iGexBvCcbI6LwjSWoBCeLEo7n34jJfPncZOOOiq58N+uL7sl2qYEl1pHs4QoLnrCfPqGJC1QDFwAAAAALVAMXAAAAANd1zy6hAAAAM8QP1wMAAAAAAAAAAAAAAFg3Y3QTAAAA08vwwoaiAADMeNAwAAAAAA==\"]\ntarget:    ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\",\"Program log: Instruction: Burn\",\"Program data: Z/RSHyz1d3cAAAAAAAAAANd1zy6hAAAAC1QDFwAAAAAAAAAAAAAAANfM00cAAAAAqkHA8SejAABN419dEwAAAAtUAxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALVAMXAAAAAAtUAxcAAAAA+TrvNMzuRnUYdvsuIhnsQbwnGyOi8I0lqAQnixKO59+M1K2MH1fk0kp8NlOBlmB2nv7QkaOisVGSEF070oMknQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiXEOmPzWOYYrcItI2zkI1Ac5RTei+8oa8M+ew0CCkJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhTOyf6385knR8ozude2ewqRcJW+NdAGDv8Gz82yNRXwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4GqT48AAAASAAAAYnV5X2V4YWN0X3F1b3RlX2luAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzxA/XAwAAAAAAAAAAAAAAAdWAuDlebgMAAAAAAAAAAAAAAAAAAAAAACXcnD4AAAAAAAAAAAAAAAA=\",\"Program data: P0UcFjBcwrkAAAAAAAAAABTMKdSHj+up6pOa0kWHF0jacu3vto8eVOsZnl6bHrcfB9K3N3IawafY31w3EO3whqU1FvBx5WctC8rCn7nfa8P5Ou80zO5GdRh2+y4iGexBvCcbI6LwjSWoBCeLEo7n34jJfPncZOOOiq58N+uL7sl2qYEl1pHs4QoLnrCfPqGJC1QDFwAAAAALVAMXAAAAANd1zy6hAAAAM8QP1wMAAAAAAAAAAAAAAFg3Y3QTAAAA08vwwoaiAADMeNAwAAAAAA==\"]\n"
+    },
+    {
+     "engine": "leansol",
+     "kinds": "compute",
+     "reference": "Custom(2006)",
+     "target": "Custom(2006)",
+     "count": 13,
+     "example": "6Vo3245e instruction 3 of 4K4PyLwoZoQG76KYPjqfdUMP6hhjajUouFxExxCGzCj7FY3qoRcRLrnvcJb4dq4AKHYcC21VHYsfjHXkk2iqqt5N (slot 477144091), data cfa2f612aa6dbf37\ntransaction: ArYzu9ju1A63HAQS84w4vkMqDCM+qs/762oCtYvb5ewtgTYxh9er2t3uwnOrYz1w+6QirnCrEUU5Y1cUFjirHgCaosJp8kHpbawFzv2Mf0JqTzLQqphVy0dC6rlGJYgchbxRlQQ8skqaj3fLzTA2K2qul8dRY32EwWzuqynvO58OAgAQI+pKbGPinFIKvvVQexMuxfmVR3auvr57kkIe6mkURtIsmtPAhMyr2bc2Au4I1ES7N5oqthw08nnw7hRcWvQ9ElYDc/sz3QOVncQOjHjCRkbtOVahg7eLTYLxqwsUk+T94Ri6zxcIARFGakJtqeTlIiDyGY5Y93WR7XEDR8miZcJZIHzs2lvMbLHq8PFtaEBFZrGNVtJIGssxcDJlbpBVHHg9bkcuZ6RuprS9C6ud/TXitMcvHW1Zwuq5XJQlc60i8T2Q2odlK2ZBnklFyC2jBqozcqe2/9lFeT6fTX7piVpTURF3IsjpIXT6LlUVXebNvUdjEeze/5I3uYiknzkxG3ZW+GWgoikSCo3jGK4QQi6HdGtNjsZ3ljzCKm9liOHAyF+XyQz/Ur8DKQsBkhf06Uijsh1//86LJX0EZPyrdIEGdmMS4vsuUMrPmC8KR3xCSqnR76hU+MVmbu7XVvwc8YKcxZRm8fGDv56zr8BARHEC00kcljlRaJIUSPqOo9Mwh6GYxlMzohDyDsyu3vjfnL/ry1Y4UhCtXlkYsrfwRY1UpzLn1Ta2YsgE1idHxsDrVPnbXznXzYj6VdyBzF65wKe4cOEt03mJFWHS6fqPJkMYNOtzby8k/CoqTf8f1dyk378Bh60nbO/w2S/bcSmwCOcU69douuWQw+03pw+kKs0x0k/8igfk8v8yPHd9K52Hv+1ujgvOnxBm7Q0YtpsqDRfVBuX25wpZQiz54Ul1G5rr9S9WeIO2TM5/Z9or2Y33gPLLubdg7dsYVwYwMGOtM9e1cpbqAtTgM14xzq+kzELdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVuD2k2Zaz0TbFWi/F1uqUYnLl/XS/ztlXSu2/W0YsAabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/Apor5oEOdUeN+mYVvrHt1J8dEhKEn2YXG7/Ya/cPrr0DDX/qQVajlaNqPe8B1YVJ0zxySykH0AAnFFqpBTCfHA6hl5p7g9UgMq89mNX5NwvGNWNRcHqdIn7NyPZeTxypkFXsFgPMcX85EpiWC28+deO51lDoISjk7NQNo0iiZMIS9lJxDYCwz8gd5DtFqNSTKG5l1zxIaKpDP/sffi2is1Rqr++KhvXg9GSH+a3rWCB3xeQ29gdoMkdY08QmQk3rG+atKTxlY3AqclMP7csB5lYQ+2kheOiTxDGk5n4GZQPjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+Fms8TbrAfwcTog9I8i1hEq1mjf2at1XxemsO1PgWdNcZN70vHUDmqaW3LHXvH/mNlwztbSuuXtQFD5Iq2T6QoxP+gkRpUhjQS1jH04HhwMpbANfDRMzoNnIg41ztxD+bi2u661KeW/MLhXcTGBhtF7Zs3Pyat/HmMp9LYzFgYJxjgEdIxohFRcWHw8RBAgGCw0BEAwHAxgiCgkeGRMgFAwWAhwbBQ4SGs+i9hKqbb837E2zGAAAAAD/LuyenAEAAAEA\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 41764 | logs [\"Program log: Instruction: BondingCurveV3\",\"Program log: Instruction: BuyExactQuoteInV2\",\"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\",\"Program log: Left:\",\"Program log: 8y8jKfQMBsP7fzt6dzjcNTv1UuGTSFjhAbW6qKZSjard\",\"Program log: Right:\",\"Program log: CyNQ5w1gJp5Tusuhj6tdHaUtAWmX4zqtLkyg9BenVvSg\"]\ntarget:    Custom(2006) InstructionError(0, Custom(2006)) | compute 41344 | logs [\"Program log: Instruction: BondingCurveV3\",\"Program log: Instruction: BuyExactQuoteInV2\",\"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\",\"Program log: Left:\",\"Program log: 8y8jKfQMBsP7fzt6dzjcNTv1UuGTSFjhAbW6qKZSjard\",\"Program log: Right:\",\"Program log: CyNQ5w1gJp5Tusuhj6tdHaUtAWmX4zqtLkyg9BenVvSg\"]\n"
+    },
+    {
+     "engine": "leansol",
+     "kinds": "state+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 3,
+     "example": "Pump.fun instruction 2 of pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z (slot 477144091), data 20f6bf3408c949ba\ntransaction: AkeDFXo4hSkRg5OMLNkducQlYdrs9CkMDCFoh0DCZ3YGFj0SoXt5Fk1dc4NKK4P+dfzO5aOf+y1i4btJhvHOOAiV6jDkGhDf8R90rN3U3TI0KEjJDttaVLV0NOv4o8+YVElO8JGeLcNzyKC4iB9Dz/U796FGo9oAoKfcLboO79AEAgAIDupKbGPinFIKvvVQexMuxfmVR3auvr57kkIe6mkURtIssAtAVrGRKQy/cMXZCyoxC/5bzE2f3PbkYPy2WpwBEhY97d8qJjU06WU0Eyt5xMa8UhIbIU2NJBZ/HaiQ1P3ovKPS2MqdloRNP3G9ekCpMjIaxtfiI/pyK0Tan01JORnE6dT9NYwshr24J8hnvM3Gi8JpypEMRbFZmcFPDopb543vzXngHp+uMvnLDqVtnRLqlf17Znn+IBIzAl+KxivxHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVbg9pNmWs9E2xVovxdbqlGJy5f10v87ZV0rtv1tGLAGm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAQbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpOoZeae4PVIDKvPZjV+TcLxjVjUXB6nSJ+zcj2Xk8cqaMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WazxNusB/BxOiD0jyLWESrWaN/Zq3VfF6aw7U+BZ01xkxaH+JcU+oJzCCGBwUxeolDlzRP+JuVmxQyK6qbt3Wqyu661KeW/MLhXcTGBhtF7Zs3Pyat/HmMp9LYzFgYJxjgEHDQEKDQgJCwYFAwQCDAcIIPa/NAjJSbo=\nreference: ok  | compute 27484 | logs [\"Program log: Instruction: SweepCreatorFee\",\"Program log: Nothing to sweep for fee bucket 1\"]\ntarget:    ok  | compute 29459 | logs [\"Program log: Instruction: SweepCreatorFee\",\"Program log: Nothing to sweep for fee bucket 1\"]\nstate: [{\"name\":\"CrChvQweorRMtMjg8tqqzWPpQGHMho2UPn4w626kDmR7\",\"state\":{\"lamports\":\"26660371\",\"owner\":\"11111111111111111111111111111111\",\"data\":\"\"}}] vs [{\"name\":\"CrChvQweorRMtMjg8tqqzWPpQGHMho2UPn4w626kDmR7\",\"state\":{\"lamports\":\"26032451\",\"owner\":\"11111111111111111111111111111111\",\"data\":\"\"}}]\n"
+    },
+    {
+     "engine": "leansol",
+     "kinds": "logs+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 2,
+     "example": "Pump.fun instruction 3 of pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z (slot 477144091), data a572670079cef751\ntransaction: AYI4gYirxs7QmTJ+xSjdOUToQ/bamS3jhMDfYqDPf5OHBHu39G+ePq84xV8253x2sbbiXSKj6Xmg4Iwwch1YRwgBAAUJ6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0izZ1hrbmc5jpkrfJl5lARAtJgOg3alFhhQgkxJ4FhQl9+nU/TWMLIa9uCfIZ7zNxovCacqRDEWxWZnBTw6KW+eN78154B6frjL5yw6lbZ0S6pX9e2Z5/iASMwJfisYr8R0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFW4PaTZlrPRNsVaL8XW6pRicuX9dL/O2VdK7b9bRiwGAYspf5gt1nQduXVx91Hi27r4iR5W5EiwUMA814/A8Os8TbrAfwcTog9I8i1hEq1mjf2at1XxemsO1PgWdNcZMWh/iXFPqCcwghgcFMXqJQ5c0T/iblZsUMiuqm7d1qsruutSnlvzC4V3ExgYbRe2bNz8mrfx5jKfS2MxYGCcY4BBQgIAwYCBAcFAQilcmcAec73UQ==\nreference: ok  | compute 22558 | logs [\"Program log: Instruction: DistributeCreatorFees\",\"Program data: pTeBcASzyihQtFRlAAAAAMWh/iXFPqCcwghgcFMXqJQ5c0T/iblZsUMiuqm7d1qs78154B6frjL5yw6lbZ0S6pX9e2Z5/iASMwJfisYr8R0YBiyl/mC3WdB25dXH3UeLbuviJHlbkSLBQwDzXj8Dw9uCQB7zhdzaboxWsbAsTN3nTpRvvwtaSF40o6XZyT1iAQAAANnWGtuZzmOmSt8mXmUBEC0mA6DdqUWGFCCTEngWFCX3ECcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"Program return: 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P ULRUZQAAAADFof4lxT6gnMIIYHBTF6iUOXNE/4m5WbFDIrqpu3darO/NeeAen64y+csOpW2dEuqV/Xtmef4gEjMCX4rGK/EdGAYspf5gt1nQduXVx91Hi27r4iR5W5EiwUMA814/A8PbgkAe84Xc2m6MVrGwLEzd506Ub78LWkheNKOl2ck9YgEAAADZ1hrbmc5jpkrfJl5lARAtJgOg3alFhhQgkxJ4FhQl9xAnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\"]\ntarget:    ok  | compute 22556 | logs [\"Program log: Instruction: DistributeCreatorFees\",\"Program data: pTeBcASzyigAAAAAAAAAAMWh/iXFPqCcwghgcFMXqJQ5c0T/iblZsUMiuqm7d1qs78154B6frjL5yw6lbZ0S6pX9e2Z5/iASMwJfisYr8R0YBiyl/mC3WdB25dXH3UeLbuviJHlbkSLBQwDzXj8Dw9uCQB7zhdzaboxWsbAsTN3nTpRvvwtaSF40o6XZyT1iAQAAANnWGtuZzmOmSt8mXmUBEC0mA6DdqUWGFCCTEngWFCX3ECcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"]\n"
+    },
+    {
+     "engine": "leansol",
+     "kinds": "compute",
+     "reference": "Custom(6023)",
+     "target": "Custom(6023)",
+     "count": 1,
+     "example": "Pump.fun instruction 4 of 5apD9F8augvSFAxL3NTeKV25GfoLbjX2wTDwspbBwAhHf6wsDCjSFxpCMQkNRYjuXnU52QNF4RC65gtwez2DYMUX (slot 477144091), data 33e685a4017f83ad\ntransaction: ArA7ThnZtj3hhvbalngdvl3m9eSVoEpQjZLzCJaPayyKlcpyQmT8Wn7Azv1MLmBGWNOyybgL8Tbk0o/DxZdg9QOwenQ9ENYqugUjQyjUZhroy8vkP1CRW/rk2bMXguWc5PFvjW/xp8o3QKk9gYZ9SOLRvyygBvCUfryE+s2GezkJAgAJEepKbGPinFIKvvVQexMuxfmVR3auvr57kkIe6mkURtIsDpG23aJezJmc0wxOxz7d7hdN40TOq8p0e3lZ2/HUULoXbLKEtbxQlcw0MBaT4s9o4iJLQYxjnEXIpoVYaFoIbTnRGSfVKc6NpfTNKqbkj4aREC19rJKVSlzCeW5GWFL/RJZB+ElY3HOnaoXYdW9VwCzayom6GTJ5DDaKsVfpLXNVT91C4SAvX4IVSQ6SiF5oaWuUt7JecF5Z6+2GMur4KMkB9boZuSFNmhCCvObNSA679zP0ZO5O6FDqPpwqih7/9NXVVs/79LYzE0WBSXL3bvloEp/US8ZPLTNlbr5lhHcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFW4PaTZlrPRNsVaL8XW6pRicuX9dL/O2VdK7b9bRiwBt324e51j94YQl285GzN2rYa/E2DuQ0n/r35KNihi/wMNf+pBVqOVo2o97wHVhUnTPHJLKQfQACcUWqkFMJ8cDqGXmnuD1SAyrz2Y1fk3C8Y1Y1Fwep0ifs3I9l5PHKmb5q0pPGVjcCpyUw/tywHmVhD7aSF46JPEMaTmfgZlA+s8TbrAfwcTog9I8i1hEq1mjf2at1XxemsO1PgWdNcZNNJGYtvu4IXMuf9xHSUhHYuw6QuSUC9TGlyNl5j08Rc8Gje5OuNQrGVUjnj44Ks/kMUFwWVtZplSH/Oe42GqT+u661KeW/MLhXcTGBhtF7Zs3Pyat/HmMp9LYzFgYJxjgEJEAwCEAMFBwEIBgoOCQ0LDwQYM+aFpAF/g63A76Ex0QUAAGQAAAAAAAAA\nreference: Custom(6023) InstructionError(0, Custom(6023)) | compute 43318 | logs [\"Program log: Instruction: Sell\",\"Program log: AnchorError thrown in programs/pump/src/lib.rs:1055. Error Code: NotEnoughTokensToSell. Error Number: 6023. Error Message: Not enough tokens to sell.\",\"Program log: Left: 5032862000000\",\"Program log: Right: 6396039000000\"]\ntarget:    Custom(6023) InstructionError(0, Custom(6023)) | compute 45293 | logs [\"Program log: Instruction: Sell\",\"Program log: AnchorError thrown in programs/pump/src/lib.rs:1055. Error Code: NotEnoughTokensToSell. Error Number: 6023. Error Message: Not enough tokens to sell.\",\"Program log: Left: 5032862000000\",\"Program log: Right: 6396039000000\"]\n"
+    }
+   ]
   }
  ]
 }

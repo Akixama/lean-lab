@@ -11,7 +11,7 @@ export function summarize(record) {
   return {
     sha: record.sha, short: record.short, date: record.date, message: record.message, author: record.author,
     status: record.status, checkedAt: record.checkedAt, cases, identical, findings, behavior,
-    suites: suites.map(s => ({name: s.name, cases: s.cases, identical: s.identical, findings: s.divergences.length})),
+    suites: suites.map(s => ({name: s.name, cases: s.cases, ...(s.skipped ? {skipped: s.skipped} : {}), identical: s.identical, findings: s.divergences.length})),
   };
 }
 
