@@ -121,6 +121,37 @@ Known differences, labeled in the results:
 
 Scope: the bundled lean-svm examples. Agreement across engines on generated cases is evidence, not a proof of equivalence. The Lean spec models the program, not runtime policies such as rent, fees or account cleanup, so a disagreement between it and Agave on those policies is expected and labeled.
 
+## Watchtower
+
+Watchtower is a public, per-commit conformance record for Solana runtimes. The same transaction should produce byte-identical results on every runtime. Watchtower checks each new commit of each tracked runtime against a reference and publishes a score per commit, with a reproducer for every divergence.
+
+- **Reference:** LiteSVM 0.18.2 (Agave 4.3 with mainnet features), which runs the real SPL Token (p-token), Token-2022 and Associated Token Account programs.
+- **Tracked runtimes** are listed in `watchtower/targets.json`. Each one names an adapter in `watchtower/adapters/<adapter>/`. The first target is [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit), checked in eager and lazy compilation modes. Its adapter copies a Rust conformance runner into the checked-out commit as an integration test, so the runner always builds against that exact commit and its pinned dependencies.
+- **Compared per case:** outcome, decoded error, every byte of every account, program logs and exact compute units. Runtime-specific error spellings are mapped onto Agave's (for example a VM access violation is Agave's `ProgramFailedToComplete`); the raw error is kept in every reproducer.
+
+Corpus, seeded and deterministic:
+
+| Suite | What it covers |
+|---|---|
+| `sbpf` | Generated sBPF v3 programs: long ALU and memory sequences, bounded loops, branches, `memset`/`memcpy`/`memmove`/`memcmp` and logging syscalls, custom and builtin return codes |
+| `system` | System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures |
+| `spl-token`, `token-2022` | 13 token instruction variants over random mints and token accounts: wrong mints, frozen and uninitialized accounts, delegates, wrapped SOL, close authorities |
+| `ata` | Associated Token Account Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs |
+| `programs` | Every `.so` in `watchtower/corpus/` with generic inputs; ships with five Lean-compiled lean-svm examples |
+
+Run it:
+
+```
+node watchtower/watch.mjs                 # check the latest commit of every target (new commits only after that)
+node watchtower/watch.mjs --last 8        # also check recent commits not yet checked
+node watchtower/watch.mjs --interval 15   # keep watching; poll every 15 minutes
+node watchtower/check-program.mjs my_program.so   # bring your own program
+```
+
+Results go to `watchtower/results/` (an index plus one JSON per commit) and appear in the **Watchtower** view. `npm run build:web` includes them in the static site, so committing results publishes them. Adding a runtime means adding a target entry and an adapter that runs the runner (or an equivalent) against that runtime and writes the same JSON.
+
+Watchtower only checks while it runs; started from a workstation, it watches while that machine is on.
+
 ## Attribution
 
 Counter, Vault and the other bundled examples originate from [aeyakovenko/lean-svm](https://github.com/aeyakovenko/lean-svm), Apache-2.0; its license is included in `public/examples`. The native Lean runtime is [MidTermDev/lean-Solana-client](https://github.com/MidTermDev/lean-Solana-client), MIT. LiteSVM is an independent Agave-based testing runtime. This project is not affiliated with those authors.

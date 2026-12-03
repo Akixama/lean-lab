@@ -7,3 +7,4 @@ validation.json
 *.log
 fuzz-results/latest.json
 fuzz-results/main/latest.json
+watchtower/.work/

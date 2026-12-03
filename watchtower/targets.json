@@ -1,0 +1,18 @@
+{
+  "reference": {
+    "name": "LiteSVM 0.18.2",
+    "about": "Agave 4.3 program runtime with mainnet features; runs the real SPL Token (p-token), Token-2022 and ATA programs"
+  },
+  "targets": [
+    {
+      "id": "lean-svm-jit",
+      "name": "lean-svm-jit",
+      "about": "sBPF-to-x86-64 JIT and LiteSVM-compatible runtime, checked in eager and lazy compilation modes",
+      "repo": "https://github.com/aeyakovenko/lean-svm-jit.git",
+      "branch": "main",
+      "adapter": "lean-svm-jit",
+      "crate": "crates/lean-svm-jit",
+      "toolchain": "1.97.1"
+    }
+  ]
+}

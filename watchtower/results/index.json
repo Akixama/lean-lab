@@ -1,0 +1,594 @@
+{
+ "targets": [
+  {
+   "id": "lean-svm-jit",
+   "commits": [
+    {
+     "sha": "78c404a8e18f9ceb706f298d095a9db70a1a49b3",
+     "short": "78c404a",
+     "date": "2026-12-03T13:08:54Z",
+     "message": "Round 46: hot fwd rel8 compaction (sub-10MB Lazy / 10.35 B/slot Eager), L1-fused .text copy+tag (18.0ms setup, 6.32x Agave), universal test-zero & 0xD1 pow2 shifts + Lean proofs + README",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:30:57.899Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "512f7ef553499b8d72bf0d19ae40bdf3c6e7b49c",
+     "short": "512f7ef",
+     "date": "2026-12-03T12:10:37Z",
+     "message": "Round 45: biased host_r10-128 disp8 stack, zero-copy shared .text + tagged PC-rel calls (18.7ms setup, 6.2x Agave), const-reg reuse & 0xD1 shifts + 3 Lean proofs",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:28:10.567Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "a4463045965375df8101f1a894c0082dcaa9f9ac",
+     "short": "a446304",
+     "date": "2026-12-03T11:20:46Z",
+     "message": "Round 44: wide-span Write-RCE CoW retry, full-64-bit LDDW delta, 2-way branch liveness + XorRR32 + 3 Lean proofs + README",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:24:44.298Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "aec93affe4fb9ef0ea992b53de8599298a2d0029",
+     "short": "aec93af",
+     "date": "2026-12-03T10:56:07Z",
+     "message": "Round 43: zero-full-copy parse_elf + compile_owned, bypass/error-exit RCE + rel8 stack-disjoint, SW cold-panic exclusion + 3 Lean proofs",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:22:00.227Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "affcb1c70696adfef775843e057fa0b2902151f2",
+     "short": "affcb1c",
+     "date": "2026-12-03T10:23:27Z",
+     "message": "Round 42: compact and64/LDDW delta, backpatched rce_dup edges + 2B rel8 skips, commuted clz64 + 3 Lean proofs",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:19:44.556Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "9823234fc07dd3488b0b9dcda3ef10ee7f985ca0",
+     "short": "9823234",
+     "date": "2026-12-03T10:04:59Z",
+     "message": "Round 41: in-memory 64-bit RMW fusion, reg-reg/gap jlt+sub fusion, lazy LDDW2 bitmap + 3 Lean proofs",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:16:59.300Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "8b2da76d16beaca734533d60a0926eb70eee541d",
+     "short": "8b2da76",
+     "date": "2026-12-03T09:38:15Z",
+     "message": "Round 40: 7B neg-i32 MovImm64 + REX 0x40 elision, 2-pass preamble rel8, Borsh jlt+sub fusion + 4 Lean proofs",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:14:21.255Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    },
+    {
+     "sha": "87a618855d7640d7d071d8607343f4fb8c93ede4",
+     "short": "87a6188",
+     "date": "2026-12-03T09:01:48Z",
+     "message": "Round 39: dead LDDW2 elim, cold-exit speculative RCE, imm8 cold-block CU headers (-12.2 MB Eager)",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-03T17:11:57.749Z",
+     "cases": 2550,
+     "identical": {
+      "eager": 1928,
+      "lazy": 1928
+     },
+     "findings": 76,
+     "behavior": 22,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      }
+     ]
+    }
+   ],
+   "name": "lean-svm-jit",
+   "about": "sBPF-to-x86-64 JIT and LiteSVM-compatible runtime, checked in eager and lazy compilation modes",
+   "repo": "https://github.com/aeyakovenko/lean-svm-jit.git",
+   "branch": "main"
+  }
+ ],
+ "reference": {
+  "name": "LiteSVM 0.18.2",
+  "about": "Agave 4.3 program runtime with mainnet features; runs the real SPL Token (p-token), Token-2022 and ATA programs"
+ },
+ "updatedAt": "2026-12-03T17:30:57.903Z"
+}

@@ -138,6 +138,14 @@ const server=http.createServer(async(req,res)=>{try{
     if(fuzz)return send(res,200,fuzz);
     try{return send(res,200,JSON.parse(await readFile(path.join(root,resultsDir,'latest.json'),'utf8')));}catch{return send(res,200,{phase:'idle'});}
   }
+  // Watchtower: runtime conformance results per target commit (written by watchtower/watch.mjs).
+  if(req.method==='GET'&&url.pathname==='/api/watchtower'){
+    try{return send(res,200,JSON.parse(await readFile(path.join(root,'watchtower','results','index.json'),'utf8')));}catch{return send(res,200,{targets:[]});}
+  }
+  const wt=url.pathname.match(/^\/api\/watchtower\/([a-z0-9-]{1,40})\/([0-9a-f]{40})$/);
+  if(req.method==='GET'&&wt){
+    try{return send(res,200,JSON.parse(await readFile(path.join(root,'watchtower','results',wt[1],wt[2]+'.json'),'utf8')));}catch{return send(res,404,{error:'No result for that commit'});}
+  }
   if(req.method!=='GET')return send(res,404,{error:'Not found'});
   const rel=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(pub,'.'+rel);if(!file.startsWith(pub+path.sep))return send(res,403,{error:'Forbidden'});
   try{const bytes=await readFile(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.css':'text/css','.mjs':'text/javascript','.svg':'image/svg+xml','.lean':'text/plain'})[path.extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'});res.end(bytes);}catch{return send(res,404,{error:'Not found'});}

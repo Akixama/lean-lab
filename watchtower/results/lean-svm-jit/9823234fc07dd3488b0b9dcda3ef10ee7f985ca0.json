@@ -1,0 +1,690 @@
+{
+ "target": "lean-svm-jit",
+ "sha": "9823234fc07dd3488b0b9dcda3ef10ee7f985ca0",
+ "short": "9823234",
+ "date": "2026-12-03T10:04:59Z",
+ "author": "Anatoly Yakovenko",
+ "message": "Round 41: in-memory 64-bit RMW fusion, reg-reg/gap jlt+sub fusion, lazy LDDW2 bitmap + 3 Lean proofs",
+ "checkedAt": "2026-12-03T17:16:59.300Z",
+ "seconds": 158,
+ "scale": 1,
+ "status": "ok",
+ "reference": "litesvm 0.18.2 (Agave)",
+ "engines": [
+  "eager",
+  "lazy"
+ ],
+ "durationMs": 29212,
+ "suites": [
+  {
+   "name": "sbpf",
+   "about": "Generated sBPF v3 programs: long ALU/memory sequences, bounded loops, branches, memset/memcpy/memmove/memcmp and logging syscalls, custom and builtin return codes",
+   "cases": 300,
+   "identical": {
+    "eager": 300,
+    "lazy": 300
+   },
+   "divergences": []
+  },
+  {
+   "name": "system",
+   "about": "System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures",
+   "cases": 400,
+   "identical": {
+    "eager": 78,
+    "lazy": 78
+   },
+   "divergences": [
+    {
+     "engine": "eager",
+     "kinds": "compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 25,
+     "example": "system case 26: Transfer lamports=18446744073709551615 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\")))]\ninstruction data: 02000000ffffffffffffffff\nmetas (signer, writable): [(true, true), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error",
+     "reference": "Custom(3)",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "count": 6,
+     "example": "system case 12: Allocate lamports=890880 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", None), (\"person1\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 080000000100a00000000000\nmetas (signer, writable): [(true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error",
+     "reference": "ExternalAccountLamportSpend",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "count": 1,
+     "example": "system case 73: CreateAccount lamports=1000000 space=65536 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"a\"\naccounts: [(\"person0\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", None), (\"person2\", Some((10000000000, 165, \"11111111111111111111111111111111\"))), (\"person3\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0000000040420f000000000000000100000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true), (true, true)]\nreference: ExternalAccountLamportSpend InstructionError(0, ExternalAccountLamportSpend) | compute 150 | logs []\ntarget:    InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(1)",
+     "count": 48,
+     "example": "system case 2: CreateAccount lamports=1 space=65536 owner=11111111111111111111111111111111 seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 00000000010000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (true, true)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(2)",
+     "count": 61,
+     "example": "system case 0: CreateAccountWithSeed lamports=5000000000 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 03000000d385995640885e56190e2e8cb707ba1eb1818259f24c7547015340fa854e2a9a210000000000000030313233343536373839616263646566303132333435363738396162636465662100f2052a0100000001000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(8)",
+     "count": 8,
+     "example": "system case 60: CreateAccount lamports=18446744073709551615 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 8, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 00000000ffffffffffffffff01000000000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true), (false, true)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(1)",
+     "target": "Custom(2)",
+     "count": 33,
+     "example": "system case 7: TransferWithSeed lamports=18446744073709551615 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((10000000000, 1, \"11111111111111111111111111111111\"))), (\"person1\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((650239, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\")))]\ninstruction data: 0b000000ffffffffffffffff00000000000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(1)",
+     "count": 1,
+     "example": "system case 246: CreateAccount lamports=18446744073709551615 space=10485761 owner=11111111111111111111111111111111 seed=\"a\"\naccounts: [(\"person0\", None), (\"person1\", None), (\"person2\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 00000000ffffffffffffffff0100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(2)",
+     "count": 5,
+     "example": "system case 124: AllocateWithSeed lamports=890880 space=10485761 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((1, 1, \"11111111111111111111111111111111\"))), (\"person2\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"seeded\", None)]\ninstruction data: 09000000dae1d543a69246663824e5ceaa677015d82b2a99421d5cd05cfc1a07660364cc05000000000000007661756c740100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(8)",
+     "count": 1,
+     "example": "system case 324: CreateAccount lamports=0 space=10485761 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", None), (\"person1\", None), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0000000000000000000000000100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "Custom(2)",
+     "count": 3,
+     "example": "system case 190: CreateAccountWithSeed lamports=650240 space=0 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"vault\"\naccounts: [(\"person0\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 03000000fa65521c1633187cba24e1897e6d4a83d5dbf43718c205f735749c8354c7de1805000000000000007661756c7400ec09000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 2 }",
+     "target": "Custom(2)",
+     "count": 5,
+     "example": "system case 71: AllocateWithSeed lamports=18446744073709551615 space=165 owner=11111111111111111111111111111111 seed=\"\"\naccounts: [(\"person0\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 09000000dffda4eb49c595054c6ab6f9fc2f75a94a9fb5a3b48938f399a126a024fda0f00000000000000000a5000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 2 } InsufficientFundsForRent { account_index: 2 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 3 }",
+     "target": "Custom(2)",
+     "count": 4,
+     "example": "system case 151: CreateAccountWithSeed lamports=1 space=8 owner=11111111111111111111111111111111 seed=\"\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 03000000ce116e31a710717d8cc1bc525b63163286551af17f19376a639b0be8611d672c0000000000000000010000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 3 } InsufficientFundsForRent { account_index: 3 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(1)",
+     "count": 7,
+     "example": "system case 6: CreateAccount lamports=890880 space=165 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((650240, 165, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((1000000, 1, \"11111111111111111111111111111111\"))), (\"person3\", Some((650240, 1, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0000000000980d0000000000a50000000000000006ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9\nmetas (signer, writable): [(true, true), (true, true)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(2)",
+     "count": 1,
+     "example": "system case 300: CreateAccountWithSeed lamports=890880 space=10240 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"a\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 8, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 03000000f2c374b7717c1f4b0a0660e6b9642032bd1c6b52c96df62d6043e1704dd6180101000000000000006100980d000000000000280000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(5)",
+     "count": 3,
+     "example": "system case 159: Transfer lamports=650240 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0200000000ec090000000000\nmetas (signer, writable): [(true, true), (false, false)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(5) Custom(5) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "MissingRequiredSignature",
+     "target": "Custom(2)",
+     "count": 16,
+     "example": "system case 13: TransferWithSeed lamports=890880 space=0 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((650240, 1, \"11111111111111111111111111111111\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"seeded\", Some((890879, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0b00000000980d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (false, false), (false, true)]\nreference: MissingRequiredSignature InstructionError(0, MissingRequiredSignature) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "MissingRequiredSignature",
+     "target": "Custom(8)",
+     "count": 18,
+     "example": "system case 44: Assign lamports=890880 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((10000000000, 165, \"11111111111111111111111111111111\"))), (\"person1\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 010000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(false, true)]\nreference: MissingRequiredSignature InstructionError(0, MissingRequiredSignature) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "ModifiedProgramId",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "system case 241: Assign lamports=1000000 space=0 owner=11111111111111111111111111111111 seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", None), (\"person3\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 010000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true)]\nreference: ModifiedProgramId InstructionError(0, ModifiedProgramId) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+compute",
+     "reference": "ReadonlyLamportChange",
+     "target": "Custom(5)",
+     "count": 2,
+     "example": "system case 309: Transfer lamports=0 space=8 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 020000000000000000000000\nmetas (signer, writable): [(true, false), (false, true)]\nreference: ReadonlyLamportChange InstructionError(0, ReadonlyLamportChange) | compute 150 | logs []\ntarget:    Custom(5) Custom(5) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome",
+     "reference": "Custom(3)",
+     "target": "ok",
+     "count": 1,
+     "example": "system case 257: Allocate lamports=890880 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"a\"\naccounts: [(\"person0\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 080000000100a00000000000\nmetas (signer, writable): [(true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    ok  | compute 150 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "system case 250: Assign lamports=650240 space=10240 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 010000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(2)",
+     "count": 62,
+     "example": "system case 1: TransferWithSeed lamports=0 space=65536 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((10000000000, 1, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0b000000000000000000000005000000000000007661756c740000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(8)",
+     "count": 3,
+     "example": "system case 16: Assign lamports=0 space=10485761 owner=11111111111111111111111111111111 seed=\"a\"\naccounts: [(\"person0\", None), (\"person1\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 010000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+state+compute",
+     "reference": "ok",
+     "target": "Custom(2)",
+     "count": 4,
+     "example": "system case 23: TransferWithSeed lamports=1000000 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"\"\naccounts: [(\"person0\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0b00000040420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\nstate: person1: lamports 1650239 vs 650239; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 25,
+     "example": "system case 26: Transfer lamports=18446744073709551615 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\")))]\ninstruction data: 02000000ffffffffffffffff\nmetas (signer, writable): [(true, true), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error",
+     "reference": "Custom(3)",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "count": 6,
+     "example": "system case 12: Allocate lamports=890880 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", None), (\"person1\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 080000000100a00000000000\nmetas (signer, writable): [(true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error",
+     "reference": "ExternalAccountLamportSpend",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "count": 1,
+     "example": "system case 73: CreateAccount lamports=1000000 space=65536 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"a\"\naccounts: [(\"person0\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", None), (\"person2\", Some((10000000000, 165, \"11111111111111111111111111111111\"))), (\"person3\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0000000040420f000000000000000100000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true), (true, true)]\nreference: ExternalAccountLamportSpend InstructionError(0, ExternalAccountLamportSpend) | compute 150 | logs []\ntarget:    InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(1)",
+     "count": 48,
+     "example": "system case 2: CreateAccount lamports=1 space=65536 owner=11111111111111111111111111111111 seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 00000000010000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (true, true)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(2)",
+     "count": 61,
+     "example": "system case 0: CreateAccountWithSeed lamports=5000000000 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 03000000d385995640885e56190e2e8cb707ba1eb1818259f24c7547015340fa854e2a9a210000000000000030313233343536373839616263646566303132333435363738396162636465662100f2052a0100000001000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(8)",
+     "count": 8,
+     "example": "system case 60: CreateAccount lamports=18446744073709551615 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef!\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 8, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 00000000ffffffffffffffff01000000000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true), (false, true)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(1)",
+     "target": "Custom(2)",
+     "count": 33,
+     "example": "system case 7: TransferWithSeed lamports=18446744073709551615 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((10000000000, 1, \"11111111111111111111111111111111\"))), (\"person1\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((650239, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\")))]\ninstruction data: 0b000000ffffffffffffffff00000000000000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(1)",
+     "count": 1,
+     "example": "system case 246: CreateAccount lamports=18446744073709551615 space=10485761 owner=11111111111111111111111111111111 seed=\"a\"\naccounts: [(\"person0\", None), (\"person1\", None), (\"person2\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 00000000ffffffffffffffff0100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(2)",
+     "count": 5,
+     "example": "system case 124: AllocateWithSeed lamports=890880 space=10485761 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((1, 1, \"11111111111111111111111111111111\"))), (\"person2\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"seeded\", None)]\ninstruction data: 09000000dae1d543a69246663824e5ceaa677015d82b2a99421d5cd05cfc1a07660364cc05000000000000007661756c740100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "Custom(3)",
+     "target": "Custom(8)",
+     "count": 1,
+     "example": "system case 324: CreateAccount lamports=0 space=10485761 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", None), (\"person1\", None), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0000000000000000000000000100a000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "Custom(2)",
+     "count": 3,
+     "example": "system case 190: CreateAccountWithSeed lamports=650240 space=0 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"vault\"\naccounts: [(\"person0\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 03000000fa65521c1633187cba24e1897e6d4a83d5dbf43718c205f735749c8354c7de1805000000000000007661756c7400ec09000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 2 }",
+     "target": "Custom(2)",
+     "count": 5,
+     "example": "system case 71: AllocateWithSeed lamports=18446744073709551615 space=165 owner=11111111111111111111111111111111 seed=\"\"\naccounts: [(\"person0\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 09000000dffda4eb49c595054c6ab6f9fc2f75a94a9fb5a3b48938f399a126a024fda0f00000000000000000a5000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 2 } InsufficientFundsForRent { account_index: 2 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InsufficientFundsForRent { account_index: 3 }",
+     "target": "Custom(2)",
+     "count": 4,
+     "example": "system case 151: CreateAccountWithSeed lamports=1 space=8 owner=11111111111111111111111111111111 seed=\"\"\naccounts: [(\"person0\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 03000000ce116e31a710717d8cc1bc525b63163286551af17f19376a639b0be8611d672c0000000000000000010000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InsufficientFundsForRent { account_index: 3 } InsufficientFundsForRent { account_index: 3 } | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(1)",
+     "count": 7,
+     "example": "system case 6: CreateAccount lamports=890880 space=165 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((650240, 165, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((1000000, 1, \"11111111111111111111111111111111\"))), (\"person3\", Some((650240, 1, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0000000000980d0000000000a50000000000000006ddf6e1d765a193d9cbe146ceeb79ac1cb485ed5f5b37913a8cf5857eff00a9\nmetas (signer, writable): [(true, true), (true, true)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(2)",
+     "count": 1,
+     "example": "system case 300: CreateAccountWithSeed lamports=890880 space=10240 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"a\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 8, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 03000000f2c374b7717c1f4b0a0660e6b9642032bd1c6b52c96df62d6043e1704dd6180101000000000000006100980d000000000000280000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true), (false, true), (true, false)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "InvalidArgument",
+     "target": "Custom(5)",
+     "count": 3,
+     "example": "system case 159: Transfer lamports=650240 space=10485761 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person1\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0200000000ec090000000000\nmetas (signer, writable): [(true, true), (false, false)]\nreference: InvalidArgument InstructionError(0, InvalidArgument) | compute 150 | logs []\ntarget:    Custom(5) Custom(5) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "MissingRequiredSignature",
+     "target": "Custom(2)",
+     "count": 16,
+     "example": "system case 13: TransferWithSeed lamports=890880 space=0 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((650240, 1, \"11111111111111111111111111111111\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"seeded\", Some((890879, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0b00000000980d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (false, false), (false, true)]\nreference: MissingRequiredSignature InstructionError(0, MissingRequiredSignature) | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "MissingRequiredSignature",
+     "target": "Custom(8)",
+     "count": 18,
+     "example": "system case 44: Assign lamports=890880 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((10000000000, 165, \"11111111111111111111111111111111\"))), (\"person1\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person3\", None), (\"seeded\", None)]\ninstruction data: 010000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(false, true)]\nreference: MissingRequiredSignature InstructionError(0, MissingRequiredSignature) | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "ModifiedProgramId",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "system case 241: Assign lamports=1000000 space=0 owner=11111111111111111111111111111111 seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", None), (\"person3\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((10000000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 010000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(true, true)]\nreference: ModifiedProgramId InstructionError(0, ModifiedProgramId) | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+compute",
+     "reference": "ReadonlyLamportChange",
+     "target": "Custom(5)",
+     "count": 2,
+     "example": "system case 309: Transfer lamports=0 space=8 owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA seed=\"\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 020000000000000000000000\nmetas (signer, writable): [(true, false), (false, true)]\nreference: ReadonlyLamportChange InstructionError(0, ReadonlyLamportChange) | compute 150 | logs []\ntarget:    Custom(5) Custom(5) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome",
+     "reference": "Custom(3)",
+     "target": "ok",
+     "count": 1,
+     "example": "system case 257: Allocate lamports=890880 space=10485761 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"a\"\naccounts: [(\"person0\", Some((890880, 0, \"11111111111111111111111111111111\"))), (\"person1\", None), (\"person2\", Some((10000000, 0, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 080000000100a00000000000\nmetas (signer, writable): [(true, true)]\nreference: Custom(3) InstructionError(0, Custom(3)) | compute 150 | logs []\ntarget:    ok  | compute 150 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "system case 250: Assign lamports=650240 space=10240 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"0123456789abcdef0123456789abcdef\"\naccounts: [(\"person0\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((10000000, 8, \"BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH\"))), (\"person2\", Some((1000000, 0, \"11111111111111111111111111111111\"))), (\"person3\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 010000009c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c\nmetas (signer, writable): [(true, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(2)",
+     "count": 62,
+     "example": "system case 1: TransferWithSeed lamports=0 space=65536 owner=11111111111111111111111111111111 seed=\"vault\"\naccounts: [(\"person0\", Some((1, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((10000000000, 1, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 0b000000000000000000000005000000000000007661756c740000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+compute",
+     "reference": "ok",
+     "target": "Custom(8)",
+     "count": 3,
+     "example": "system case 16: Assign lamports=0 space=10485761 owner=11111111111111111111111111111111 seed=\"a\"\naccounts: [(\"person0\", None), (\"person1\", Some((10000000000, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((890879, 0, \"11111111111111111111111111111111\"))), (\"seeded\", None)]\ninstruction data: 010000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(8) Custom(8) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+compute",
+     "reference": "ok",
+     "target": "Custom(2)",
+     "count": 4,
+     "example": "system case 23: TransferWithSeed lamports=1000000 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"\"\naccounts: [(\"person0\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"person1\", Some((650239, 0, \"11111111111111111111111111111111\"))), (\"person2\", None), (\"person3\", Some((650240, 0, \"11111111111111111111111111111111\"))), (\"seeded\", Some((1000000, 0, \"11111111111111111111111111111111\")))]\ninstruction data: 0b00000040420f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nmetas (signer, writable): [(false, true), (true, false), (false, true)]\nreference: ok  | compute 150 | logs []\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\nstate: person1: lamports 1650239 vs 650239; owner same; data length 0 vs 0; first differing data byte None\n"
+    }
+   ]
+  },
+  {
+   "name": "spl-token",
+   "about": "SPL Token (p-token): 13 instruction variants over random mints and token accounts",
+   "cases": 400,
+   "identical": {
+    "eager": 400,
+    "lazy": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "token-2022",
+   "about": "Token-2022: the same instruction variants on base-size accounts",
+   "cases": 400,
+   "identical": {
+    "eager": 400,
+    "lazy": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "ata",
+   "about": "Associated Token Account: Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs",
+   "cases": 300,
+   "identical": {
+    "eager": 0,
+    "lazy": 0
+   },
+   "divergences": [
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(2)",
+     "target": "Custom(1)",
+     "count": 11,
+     "example": "ata case 12: data [] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(2) InstructionError(0, Custom(2)) | compute 9112 | logs [\"Program log: Create\", \"Program log: Instruction: GetAccountDataSize\", \"Program log: Error: Invalid Mint\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "IllegalOwner",
+     "target": "Custom(6)",
+     "count": 38,
+     "example": "ata case 3: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA len 165\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IllegalOwner InstructionError(0, IllegalOwner) | compute 3528 | logs [\"Program log: Create\"]\ntarget:    Custom(6) Custom(6) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "IncorrectProgramId",
+     "target": "Custom(1)",
+     "count": 7,
+     "example": "ata case 43: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner 11111111111111111111111111111111 len 0\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IncorrectProgramId InstructionError(0, IncorrectProgramId) | compute 5622 | logs [\"Program log: CreateIdempotent\", \"Program log: Error: IncorrectProgramId\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "InvalidSeeds",
+     "target": "Custom(2)",
+     "count": 36,
+     "example": "ata case 4: data [] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata wrong address existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: InvalidSeeds InstructionError(0, InvalidSeeds) | compute 5058 | logs [\"Program log: Create\", \"Program log: Error: Associated address does not match seed derivation\"]\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "PrivilegeEscalation",
+     "target": "Custom(1)",
+     "count": 10,
+     "example": "ata case 0: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(false, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: PrivilegeEscalation InstructionError(0, PrivilegeEscalation) | compute 8409 | logs [\"Program log: CreateIdempotent\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program return: ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL pQAAAAAAAAA=\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "logs+compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 57,
+     "example": "ata case 1: data [1] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 10990 | logs [\"Program log: CreateIdempotent\", \"Program log: Instruction: GetAccountDataSize\", \"Program return: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb qgAAAAAAAAA=\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "logs+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 18,
+     "example": "ata case 5: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA len 165\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 5937 | logs [\"Program log: CreateIdempotent\"]\ntarget:    ok  | compute 5000 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+logs+compute",
+     "reference": "Custom(0)",
+     "target": "ok",
+     "count": 14,
+     "example": "ata case 26: data [1] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing owner TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb len 165\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 4994 | logs [\"Program log: CreateIdempotent\", \"Program log: Associated token account owner does not match address derivation\"]\ntarget:    ok  | compute 5000 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "Custom(2)",
+     "target": "ok",
+     "count": 5,
+     "example": "ata case 139: data [0] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner 11111111111111111111111111111111 len 0\ninstruction data: 00\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(2) InstructionError(0, Custom(2)) | compute 5641 | logs [\"Program log: Create\", \"Program log: Error: Invalid Mint\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 10000000000 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "IncorrectProgramId",
+     "target": "ok",
+     "count": 8,
+     "example": "ata case 2: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IncorrectProgramId InstructionError(0, IncorrectProgramId) | compute 5622 | logs [\"Program log: CreateIdempotent\", \"Program log: Error: IncorrectProgramId\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 10000000000 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "ok",
+     "count": 31,
+     "example": "ata case 13: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 13487 | logs [\"Program log: Create\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: exists in reference, absent in target\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "ok",
+     "target": "Custom(1)",
+     "count": 26,
+     "example": "ata case 6: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 16487 | logs [\"Program log: Create\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\nstate: funder: absent in reference, exists in target\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "state+logs+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 39,
+     "example": "ata case 7: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 13525 | logs [\"Program log: CreateIdempotent\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 9998511560 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(2)",
+     "target": "Custom(1)",
+     "count": 11,
+     "example": "ata case 12: data [] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(2) InstructionError(0, Custom(2)) | compute 9112 | logs [\"Program log: Create\", \"Program log: Instruction: GetAccountDataSize\", \"Program log: Error: Invalid Mint\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "IllegalOwner",
+     "target": "Custom(6)",
+     "count": 38,
+     "example": "ata case 3: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA len 165\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IllegalOwner InstructionError(0, IllegalOwner) | compute 3528 | logs [\"Program log: Create\"]\ntarget:    Custom(6) Custom(6) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "IncorrectProgramId",
+     "target": "Custom(1)",
+     "count": 7,
+     "example": "ata case 43: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner 11111111111111111111111111111111 len 0\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IncorrectProgramId InstructionError(0, IncorrectProgramId) | compute 5622 | logs [\"Program log: CreateIdempotent\", \"Program log: Error: IncorrectProgramId\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "InvalidSeeds",
+     "target": "Custom(2)",
+     "count": 36,
+     "example": "ata case 4: data [] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata wrong address existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: InvalidSeeds InstructionError(0, InvalidSeeds) | compute 5058 | logs [\"Program log: Create\", \"Program log: Error: Associated address does not match seed derivation\"]\ntarget:    Custom(2) Custom(2) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "PrivilegeEscalation",
+     "target": "Custom(1)",
+     "count": 10,
+     "example": "ata case 0: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(false, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: PrivilegeEscalation InstructionError(0, PrivilegeEscalation) | compute 8409 | logs [\"Program log: CreateIdempotent\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program return: ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL pQAAAAAAAAA=\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "logs+compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 57,
+     "example": "ata case 1: data [1] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 10990 | logs [\"Program log: CreateIdempotent\", \"Program log: Instruction: GetAccountDataSize\", \"Program return: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb qgAAAAAAAAA=\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "logs+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 18,
+     "example": "ata case 5: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA len 165\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 5937 | logs [\"Program log: CreateIdempotent\"]\ntarget:    ok  | compute 5000 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+logs+compute",
+     "reference": "Custom(0)",
+     "target": "ok",
+     "count": 14,
+     "example": "ata case 26: data [1] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing owner TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb len 165\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 4994 | logs [\"Program log: CreateIdempotent\", \"Program log: Associated token account owner does not match address derivation\"]\ntarget:    ok  | compute 5000 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "Custom(2)",
+     "target": "ok",
+     "count": 5,
+     "example": "ata case 139: data [0] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing owner 11111111111111111111111111111111 len 0\ninstruction data: 00\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: Custom(2) InstructionError(0, Custom(2)) | compute 5641 | logs [\"Program log: Create\", \"Program log: Error: Invalid Mint\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 10000000000 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "IncorrectProgramId",
+     "target": "ok",
+     "count": 8,
+     "example": "ata case 2: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: IncorrectProgramId InstructionError(0, IncorrectProgramId) | compute 5622 | logs [\"Program log: CreateIdempotent\", \"Program log: Error: IncorrectProgramId\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 10000000000 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "ok",
+     "count": 31,
+     "example": "ata case 13: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: InsufficientFundsForRent { account_index: 1 } InsufficientFundsForRent { account_index: 1 } | compute 13487 | logs [\"Program log: Create\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: exists in reference, absent in target\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "ok",
+     "target": "Custom(1)",
+     "count": 26,
+     "example": "ata case 6: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: \nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 16487 | logs [\"Program log: Create\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    Custom(1) Custom(1) | compute 0 | logs []\nstate: funder: absent in reference, exists in target\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "state+logs+compute",
+     "reference": "ok",
+     "target": "ok",
+     "count": 39,
+     "example": "ata case 7: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none\ninstruction data: 01\nmetas (signer, writable): [(true, true), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 13525 | logs [\"Program log: CreateIdempotent\", \"Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=\", \"Program log: Initialize the associated token account\"]\ntarget:    ok  | compute 5000 | logs []\nstate: funder: lamports 9998511560 vs 9997960720; owner same; data length 0 vs 0; first differing data byte None\n"
+    }
+   ]
+  },
+  {
+   "name": "programs",
+   "about": "Supplied program binaries with generic inputs: random instruction data and account sets",
+   "cases": 750,
+   "identical": {
+    "eager": 750,
+    "lazy": 750
+   },
+   "divergences": []
+  }
+ ]
+}
