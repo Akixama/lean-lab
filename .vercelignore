@@ -7,3 +7,9 @@ Start-LeanLab.ps1
 toolchain.local.json
 validation.json
 README.md
+# local caches and keys: never uploaded
+watchtower/.work/
+escrow/.keys/
+node_modules/
+*.log
+.claude/
