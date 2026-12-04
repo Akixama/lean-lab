@@ -88,9 +88,14 @@ instructions: 201 and 198 of 277; findings 6 to 10 are all still present at this
 ### 6. `sol_log_data` writes no log
 
 `crates/lean-svm-jit/src/syscalls.rs:307` charges the syscall's compute and returns without recording
-`Program data: …`. Anchor's `emit!` uses it, so the events of deployed programs never appear in the logs. 37 of
-the 277 mainnet instructions differ only by these lines: 24 PumpSwap `BoostBuyAndBurn` instructions that
-succeed, and 13 PumpSwap instructions that fail the same way on both.
+`Program data: …`. Anchor's `emit!` uses it, so the events of deployed programs never appear in the logs; the
+field pointers are never checked either (Agave fails on one it cannot read), and `sol_log_pubkey` logs hex where
+Agave logs base58. 15 PumpSwap mainnet instructions differ by these lines. Fixed, with the privilege-escalation
+error (finding 8), in [aeyakovenko/lean-svm-jit#9](https://github.com/aeyakovenko/lean-svm-jit/pull/9): on that
+branch the mainnet suite goes from 201 to 221 of 277 (eager).
+
+A further 22 CBwB3t6H instructions differ only by the `Program return:` line Agave logs when a program sets
+return data, which lean-svm-jit never writes; [#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7) adds it.
 
 ### 7. Lazy mode runs out of memory on a Phoenix instruction
 
