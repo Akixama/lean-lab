@@ -1,4 +1,6 @@
 #![allow(unexpected_cfgs)]
+mod auction_proof;
+mod app_lane;
 use solana_program::{
     account_info::AccountInfo, entrypoint, entrypoint::ProgramResult,
     program_error::ProgramError, pubkey::Pubkey,
@@ -24,6 +26,9 @@ fn board_next(board: &[u8], cell: usize) -> Result<[u8; 9], ProgramError> {
 
 fn process(program: &Pubkey, accounts: &[AccountInfo], ix: &[u8]) -> ProgramResult {
     let (tag, args) = ix.split_first().ok_or(BAD)?;
+    if matches!(tag, 16..=18) {
+        return app_lane::process_app(program, accounts, *tag, args);
+    }
     let state = accounts.first().ok_or(ProgramError::NotEnoughAccountKeys)?;
     if state.owner != program || !state.is_writable {
         return Err(ProgramError::InvalidAccountData);

@@ -6,3 +6,4 @@ edition = "2021"
 crate-type = ["cdylib", "lib"]
 [dependencies]
 solana-program = "=2.3.0"
+solana-bn254 = "=3.2.1"

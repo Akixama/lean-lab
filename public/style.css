@@ -357,3 +357,19 @@ body[data-view=watchtower] .execution-rail{display:none}
 .lane-cell{aspect-ratio:1;min-height:0;font-size:1.5rem;justify-content:center}
 .lane-cell:disabled{opacity:.65}
 [data-lane-receipt] pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Live Lane v2 keeps demo-specific layout out of the original Workbench. */
+.lane-v2{display:grid;gap:1rem}
+.lane-v2-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.lane-v2-top p{margin:0}
+.lane-v2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:start}
+.lane-v2-panel h2{margin:.25rem 0 .5rem}
+.lane-v2-panel p{line-height:1.5}
+.lane-v2-status:empty,.lane-v2-output:empty{display:none}
+.lane-v2-status,.lane-v2-state{font-weight:600}
+.lane-v2-form{display:grid;gap:.75rem;margin:1rem 0}
+.lane-v2-field{display:grid;gap:.35rem}
+.lane-v2-field input{width:100%;padding:.6rem .7rem;border:1px solid rgba(160,200,200,.35);border-radius:.55rem;background:transparent;color:inherit;font:inherit}
+.lane-v2-note{font-size:.85rem;opacity:.8}
+.lane-v2-output{display:grid;gap:.6rem;margin-top:1rem}
+.lane-v2-reference,.lane-v2-output pre{overflow-wrap:anywhere;white-space:pre-wrap}

@@ -12,3 +12,5 @@ escrow/.keys/
 live-lane/program/target/
 live-lane/.keys/
 live-lane/local.json
+live-lane/v2/local.json
+live-lane/v2/.demo/
