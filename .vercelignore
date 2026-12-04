@@ -13,3 +13,4 @@ escrow/.keys/
 node_modules/
 *.log
 .claude/
+live-lane/

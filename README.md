@@ -14,6 +14,8 @@ and its own reference, and it reads the reference's rules from the chain itself.
 | [**Lean Escrow**](#lean-escrow) | A SOL escrow written and proved in Lean, compiled to sBPF by lean-svm, checked on every runtime by Watchtower, and usable from the site on devnet |
 | [**Watchtower**](#watchtower) | Per-commit conformance record for every tracked runtime, against Agave with mainnet's live feature set |
 | [**Differential fuzzer**](#differential-fuzzer) | Five-way fuzzing of Lean programs: the Lean specification, leansol, LiteSVM and both JIT modes |
+| [**Live Execution Lane**](live-lane/README.md) | Opt-in devnet settlement for a live game after Lean Client and LiteSVM agree |
+| [**Live Lane V2**](live-lane/v2/README.md) | Reusable opt-in app SDK, a dual-engine counter, and a private sealed-bid auction with on-chain Groth16 settlement |
 | [**Workbench**](#workbench) | Edit, compile, prove and run a Lean Solana program in three engines from one page |
 | [**Mainnet feature tracker**](#the-reference) | Reads which runtime features are live on mainnet-beta and keeps the reference in step |
 | [**Mainnet programs**](#what-mainnet-runs) | Real instructions to the deployed programs most mainnet transactions call (PumpSwap, Pump.fun, Phoenix, Meteora, Metaplex and more), run on every runtime |
