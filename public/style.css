@@ -349,3 +349,4 @@ body[data-view=watchtower] .execution-rail{display:none}
 .esc-proofs li code{color:#b5e7c1;overflow-wrap:anywhere}
 .esc-note{font-size:12px !important;color:#7f8f84 !important;margin-top:12px}
 @media(max-width:900px){.esc-grid{grid-template-columns:1fr}.esc-proofs li{grid-template-columns:1fr;gap:2px}.esc-table td{display:block;border-top:0;padding:4px 0}.esc-table tr{display:block;border-top:1px solid #1f2925;padding:8px 0}.esc-actions{justify-content:flex-start}}
+.esc-runtimes{font:13px var(--mono, ui-monospace, monospace) !important;color:#edf4ed !important;margin-top:8px !important}

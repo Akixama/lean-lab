@@ -1,0 +1,8 @@
+{
+ "cluster": "devnet",
+ "programId": "92yqF1QUpzayeS19x321owfvxamvhySxJbmzDvdzfEEr",
+ "upgradeAuthority": "EQaiPe3CHD35xYxaN25MSuFP7LsSbHQ2XrnnCcBuwCCk",
+ "elfSha256": "902c83e4fff984eaed6c964358735fa7f27daf746edcd46d78e3652ff8f42789",
+ "elfSize": 4040,
+ "deployedAt": "2026-12-04T05:32:05.668Z"
+}

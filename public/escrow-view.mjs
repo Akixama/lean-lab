@@ -157,9 +157,9 @@ function render() {
     <div class="esc-card esc-hero"><small>Program on devnet</small>
       ${d ? `<a href="${explorer('address', d.programId)}" target="_blank" rel="noreferrer"><code>${esc(d.programId)}</code> ↗</a>
       <p>${d.elfSize.toLocaleString()} bytes of sBPF compiled from <a href="escrow/Escrow.lean" target="_blank">Escrow.lean</a> by lean-svm · SHA-256 <code>${esc(d.elfSha256.slice(0, 16))}…</code></p>`
-      : '<p>Deploying to devnet soon. Everything below runs once it is live; Watchtower already checks the program on every runtime.</p>'}</div>
+      : '<p>Not on devnet right now.</p>'}</div>
     <div class="esc-card"><small>Proved in Lean</small><b>${THEOREMS.length} theorems</b><p>Kernel-checked, no <code>sorry</code>. Statements below.</p></div>
-    <div class="esc-card"><small>Same on every runtime</small>${suite ? `<b>${suite}</b><p>Watchtower runs ${suite.split(' ')[0]} escrow scenarios on every tracked runtime.</p>` : '<p>See the Watchtower view.</p>'}</div>
+    <div class="esc-card"><small>Same on every runtime</small>${suite ? `<p class="esc-runtimes">${esc(suite)}</p><p>Identical to Agave out of the escrow scenarios each runtime can take (Watchtower runs 400; leansol tx cannot set the time Reclaim checks).</p>` : '<p>See the Watchtower view.</p>'}</div>
   </div>
   <div class="esc-grid">
     <section class="esc-panel">
@@ -201,7 +201,7 @@ export async function renderEscrow(el, hosted) {
   try {
     const index = await (await fetch(hosted ? 'watchtower/index.json' : '/api/watchtower')).json();
     const rows = index.targets.map(t => ({name: t.name, s: t.commits[0]?.suites?.find(s => s.name === 'escrow')})).filter(r => r.s);
-    if (rows.length) watch = `${rows[0].s.cases} cases · ${rows.map(r => `${r.name} ${Math.min(...Object.values(r.s.identical))}`).join(' · ')}`;
+    if (rows.length) watch = rows.map(r => `${r.name} ${Math.min(...Object.values(r.s.identical))}/${r.s.cases}`).join(' · ');
   } catch {}
   if (!wallets.length) listenForWallets();
   render();

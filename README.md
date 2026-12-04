@@ -190,6 +190,11 @@ recorded parties can receive funds, and the deadline, are enforced in code and e
 **Checked on every runtime:** Watchtower's `escrow` suite runs 400 directed scenarios (every instruction with right
 and wrong signers, parties, deadlines, funding, ownership and state; 107 of them succeed) on each tracked runtime.
 
+**Live on devnet:** program [`92yqF1QUpzayeS19x321owfvxamvhySxJbmzDvdzfEEr`](https://explorer.solana.com/address/92yqF1QUpzayeS19x321owfvxamvhySxJbmzDvdzfEEr?cluster=devnet).
+`node escrow/devnet-test.mjs` passes 11 of 11 checks there with real transactions: open; release refused for a stranger,
+paying the payee exactly the amount and closing; refund refused for the payer, returning everything; release to a
+different payee refused; reclaim refused before the deadline and closing after it.
+
 **Use it:** the **Escrow** view of the site connects a Solana wallet on devnet (Wallet Standard: Phantom, Solflare,
 Backpack), locks SOL for any address, and lists your open escrows with Release, Refund and Reclaim.
 `node escrow/deploy.mjs` deploys it with the upgradeable loader and `node escrow/devnet-test.mjs` runs every path
