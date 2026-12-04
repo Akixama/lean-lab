@@ -350,3 +350,10 @@ body[data-view=watchtower] .execution-rail{display:none}
 .esc-note{font-size:12px !important;color:#7f8f84 !important;margin-top:12px}
 @media(max-width:900px){.esc-grid{grid-template-columns:1fr}.esc-proofs li{grid-template-columns:1fr;gap:2px}.esc-table td{display:block;border-top:0;padding:4px 0}.esc-table tr{display:block;border-top:1px solid #1f2925;padding:8px 0}.esc-actions{justify-content:flex-start}}
 .esc-runtimes{font:13px var(--mono, ui-monospace, monospace) !important;color:#edf4ed !important;margin-top:8px !important}
+
+.lane-panel{padding:clamp(1rem,4vw,2rem);border:1px solid rgba(160,200,200,.2);border-radius:1rem}
+.lane-board{display:grid;grid-template-columns:repeat(3,minmax(0,4.7rem));gap:.5rem;margin:1rem 0}
+.lane-board:empty{display:none}
+.lane-cell{aspect-ratio:1;min-height:0;font-size:1.5rem;justify-content:center}
+.lane-cell:disabled{opacity:.65}
+[data-lane-receipt] pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}

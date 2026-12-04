@@ -9,3 +9,6 @@ fuzz-results/latest.json
 fuzz-results/main/latest.json
 watchtower/.work/
 escrow/.keys/
+live-lane/program/target/
+live-lane/.keys/
+live-lane/local.json

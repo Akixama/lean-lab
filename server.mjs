@@ -8,6 +8,7 @@ import {simulate,hex64} from './public/model.mjs';
 import {parseLean,compareReports,compareThreeReports,compareFourReports} from './native-report.mjs';
 import {harnessSource,casesText,parseOracle} from './fuzz/lean-oracle.mjs';
 import {runCampaign} from './fuzz/campaign.mjs';
+import {openLane} from './live-lane/service.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),pub=path.join(root,'public');
 const port=Number(process.env.PORT||4317),repo=process.env.LEAN_SVM_ROOT||path.resolve(root,'../../work/lean-svm');
 let config={};try{config=JSON.parse(await readFile(path.join(root,'toolchain.local.json'),'utf8'));}catch{}
@@ -71,10 +72,30 @@ function validateCase(c){
 }
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){let s='';for await(const b of req){s+=b;if(s.length>200000)throw Error('Request too large');}return JSON.parse(s||'{}');}
+let liveLane;
+async function localLane(){
+  if (!liveLane) liveLane=(async()=>{
+    const cfg=await readFile(path.join(root,'live-lane','local.json'),'utf8');
+    return openLane(JSON.parse(cfg));
+  })().catch(e=>{liveLane=null;throw e;});
+  return liveLane;
+}
 const server=http.createServer(async(req,res)=>{try{
   if(!['127.0.0.1','localhost','[::1]'].includes((req.headers.host||'').replace(/:\d+$/,'')))return send(res,403,{error:'Localhost only'});
   if(req.headers.origin&&!['http://localhost:'+port,'http://127.0.0.1:'+port].includes(req.headers.origin))return send(res,403,{error:'Cross-origin requests are not allowed'});
   const url=new URL(req.url,'http://localhost');
+  if(url.pathname==='/api/live-lane'&&req.method==='GET'){
+    try {return send(res,200,await (await localLane()).status());}
+    catch(e){return send(res,200,{enabled:false,reason:e.code==='ENOENT'?'Set up a devnet game first. See live-lane/README.md.':'Live Lane setup or RPC unavailable.'});}
+  }
+  if(url.pathname==='/api/live-lane/move'&&req.method==='POST'){
+    if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(res,415,{error:'JSON required'});
+    const b=await body(req);
+    if(!Number.isInteger(b.cell)||b.cell<0||b.cell>8||typeof b.sequence!=='string'||!/^(0|[1-9]\d{0,19})$/.test(b.sequence))
+      return send(res,400,{error:'Invalid move'});
+    const result=await (await localLane()).move(b.cell,b.sequence);
+    return send(res,200,result);
+  }
   if(url.pathname==='/api/status'){
     const [compiler,runtime,comparison,jitReady]=await Promise.all([available(lake),available(leansol),available(agave),available(jit)]);
     return send(res,200,{compiler,runtime,comparison,jit:jitReady,repo,platform:process.platform,toolchain:'Lean 4.36.0',detail:compiler?'Lean compiler detected. Build an example to verify the project.':'Lean is not installed. Reference scenarios are available; native builds require Lean 4.36.0.',runtimeDetail:runtime?'leansol is connected through the local Linux environment.':'The Lean runtime is not available. Check the local toolchain configuration.'});
