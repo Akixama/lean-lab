@@ -8,3 +8,4 @@ validation.json
 fuzz-results/latest.json
 fuzz-results/main/latest.json
 watchtower/.work/
+escrow/.keys/

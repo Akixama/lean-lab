@@ -5,8 +5,8 @@
  "date": "2026-12-03T13:08:54Z",
  "author": "Anatoly Yakovenko",
  "message": "Round 46: hot fwd rel8 compaction (sub-10MB Lazy / 10.35 B/slot Eager), L1-fused .text copy+tag (18.0ms setup, 6.32x Agave), universal test-zero & 0xD1 pow2 shifts + Lean proofs + README",
- "checkedAt": "2026-12-03T23:11:16.231Z",
- "seconds": 500,
+ "checkedAt": "2026-12-04T00:03:50.832Z",
+ "seconds": 465,
  "scale": 1,
  "status": "ok",
  "reference": "litesvm 0.18.2 (Agave)",
@@ -14,7 +14,7 @@
   "eager",
   "lazy"
  ],
- "durationMs": 383231,
+ "durationMs": 347976,
  "suites": [
   {
    "name": "sbpf",
@@ -912,6 +912,16 @@
    "divergences": []
   },
   {
+   "name": "escrow",
+   "about": "Lean Escrow, written and proved in Lean and compiled by lean-svm: Open, Release, Refund and Reclaim with right and wrong signers, parties, deadlines, funding and state",
+   "cases": 400,
+   "identical": {
+    "eager": 400,
+    "lazy": 400
+   },
+   "divergences": []
+  },
+  {
    "name": "mainnet",
    "about": "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name",
    "cases": 277,
@@ -1037,16 +1047,8 @@
      "kinds": "error+logs+compute",
      "reference": "Custom(2006)",
      "target": "Custom(3009)",
-     "count": 15,
+     "count": 16,
      "example": "6Vo3245e instruction 3 of 4K4PyLwoZoQG76KYPjqfdUMP6hhjajUouFxExxCGzCj7FY3qoRcRLrnvcJb4dq4AKHYcC21VHYsfjHXkk2iqqt5N (slot 477144091), data cfa2f612aa6dbf37\ninstruction data: cfa2f612aa6dbf37ec4db31800000000ff2eec9e9c0100000100\nmetas (signer, writable): [(false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (true, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 41764 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 8y8jKfQMBsP7fzt6dzjcNTv1UuGTSFjhAbW6qKZSjard\", \"Program log: Right:\", \"Program log: CyNQ5w1gJp5Tusuhj6tdHaUtAWmX4zqtLkyg9BenVvSg\"]\ntarget:    Custom(3009) Custom(3009) | compute 33368 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
-    },
-    {
-     "engine": "lazy",
-     "kinds": "error+state+logs+compute",
-     "reference": "Custom(2006)",
-     "target": "RuntimeCrashed",
-     "count": 1,
-     "example": "6Vo3245e instruction 3 of SnKQioz9obSyAV3fgX6xM1QenyidqCKEhpDjS9xMvvs7qqngT2Hz35jgtcy7V9VEzUCMR1yfSGRHTQgJH2g8PFN (slot 477144082), data cfa2f612aa6dbf37\ninstruction data: cfa2f612aa6dbf3736087b0300000000d0e6f104740000000100\nmetas (signer, writable): [(false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (true, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 40265 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 6qGeQA2o4PaPUJLp82AgQVRJFrQNYmPLms7hrroHAaNo\", \"Program log: Right:\", \"Program log: BmBktqHGL8us1u84Aq7Y4pWEdbtib4LY8ueb4bvytJHJ\"]\ntarget:    RuntimeCrashed exit code: 0xc0000409: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace | compute 0 | logs []\nstate: \n"
     },
     {
      "engine": "lazy",

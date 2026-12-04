@@ -22,6 +22,16 @@
       "branch": "main",
       "adapter": "lean-client",
       "wsl": "LeanLab"
+    },
+    {
+      "id": "ar-lean-svm",
+      "name": "Asymmetric Research's Lean model",
+      "about": "An executable Lean 4 model of the Solana runtime, the one lean-svm's compiler proofs are stated against. Each signed transaction is parsed, authenticated and run by Svm.executeTxn (program logs are not modelled). Built with Lean 4.36 here; the repository pins a nightly",
+      "repo": "https://github.com/asymmetric-research/lean-svm.git",
+      "branch": "main",
+      "adapter": "ar-lean-svm",
+      "wsl": "LeanLab",
+      "lake": "/opt/lean/bin/lake"
     }
   ]
 }

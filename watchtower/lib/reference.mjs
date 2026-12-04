@@ -27,3 +27,10 @@ export async function mainnetSnapshot() {
     return dir;
   } catch { return ''; }
 }
+
+/** Lean Escrow's compiled program (escrow/lean_escrow.so) for the `escrow` suite, or '' if it is not built. */
+export async function escrowProgram() {
+  if (process.env.WATCHTOWER_ESCROW !== undefined) return process.env.WATCHTOWER_ESCROW;
+  const so = path.join(path.dirname(file), '..', '..', 'escrow', 'lean_escrow.so');
+  try { await access(so); return so; } catch { return ''; }
+}

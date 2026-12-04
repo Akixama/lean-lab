@@ -5,8 +5,8 @@
  "date": "2026-12-03T10:56:07Z",
  "author": "Anatoly Yakovenko",
  "message": "Round 43: zero-full-copy parse_elf + compile_owned, bypass/error-exit RCE + rel8 stack-disjoint, SW cold-panic exclusion + 3 Lean proofs",
- "checkedAt": "2026-12-03T22:17:54.926Z",
- "seconds": 151,
+ "checkedAt": "2026-12-04T00:27:07.695Z",
+ "seconds": 456,
  "scale": 1,
  "status": "ok",
  "reference": "litesvm 0.18.2 (Agave)",
@@ -14,7 +14,7 @@
   "eager",
   "lazy"
  ],
- "durationMs": 31267,
+ "durationMs": 343603,
  "suites": [
   {
    "name": "sbpf",
@@ -910,6 +910,179 @@
     "lazy": 750
    },
    "divergences": []
+  },
+  {
+   "name": "escrow",
+   "about": "Lean Escrow, written and proved in Lean and compiled by lean-svm: Open, Release, Refund and Reclaim with right and wrong signers, parties, deadlines, funding and state",
+   "cases": 400,
+   "identical": {
+    "eager": 400,
+    "lazy": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "mainnet",
+   "about": "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name",
+   "cases": 277,
+   "identical": {
+    "eager": 201,
+    "lazy": 198
+   },
+   "divergences": [
+    {
+     "engine": "eager",
+     "kinds": "compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "6Vo3245e instruction 5 of 4jNGSFkdraJEhgsLsV2hzFLHFJdLhr76X4uVT7qymnMc8V4UKVnQqF5S9Z2AqB2kQCHyfdZ3NRpHFmF1HGv7WFdY (slot 477144088), data af051981a0d8389d\ninstruction data: af051981a0d8389d423c3f0100000000b0b46734070000000100\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 11930 | logs [\"Program log: Instruction: PumpSwapV3\"]\ntarget:    Custom(1) Custom(1) | compute 11781 | logs [\"Program log: Instruction: PumpSwapV3\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "compute",
+     "reference": "Custom(3012)",
+     "target": "Custom(3012)",
+     "count": 9,
+     "example": "PumpSwap AMM instruction 4 of 5JnLaa2uihasHBbFwFdSGGzgsa8iH7eKjp9q5gctKLJyDBd1ViwxAPrTCjdipD5vASJ6iZsoj2vLDoFi7tHFUqeC (slot 477144091), data c62e1552b4d9e870\ninstruction data: c62e1552b4d9e870cadb31000000000054426f0f0100000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, true)]\nreference: Custom(3012) InstructionError(0, Custom(3012)) | compute 12866 | logs [\"Program log: Instruction: BuyExactQuoteIn\", \"Program log: AnchorError caused by account: user_quote_token_account. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.\"]\ntarget:    Custom(3012) Custom(3012) | compute 12867 | logs [\"Program log: Instruction: BuyExactQuoteIn\", \"Program log: AnchorError caused by account: user_quote_token_account. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "compute",
+     "reference": "Custom(6019)",
+     "target": "Custom(6019)",
+     "count": 2,
+     "example": "6Vo3245e instruction 3 of p3MPSLZAFwHUWj17zCWHY68EK3GESLX7eWTd1PqwjE3vC5iUn5UUs2tRGPEReHzRxM9ypRoKAXdk7acuzUbcFQT (slot 477144091), data af051981a0d8389d\ninstruction data: af051981a0d8389d22090fd395000000e38fd11b000000000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(6019) InstructionError(0, Custom(6019)) | compute 13420 | logs [\"Program log: Instruction: PumpSwapV3\", \"Program log: AnchorError thrown in programs/pump-stables-router/src/utils.rs:10. Error Code: InvalidTokenAccount. Error Number: 6019. Error Message: invalid token account.\"]\ntarget:    Custom(6019) Custom(6019) | compute 13421 | logs [\"Program log: Instruction: PumpSwapV3\", \"Program log: AnchorError thrown in programs/pump-stables-router/src/utils.rs:10. Error Code: InvalidTokenAccount. Error Number: 6019. Error Message: invalid token account.\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error",
+     "reference": "PrivilegeEscalation",
+     "target": "Custom(8)",
+     "count": 5,
+     "example": "FLASHX8D instruction 0 of 5oQHzfZ2xvrtz92RaV2LuAd2Jvc3hTgDLSjzVz3wVtXcjfJroMFMXpA3Fe8DyXRHdMZpKeA6HfWUX5EoT6JKrfcN (slot 477144091), data 01c09ee605000000\ninstruction data: 01c09ee60500000000fd\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false)]\nreference: PrivilegeEscalation InstructionError(0, PrivilegeEscalation) | compute 1376 | logs []\ntarget:    Custom(8) Custom(8) | compute 1376 | logs []\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(3009)",
+     "count": 2,
+     "example": "Pump.fun instruction 0 of 339JQ3yBhN2Gv1Y1XmtqnLW1q4septUog95RKCTqPRAEkVHsXX9zEcTh9ykj7q1KMiSbNLRHAiiW3arb9bSE86hz (slot 477144088), data d6904cec5f8b31b4\ninstruction data: d6904cec5f8b31b40c00000054696e666f696c2043756c740700000054696e666f696c5000000068747470733a2f2f697066732e696f2f697066732f6261666b7265696762796f36346765756f71717179656473326233686262323436356b3733727a36627a6d6964686d6f7276366279736370647069aae585c293597c77b757266e2f84f11f88ca0756680ad93c12fe23a48ab62a670000000000000000000001\nmetas (signer, writable): [(true, true), (false, false), (false, true), (false, true), (false, false), (true, true), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 10455 | logs [\"Program log: Instruction: CreateV2\"]\ntarget:    Custom(3009) Custom(3009) | compute 9508 | logs [\"Program log: Instruction: CreateV2\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(2006)",
+     "target": "Custom(3009)",
+     "count": 16,
+     "example": "6Vo3245e instruction 3 of 4K4PyLwoZoQG76KYPjqfdUMP6hhjajUouFxExxCGzCj7FY3qoRcRLrnvcJb4dq4AKHYcC21VHYsfjHXkk2iqqt5N (slot 477144091), data cfa2f612aa6dbf37\ninstruction data: cfa2f612aa6dbf37ec4db31800000000ff2eec9e9c0100000100\nmetas (signer, writable): [(false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (true, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 41764 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 8y8jKfQMBsP7fzt6dzjcNTv1UuGTSFjhAbW6qKZSjard\", \"Program log: Right:\", \"Program log: CyNQ5w1gJp5Tusuhj6tdHaUtAWmX4zqtLkyg9BenVvSg\"]\ntarget:    Custom(3009) Custom(3009) | compute 33368 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "logs",
+     "reference": "Custom(2006)",
+     "target": "Custom(2006)",
+     "count": 13,
+     "example": "PumpSwap AMM instruction 2 of 2aUgvBLDFZS1uoCVSeEy6qYRZ19f65oKN4Afav63wVMh191mkGW7AB3GsMKYGnBTunJji9iPUhj1EYVwX13ErSft (slot 477144091), data c2ab1c46684d5b2f\ninstruction data: c2ab1c46684d5b2f9b1b050000000000b8dc00da00000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 18663 | logs [\"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 2K4C72WytdNkXnwx8EhFjAU8F1Vt2gUTHhHgVgqyhFLi\", \"Program log: Right:\", \"Program log: FEqMJXfjzU9iqfx4xAFVwxdEmiF8uijwafF1ZCuYQr2z\"]\ntarget:    Custom(2006) Custom(2006) | compute 18663 | logs [\"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 137bc004932eaf94fe34f61ad72270f61622aa4f33280ebdead44334a7313cef\", \"Program log: Right:\", \"Program log: d38ed648dfdc82327f227ac76f5716c64b22f9392815b38ea76aff5e082fd81f\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "logs",
+     "reference": "ok",
+     "target": "ok",
+     "count": 24,
+     "example": "PumpSwap AMM instruction 2 of 5b9xow5sJQzciaxDgAnrGSxdTbeMNEaqhEffg3RA1wV3MViwkVNc4TvhqXko91R93DiJTeq3KUHXNYieHeLfSN8Q (slot 477144091), data 694406af000723a2\ninstruction data: 694406af000723a20b54031700000000ff81aa4f8f000000\nmetas (signer, writable): [(false, false), (true, true), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\", \"Program log: Instruction: Burn\", \"Program data: Z/RSHyz1d3dQtFRlAAAAANd1zy6hAAAAC1QDFwAAAAAAAAAAAAAAANfM00cAAAAAqkHA8SejAABN419dEwAAAAtUAxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALVAMXAAAAAAtUAxcAAAAA+TrvNMzuRnUYdvsuIhnsQbwnGyOi8I0lqAQnixKO59+M1K2MH1fk0kp8NlOBlmB2nv7QkaOisVGSEF070oMknQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiXEOmPzWOYYrcItI2zkI1Ac5RTei+8oa8M+ew0CCkJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhTOyf6385knR8ozude2ewqRcJW+NdAGDv8Gz82yNRXwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4GqT48AAAASAAAAYnV5X2V4YWN0X3F1b3RlX2luAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzxA/XAwAAAAAAAAAAAAAAAdWAuDlebgMAAAAAAAAAAAAAAAAAAAAAACXcnD4AAAAAAAAAAAAAAAA=\", \"Program data: P0UcFjBcwrlQtFRlAAAAABTMKdSHj+up6pOa0kWHF0jacu3vto8eVOsZnl6bHrcfB9K3N3IawafY31w3EO3whqU1FvBx5WctC8rCn7nfa8P5Ou80zO5GdRh2+y4iGexBvCcbI6LwjSWoBCeLEo7n34jJfPncZOOOiq58N+uL7sl2qYEl1pHs4QoLnrCfPqGJC1QDFwAAAAALVAMXAAAAANd1zy6hAAAAM8QP1wMAAAAAAAAAAAAAAFg3Y3QTAAAA08vwwoaiAADMeNAwAAAAAA==\"]\ntarget:    ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\", \"Program log: Instruction: Burn\"]\n"
+    },
+    {
+     "engine": "eager",
+     "kinds": "outcome+logs+compute",
+     "reference": "ok",
+     "target": "Custom(3009)",
+     "count": 3,
+     "example": "Pump.fun instruction 2 of pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z (slot 477144091), data 20f6bf3408c949ba\ninstruction data: 20f6bf3408c949ba\nmetas (signer, writable): [(true, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false)]\nreference: ok  | compute 27484 | logs [\"Program log: Instruction: SweepCreatorFee\", \"Program log: Nothing to sweep for fee bucket 1\"]\ntarget:    Custom(3009) Custom(3009) | compute 8365 | logs [\"Program log: Instruction: SweepCreatorFee\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "compute",
+     "reference": "Custom(1)",
+     "target": "Custom(1)",
+     "count": 2,
+     "example": "6Vo3245e instruction 5 of 4jNGSFkdraJEhgsLsV2hzFLHFJdLhr76X4uVT7qymnMc8V4UKVnQqF5S9Z2AqB2kQCHyfdZ3NRpHFmF1HGv7WFdY (slot 477144088), data af051981a0d8389d\ninstruction data: af051981a0d8389d423c3f0100000000b0b46734070000000100\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(1) InstructionError(0, Custom(1)) | compute 11930 | logs [\"Program log: Instruction: PumpSwapV3\"]\ntarget:    Custom(1) Custom(1) | compute 11781 | logs [\"Program log: Instruction: PumpSwapV3\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "compute",
+     "reference": "Custom(3012)",
+     "target": "Custom(3012)",
+     "count": 9,
+     "example": "PumpSwap AMM instruction 4 of 5JnLaa2uihasHBbFwFdSGGzgsa8iH7eKjp9q5gctKLJyDBd1ViwxAPrTCjdipD5vASJ6iZsoj2vLDoFi7tHFUqeC (slot 477144091), data c62e1552b4d9e870\ninstruction data: c62e1552b4d9e870cadb31000000000054426f0f0100000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, true)]\nreference: Custom(3012) InstructionError(0, Custom(3012)) | compute 12866 | logs [\"Program log: Instruction: BuyExactQuoteIn\", \"Program log: AnchorError caused by account: user_quote_token_account. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.\"]\ntarget:    Custom(3012) Custom(3012) | compute 12867 | logs [\"Program log: Instruction: BuyExactQuoteIn\", \"Program log: AnchorError caused by account: user_quote_token_account. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "compute",
+     "reference": "Custom(6019)",
+     "target": "Custom(6019)",
+     "count": 2,
+     "example": "6Vo3245e instruction 3 of p3MPSLZAFwHUWj17zCWHY68EK3GESLX7eWTd1PqwjE3vC5iUn5UUs2tRGPEReHzRxM9ypRoKAXdk7acuzUbcFQT (slot 477144091), data af051981a0d8389d\ninstruction data: af051981a0d8389d22090fd395000000e38fd11b000000000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(6019) InstructionError(0, Custom(6019)) | compute 13420 | logs [\"Program log: Instruction: PumpSwapV3\", \"Program log: AnchorError thrown in programs/pump-stables-router/src/utils.rs:10. Error Code: InvalidTokenAccount. Error Number: 6019. Error Message: invalid token account.\"]\ntarget:    Custom(6019) Custom(6019) | compute 13421 | logs [\"Program log: Instruction: PumpSwapV3\", \"Program log: AnchorError thrown in programs/pump-stables-router/src/utils.rs:10. Error Code: InvalidTokenAccount. Error Number: 6019. Error Message: invalid token account.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error",
+     "reference": "PrivilegeEscalation",
+     "target": "Custom(8)",
+     "count": 5,
+     "example": "FLASHX8D instruction 0 of 5oQHzfZ2xvrtz92RaV2LuAd2Jvc3hTgDLSjzVz3wVtXcjfJroMFMXpA3Fe8DyXRHdMZpKeA6HfWUX5EoT6JKrfcN (slot 477144091), data 01c09ee605000000\ninstruction data: 01c09ee60500000000fd\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false)]\nreference: PrivilegeEscalation InstructionError(0, PrivilegeEscalation) | compute 1376 | logs []\ntarget:    Custom(8) Custom(8) | compute 1376 | logs []\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(0)",
+     "target": "Custom(3009)",
+     "count": 2,
+     "example": "Pump.fun instruction 0 of 339JQ3yBhN2Gv1Y1XmtqnLW1q4septUog95RKCTqPRAEkVHsXX9zEcTh9ykj7q1KMiSbNLRHAiiW3arb9bSE86hz (slot 477144088), data d6904cec5f8b31b4\ninstruction data: d6904cec5f8b31b40c00000054696e666f696c2043756c740700000054696e666f696c5000000068747470733a2f2f697066732e696f2f697066732f6261666b7265696762796f36346765756f71717179656473326233686262323436356b3733727a36627a6d6964686d6f7276366279736370647069aae585c293597c77b757266e2f84f11f88ca0756680ad93c12fe23a48ab62a670000000000000000000001\nmetas (signer, writable): [(true, true), (false, false), (false, true), (false, true), (false, false), (true, true), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, true), (false, true), (false, false), (false, false)]\nreference: Custom(0) InstructionError(0, Custom(0)) | compute 10455 | logs [\"Program log: Instruction: CreateV2\"]\ntarget:    Custom(3009) Custom(3009) | compute 9508 | logs [\"Program log: Instruction: CreateV2\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "error+logs+compute",
+     "reference": "Custom(2006)",
+     "target": "Custom(3009)",
+     "count": 16,
+     "example": "6Vo3245e instruction 3 of 4K4PyLwoZoQG76KYPjqfdUMP6hhjajUouFxExxCGzCj7FY3qoRcRLrnvcJb4dq4AKHYcC21VHYsfjHXkk2iqqt5N (slot 477144091), data cfa2f612aa6dbf37\ninstruction data: cfa2f612aa6dbf37ec4db31800000000ff2eec9e9c0100000100\nmetas (signer, writable): [(false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true), (true, true), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, true), (false, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false), (false, true), (false, true), (false, true)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 41764 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 8y8jKfQMBsP7fzt6dzjcNTv1UuGTSFjhAbW6qKZSjard\", \"Program log: Right:\", \"Program log: CyNQ5w1gJp5Tusuhj6tdHaUtAWmX4zqtLkyg9BenVvSg\"]\ntarget:    Custom(3009) Custom(3009) | compute 33368 | logs [\"Program log: Instruction: BondingCurveV3\", \"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "logs",
+     "reference": "Custom(2006)",
+     "target": "Custom(2006)",
+     "count": 13,
+     "example": "PumpSwap AMM instruction 2 of 2aUgvBLDFZS1uoCVSeEy6qYRZ19f65oKN4Afav63wVMh191mkGW7AB3GsMKYGnBTunJji9iPUhj1EYVwX13ErSft (slot 477144091), data c2ab1c46684d5b2f\ninstruction data: c2ab1c46684d5b2f9b1b050000000000b8dc00da00000000\nmetas (signer, writable): [(false, true), (true, true), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false), (false, false), (false, true), (false, false), (false, true), (false, false), (false, false)]\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 18663 | logs [\"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 2K4C72WytdNkXnwx8EhFjAU8F1Vt2gUTHhHgVgqyhFLi\", \"Program log: Right:\", \"Program log: FEqMJXfjzU9iqfx4xAFVwxdEmiF8uijwafF1ZCuYQr2z\"]\ntarget:    Custom(2006) Custom(2006) | compute 18663 | logs [\"Program log: Instruction: BuyExactQuoteInV2\", \"Program log: AnchorError caused by account: user_volume_accumulator. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.\", \"Program log: Left:\", \"Program log: 137bc004932eaf94fe34f61ad72270f61622aa4f33280ebdead44334a7313cef\", \"Program log: Right:\", \"Program log: d38ed648dfdc82327f227ac76f5716c64b22f9392815b38ea76aff5e082fd81f\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "logs",
+     "reference": "ok",
+     "target": "ok",
+     "count": 24,
+     "example": "PumpSwap AMM instruction 2 of 5b9xow5sJQzciaxDgAnrGSxdTbeMNEaqhEffg3RA1wV3MViwkVNc4TvhqXko91R93DiJTeq3KUHXNYieHeLfSN8Q (slot 477144091), data 694406af000723a2\ninstruction data: 694406af000723a20b54031700000000ff81aa4f8f000000\nmetas (signer, writable): [(false, false), (true, true), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, true), (false, false), (false, false), (false, false), (false, false)]\nreference: ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\", \"Program log: Instruction: Burn\", \"Program data: Z/RSHyz1d3dQtFRlAAAAANd1zy6hAAAAC1QDFwAAAAAAAAAAAAAAANfM00cAAAAAqkHA8SejAABN419dEwAAAAtUAxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALVAMXAAAAAAtUAxcAAAAA+TrvNMzuRnUYdvsuIhnsQbwnGyOi8I0lqAQnixKO59+M1K2MH1fk0kp8NlOBlmB2nv7QkaOisVGSEF070oMknQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiXEOmPzWOYYrcItI2zkI1Ac5RTei+8oa8M+ew0CCkJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhTOyf6385knR8ozude2ewqRcJW+NdAGDv8Gz82yNRXwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4GqT48AAAASAAAAYnV5X2V4YWN0X3F1b3RlX2luAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzxA/XAwAAAAAAAAAAAAAAAdWAuDlebgMAAAAAAAAAAAAAAAAAAAAAACXcnD4AAAAAAAAAAAAAAAA=\", \"Program data: P0UcFjBcwrlQtFRlAAAAABTMKdSHj+up6pOa0kWHF0jacu3vto8eVOsZnl6bHrcfB9K3N3IawafY31w3EO3whqU1FvBx5WctC8rCn7nfa8P5Ou80zO5GdRh2+y4iGexBvCcbI6LwjSWoBCeLEo7n34jJfPncZOOOiq58N+uL7sl2qYEl1pHs4QoLnrCfPqGJC1QDFwAAAAALVAMXAAAAANd1zy6hAAAAM8QP1wMAAAAAAAAAAAAAAFg3Y3QTAAAA08vwwoaiAADMeNAwAAAAAA==\"]\ntarget:    ok  | compute 53461 | logs [\"Program log: Instruction: BoostBuyAndBurn\", \"Program log: Instruction: Burn\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+logs+compute",
+     "reference": "ok",
+     "target": "Custom(3009)",
+     "count": 3,
+     "example": "Pump.fun instruction 2 of pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z (slot 477144091), data 20f6bf3408c949ba\ninstruction data: 20f6bf3408c949ba\nmetas (signer, writable): [(true, true), (false, false), (false, false), (false, false), (false, false), (false, false), (false, false), (false, true), (false, true), (false, true), (false, true), (false, false), (false, false)]\nreference: ok  | compute 27484 | logs [\"Program log: Instruction: SweepCreatorFee\", \"Program log: Nothing to sweep for fee bucket 1\"]\ntarget:    Custom(3009) Custom(3009) | compute 8365 | logs [\"Program log: Instruction: SweepCreatorFee\", \"Program log: AnchorError caused by account: associated_token_program. Error Code: InvalidProgramExecutable. Error Number: 3009. Error Message: Program account is not executable.\"]\n"
+    },
+    {
+     "engine": "lazy",
+     "kinds": "outcome+state+logs+compute",
+     "reference": "ok",
+     "target": "RuntimeCrashed",
+     "count": 3,
+     "example": "Phoenix: Eternal instruction 0 of 2J12QdP7ztVVGgiRAiit1PvG3i9BVJP44s2FqLwjKWmRiJdBDuGPu8xUQfAr5x9BkDNw4kfVJY4pVRPfj3G3pRdg (slot 477144091), data 62bf4bdc732847ed\ninstruction data: 62bf4bdc732847ed\nmetas (signer, writable): [(false, false), (false, false), (false, true), (true, true), (false, true), (false, true), (false, true), (false, true), (false, true), (false, true)]\nreference: ok  | compute 155639 | logs [\"Program log: Phoenix Eternal: Cancel All\"]\ntarget:    RuntimeCrashed exit code: 0xc0000409: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace | compute 0 | logs []\nstate: \n"
+    }
+   ]
   }
  ]
 }

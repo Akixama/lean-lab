@@ -86,3 +86,24 @@ test('the reference turns on exactly the mainnet features LiteSVM lacks', async 
     if (saved === undefined) delete process.env.WATCHTOWER_FEATURES; else process.env.WATCHTOWER_FEATURES = saved;
   }
 });
+
+test("the Lean model's errors are spelled as Agave spells them", async () => {
+  const {modelError} = await import('../watchtower/adapters/ar-lean-svm/index.mjs');
+  assert.equal(modelError('Svm.TxnError.instructionError 0 (Svm.InstrError.custom 4)'), 'Custom(4)');
+  assert.equal(modelError('Svm.TxnError.instructionError 1 Svm.InstrError.privilegeEscalation'), 'PrivilegeEscalation');
+  assert.equal(modelError('Svm.TxnError.insufficientFundsForRent'), 'InsufficientFundsForRent');
+  assert.equal(modelError('Svm.TxnError.blockhashNotFound'), 'BlockhashNotFound');
+});
+
+test("the Lean model's output parses into final account states", async () => {
+  const {parse} = await import('../watchtower/adapters/ar-lean-svm/index.mjs');
+  const sys = '0'.repeat(64);
+  const c = {accounts: [{name: 'a', key: '11111111111111111111111111111112', owner: '11111111111111111111111111111111', lamports: '5', data: ''},
+    {name: 'b', key: '11111111111111111111111111111113', absent: true}]};
+  const a = '00'.repeat(31) + '01', b = '00'.repeat(31) + '02';
+  const out = parse(`stage executed\nerror -\nunits 150\nacct ${a} 0 ${sys} -\nacct ${b} 7 ${sys} abcd\n`, c);
+  assert.equal(out.outcome, 'ok');
+  assert.equal(out.computeUnits, 150);
+  assert.deepEqual(out.accounts, [{name: 'a', state: null}, {name: 'b', state: {lamports: '7', owner: '11111111111111111111111111111111', data: 'abcd'}}]);
+  assert.equal(parse('stage executed\nerror Svm.TxnError.instructionError 0 (Svm.InstrError.custom 1)\nunits 9\n', c).outcome, 'Custom(1)');
+});

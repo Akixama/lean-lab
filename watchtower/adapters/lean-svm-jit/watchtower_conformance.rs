@@ -12,6 +12,7 @@
 //!   WATCHTOWER_SUITES    comma-separated subset of suites
 //!   WATCHTOWER_PROGRAMS  ';'-separated .so paths for the `programs` suite
 //!   WATCHTOWER_MAINNET   a snapshot directory from watchtower/mainnet-programs.mjs for the `mainnet` suite
+//!   WATCHTOWER_ESCROW    path to Lean Escrow's compiled .so for the `escrow` suite
 //!   WATCHTOWER_FEATURES  comma-separated feature ids to turn on in the reference (mainnet's, newer than LiteSVM)
 
 use std::collections::BTreeMap;
@@ -831,6 +832,76 @@ fn program_case(r: &mut Rng, n: u64, path: &str, elf: &[u8]) -> Case {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Suite: Lean Escrow (escrow/Escrow.lean, compiled by lean-svm) — directed scenarios for every
+// instruction: right and wrong signers, parties, deadlines, funding, state and writability
+
+const ESCROW_PROGRAM: [u8; 32] = [0xE5; 32];
+const ESCROW_RENT: u64 = (128 + 88) * 5080;
+
+fn escrow_case(r: &mut Rng, n: u64, elf: &[u8]) -> Case {
+    let program = Address::new_from_array(ESCROW_PROGRAM);
+    let (payer, payee, stranger) = (r.keypair(), r.keypair(), r.keypair());
+    let escrow = Address::new_from_array({ let mut k = [0u8; 32]; k.copy_from_slice(&r.bytes(32)); k });
+    let amount = r.pick(&[1u64, 1_000_000, 500_000_000, 2_000_000_000]);
+    let now = CLOCK.unix_timestamp as u64;
+    let deadline = r.pick(&[now - 3600, now - 1, now, now + 1, now + 3600]);
+    // which instruction: Open, Release, Refund, Reclaim in about equal shares, rarely an unknown one
+    let op = match r.below(20) { 0..=4 => 0, 5..=9 => 1, 10..=13 => 2, 14..=18 => 3, _ => 4 };
+    // Open needs an empty escrow and the others an open one; usually that is what they get
+    let open = if op == 0 { r.chance(20) } else { !r.chance(20) };
+    let stored_payer = if r.chance(88) { payer.pubkey() } else { stranger.pubkey() };
+    let stored_payee = if r.chance(88) { payee.pubkey() } else { stranger.pubkey() };
+    let mut data = vec![0u8; if r.chance(4) { 80 } else { 88 }];
+    if open && data.len() == 88 {
+        data[0..32].copy_from_slice(stored_payer.as_ref());
+        data[32..64].copy_from_slice(stored_payee.as_ref());
+        data[64..72].copy_from_slice(&amount.to_le_bytes());
+        data[72..80].copy_from_slice(&deadline.to_le_bytes());
+        data[80] = 1;
+    }
+    let funded = if r.chance(88) { amount } else { amount / 2 };
+    let owner = if r.chance(92) { program } else { Address::default() };
+    let accounts = vec![
+        ("payer".to_string(), payer.pubkey(), Some(system_account(5_000_000_000, 0, Address::default()))),
+        ("payee".to_string(), payee.pubkey(), if r.chance(80) { Some(system_account(1_000_000_000, 0, Address::default())) } else { None }),
+        ("stranger".to_string(), stranger.pubkey(), Some(system_account(1_000_000_000, 0, Address::default()))),
+        ("escrow".to_string(), escrow, Some(Account { lamports: ESCROW_RENT + funded, data, owner, executable: false, rent_epoch: 0 })),
+    ];
+    // who appears in each position: usually the right party, sometimes the stranger
+    let party = |r: &mut Rng, k: &Keypair| if r.chance(90) { k.pubkey() } else { stranger.pubkey() };
+    let flip = |r: &mut Rng, b: bool| if r.chance(12) { !b } else { b };
+    let (name, metas, ix): (&str, Vec<AccountMeta>, Vec<u8>) = match op {
+        0 => {
+            let mut d = vec![0u8];
+            d.extend(r.pick(&[amount, 0, amount * 4]).to_le_bytes());
+            d.extend(deadline.to_le_bytes());
+            let (a, b) = (party(r, &payer), party(r, &payee));
+            ("Open", vec![AccountMeta::new(a, flip(r, true)), AccountMeta::new(escrow, false), AccountMeta::new_readonly(b, false)], d)
+        }
+        1 => {
+            let (a, b) = (party(r, &payer), party(r, &payee));
+            ("Release", vec![AccountMeta::new(a, flip(r, true)), if flip(r, true) { AccountMeta::new(escrow, false) } else { AccountMeta::new_readonly(escrow, false) },
+                             if flip(r, true) { AccountMeta::new(b, false) } else { AccountMeta::new_readonly(b, false) }], vec![1])
+        }
+        2 => {
+            let (a, b) = (party(r, &payee), party(r, &payer));
+            ("Refund", vec![AccountMeta::new(a, flip(r, true)), AccountMeta::new(escrow, false),
+                            if flip(r, true) { AccountMeta::new(b, false) } else { AccountMeta::new_readonly(b, false) }], vec![2])
+        }
+        3 => {
+            let a = party(r, &payer);
+            ("Reclaim", vec![AccountMeta::new(a, flip(r, true)), AccountMeta::new(escrow, false)], vec![3])
+        }
+        _ => ("Unknown", vec![AccountMeta::new(payer.pubkey(), true), AccountMeta::new(escrow, false), AccountMeta::new(payee.pubkey(), false)], vec![9]),
+    };
+    let signer_keys: Vec<Address> = metas.iter().filter(|m| m.is_signer).map(|m| m.pubkey).collect();
+    let signers = [payer, payee, stranger].into_iter().filter(|k| signer_keys.contains(&k.pubkey())).collect();
+    let describe = format!("escrow case {n}: {name}, escrow open={open} funded={funded}/{amount} deadline {}{} now, owner {}",
+        if deadline >= now { "+" } else { "-" }, deadline.abs_diff(now), if owner == program { "program" } else { "system" });
+    Case { programs: vec![(program, elf.to_vec())], accounts, instruction: Instruction { program_id: program, accounts: metas, data: ix }, signers, describe }
+}
+
+// ---------------------------------------------------------------------------------------------
 // Suite: what mainnet runs — real instructions to the most-called deployed programs, with the current
 // state of every account they name (written by watchtower/mainnet-programs.mjs)
 
@@ -897,6 +968,18 @@ fn watchtower() {
         let dir = std::path::PathBuf::from(dir);
         std::fs::create_dir_all(dir.join("programs")).expect("create export directory");
         let cases = std::fs::File::create(dir.join("cases.jsonl")).expect("create cases.jsonl");
+        // The sysvars every case runs with, for runtimes that are handed their state rather than building it.
+        let mut svm = reference_svm();
+        svm.set_sysvar::<Clock>(&CLOCK);
+        let mut sysvars = String::new();
+        for id in ["SysvarC1ock11111111111111111111111111111111", "SysvarRent111111111111111111111111111111111", "SysvarEpochSchedu1e111111111111111111111111",
+                   "SysvarEpochRewards1111111111111111111111111", "SysvarS1otHashes111111111111111111111111111", "SysvarStakeHistory1111111111111111111111111",
+                   "SysvarLastRestartS1ot1111111111111111111111", "SysvarRecentB1ockHashes11111111111111111111", "SysvarFees111111111111111111111111111111111"] {
+            if let Some(a) = svm.get_account(&id.parse::<Address>().unwrap()) {
+                let _ = writeln!(sysvars, "{id} {} {} {}", a.owner, a.lamports, if a.data.is_empty() { "-".to_string() } else { hex(&a.data) });
+            }
+        }
+        std::fs::write(dir.join("sysvars.txt"), sysvars).expect("write sysvars.txt");
         *EXPORT.lock().unwrap() = Some(Exporter { dir, cases, programs: Default::default() });
     }
 
@@ -942,6 +1025,15 @@ fn watchtower() {
         }
     }
 
+    if enabled("escrow") {
+        if let Ok(path) = std::env::var("WATCHTOWER_ESCROW") {
+            let elf = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path}: {e}"));
+            let mut s = SuiteReport::new("escrow", "Lean Escrow, written and proved in Lean and compiled by lean-svm: Open, Release, Refund and Reclaim with right and wrong signers, parties, deadlines, funding and state");
+            let mut r = Rng::new(0x5B_7F00_0007);
+            for n in 0..400 * scale { s.record(&escrow_case(&mut r, n, &elf)); }
+            reports.push(s);
+        }
+    }
     if enabled("mainnet") {
         if let Ok(dir) = std::env::var("WATCHTOWER_MAINNET") {
             let mut s = SuiteReport::new("mainnet", "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name");

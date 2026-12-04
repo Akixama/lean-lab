@@ -1,0 +1,108 @@
+{
+ "target": "ar-lean-svm",
+ "sha": "b74f415f1d75cd4463ba3a27d76dfe0ae2351a93",
+ "short": "b74f415",
+ "date": "2026-11-30T20:39:15+01:00",
+ "author": "two-heart",
+ "message": "compile for exec proof speedups",
+ "checkedAt": "2026-12-03T23:55:36.207Z",
+ "seconds": 83,
+ "scale": 1,
+ "status": "ok",
+ "reference": "litesvm 0.18.2 (Agave)",
+ "engines": [
+  "model"
+ ],
+ "durationMs": 82920,
+ "suites": [
+  {
+   "name": "sbpf",
+   "about": "Generated sBPF v3 programs: long ALU/memory sequences, bounded loops, branches, memset/memcpy/memmove/memcmp and logging syscalls, custom and builtin return codes",
+   "cases": 300,
+   "skipped": 0,
+   "identical": {
+    "model": 300
+   },
+   "divergences": []
+  },
+  {
+   "name": "system",
+   "about": "System program: CreateAccount, Assign, Transfer, Allocate and the WithSeed variants, with rent-edge balances, existing accounts and missing signatures",
+   "cases": 400,
+   "skipped": 0,
+   "identical": {
+    "model": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "spl-token",
+   "about": "SPL Token (p-token): 13 instruction variants over random mints and token accounts",
+   "cases": 400,
+   "skipped": 0,
+   "identical": {
+    "model": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "token-2022",
+   "about": "Token-2022: the same instruction variants on base-size accounts",
+   "cases": 400,
+   "skipped": 0,
+   "identical": {
+    "model": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "ata",
+   "about": "Associated Token Account: Create and CreateIdempotent with derived and wrong addresses, existing accounts, both token programs",
+   "cases": 300,
+   "skipped": 0,
+   "identical": {
+    "model": 300
+   },
+   "divergences": []
+  },
+  {
+   "name": "programs",
+   "about": "Supplied program binaries with generic inputs: random instruction data and account sets",
+   "cases": 750,
+   "skipped": 0,
+   "identical": {
+    "model": 750
+   },
+   "divergences": []
+  },
+  {
+   "name": "escrow",
+   "about": "Lean Escrow, written and proved in Lean and compiled by lean-svm: Open, Release, Refund and Reclaim with right and wrong signers, parties, deadlines, funding and state",
+   "cases": 400,
+   "skipped": 0,
+   "identical": {
+    "model": 400
+   },
+   "divergences": []
+  },
+  {
+   "name": "mainnet",
+   "about": "Real instructions from recent mainnet blocks to the most-called deployed programs (PumpSwap, Pump.fun, Meteora, Metaplex and more), on the current state of every account they name",
+   "cases": 260,
+   "skipped": 17,
+   "identical": {
+    "model": 254
+   },
+   "divergences": [
+    {
+     "engine": "model",
+     "kinds": "compute",
+     "reference": "Custom(2006)",
+     "target": "Custom(2006)",
+     "count": 6,
+     "example": "FLASHX8D instruction 0 of 3sfqhCxLBug7gip5XPsrQn6CipxoKhPeJjHXxTRKKAF9EsCDSfQt1hW6opi9CSbfk2Uc9H8qJepcHm9tmPoUjqtu (slot 477144088), data 003aeb6c00000000\ntransaction: Au8yfrXjIsrSM1kmJBEUohOoghQayo/fqqv85+2cIEYDRlZ+MHk/arsm7/cSSQVU+Uu52F2kFF1XX/nA5q9e2Q2w1x3ywzbKNOIjbWvytRhAVl6BT3+7vwdHLoZMMVfhL5B8NUVDebJyYGSYV7fsj0k5dck8DFi5MHruhWey70ELAgAKF+pKbGPinFIKvvVQexMuxfmVR3auvr57kkIe6mkURtIsD/rDhz/vWECcR2vuStskWQuvsoW9ZXu0Q/l5KCFgyDMCI1UWqRcTTGdYjEk4IK4VXulmZVd6wbcY2kfdzyoFDgtLfkwcGFbH8nXJB5d0NfEn+1T1FS2dem7R7rvIq1ZeEXGas0IiM8NRD0ilOrUDIeUBWZta4u2bxymljpDA5OI+NXKZuDVNMrhWpVSFP5jCK5PrA/qOunsqlsb6B4Qa90kb0eJTmClXffX3wK3UZyj7wevy3ou+qVDO99PTe8VKSsr6MEwNXmoa6nqtXl74xp80eLMAlPvzOMSDxvF/r89uGQAorY5AlUp7KulV6JaQHaWnGOx3qQoH6NOopeoQHJdxF01M+zF2ldblFmigwfIaLL/WOJhctgjJs4bBjqYxqXtLelHKik7tpq57cxZLhtZBp6TJKZNjpl/NmFIk5VuwV1hsJKe7+dAeDK32RCQE6HhSRL0nA4vb96JnaYx2NfA7a1rpN1Mv51j3uy+g4pssbWmnJ5kIlgKvdQOAbOELAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVuD2k2Zaz0TbFWi/F1uqUYnLl/XS/ztlXSu2/W0YsAabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/DqGXmnuD1SAyrz2Y1fk3C8Y1Y1Fwep0ifs3I9l5PHKmb5q0pPGVjcCpyUw/tywHmVhD7aSF46JPEMaTmfgZlA+DkuL3pL/ie+ngOmHWhc9aVQja06cLMAz9Zdez1Zz4r6zxNusB/BxOiD0jyLWESrWaN/Zq3VfF6aw7U+BZ01xk1OxSVEfd05NbitnUGb12F8uvOd5iSgNvO5AlgvNC5qCu661KeW/MLhXcTGBhtF7Zs3Pyat/HmMp9LYzFgYJxjgEWHQwBBQ0WDhIUDxEQBwMLAQwEChMCDRUOFgYJCBYWFgA662wAAAAAAFgCAAAAAAAAAQE0Ijw=\nreference: Custom(2006) InstructionError(0, Custom(2006)) | compute 17196\ntarget:    Custom(2006) executed: Svm.TxnError.instructionError 0 (Svm.InstrError.custom 2006) | compute 62002\n"
+    }
+   ]
+  }
+ ]
+}

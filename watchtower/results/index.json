@@ -4,20 +4,20 @@
    "id": "lean-svm-jit",
    "commits": [
     {
-     "sha": "78c404a8e18f9ceb706f298d095a9db70a1a49b3",
-     "short": "78c404a",
-     "date": "2026-12-03T13:08:54Z",
-     "message": "Round 46: hot fwd rel8 compaction (sub-10MB Lazy / 10.35 B/slot Eager), L1-fused .text copy+tag (18.0ms setup, 6.32x Agave), universal test-zero & 0xD1 pow2 shifts + Lean proofs + README",
+     "sha": "94c5a231d22fd02c8d0fdf0f7abc6793b65cfaaf",
+     "short": "94c5a23",
+     "date": "2026-12-03T23:22:21Z",
+     "message": "Native AArch64 sBPF JIT + 100% 3-block mainnet parity (2.20x-2.29x faster than Agave)",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T23:11:16.231Z",
-     "cases": 2827,
+     "checkedAt": "2026-12-03T23:46:55.473Z",
+     "cases": 3227,
      "identical": {
-      "eager": 2082,
-      "lazy": 2079
+      "eager": 2691,
+      "lazy": 2688
      },
-     "findings": 124,
-     "behavior": 30,
+     "findings": 87,
+     "behavior": 19,
      "suites": [
       {
        "name": "sbpf",
@@ -32,10 +32,10 @@
        "name": "system",
        "cases": 400,
        "identical": {
-        "eager": 78,
-        "lazy": 78
+        "eager": 287,
+        "lazy": 287
        },
-       "findings": 50
+       "findings": 14
       },
       {
        "name": "spl-token",
@@ -70,6 +70,15 @@
        "identical": {
         "eager": 750,
         "lazy": 750
+       },
+       "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
        },
        "findings": 0
       },
@@ -80,7 +89,97 @@
         "eager": 201,
         "lazy": 198
        },
-       "findings": 20
+       "findings": 19
+      }
+     ]
+    },
+    {
+     "sha": "78c404a8e18f9ceb706f298d095a9db70a1a49b3",
+     "short": "78c404a",
+     "date": "2026-12-03T13:08:54Z",
+     "message": "Round 46: hot fwd rel8 compaction (sub-10MB Lazy / 10.35 B/slot Eager), L1-fused .text copy+tag (18.0ms setup, 6.32x Agave), universal test-zero & 0xD1 pow2 shifts + Lean proofs + README",
+     "author": "Anatoly Yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-04T00:03:50.832Z",
+     "cases": 3227,
+     "identical": {
+      "eager": 2482,
+      "lazy": 2479
+     },
+     "findings": 123,
+     "behavior": 29,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 253,
+        "lazy": 253
+       },
+       "findings": 28
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 78,
+        "lazy": 78
+       },
+       "findings": 50
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 0,
+        "lazy": 0
+       },
+       "findings": 26
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 19
       }
      ]
     },
@@ -91,14 +190,14 @@
      "message": "Round 45: biased host_r10-128 disp8 stack, zero-copy shared .text + tagged PC-rel calls (18.7ms setup, 6.2x Agave), const-reg reuse & 0xD1 shifts + 3 Lean proofs",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:13:05.859Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-04T00:11:50.554Z",
+     "cases": 3227,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2482,
+      "lazy": 2480
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 123,
+     "behavior": 29,
      "suites": [
       {
        "name": "sbpf",
@@ -153,6 +252,24 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 199
+       },
+       "findings": 19
       }
      ]
     },
@@ -163,14 +280,14 @@
      "message": "Round 44: wide-span Write-RCE CoW retry, full-64-bit LDDW delta, 2-way branch liveness + XorRR32 + 3 Lean proofs + README",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:15:20.454Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-04T00:19:29.537Z",
+     "cases": 3227,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2482,
+      "lazy": 2479
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 123,
+     "behavior": 29,
      "suites": [
       {
        "name": "sbpf",
@@ -225,6 +342,24 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 19
       }
      ]
     },
@@ -235,14 +370,14 @@
      "message": "Round 43: zero-full-copy parse_elf + compile_owned, bypass/error-exit RCE + rel8 stack-disjoint, SW cold-panic exclusion + 3 Lean proofs",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:17:54.926Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-04T00:27:07.695Z",
+     "cases": 3227,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2482,
+      "lazy": 2479
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 123,
+     "behavior": 29,
      "suites": [
       {
        "name": "sbpf",
@@ -297,6 +432,24 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 19
       }
      ]
     },
@@ -307,14 +460,14 @@
      "message": "Round 42: compact and64/LDDW delta, backpatched rce_dup edges + 2B rel8 skips, commuted clz64 + 3 Lean proofs",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:20:40.509Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-04T00:35:40.001Z",
+     "cases": 3227,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2482,
+      "lazy": 2479
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 123,
+     "behavior": 29,
      "suites": [
       {
        "name": "sbpf",
@@ -369,6 +522,24 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 19
       }
      ]
     },
@@ -379,14 +550,14 @@
      "message": "Round 41: in-memory 64-bit RMW fusion, reg-reg/gap jlt+sub fusion, lazy LDDW2 bitmap + 3 Lean proofs",
      "author": "Anatoly Yakovenko",
      "status": "ok",
-     "checkedAt": "2026-12-03T22:23:37.576Z",
-     "cases": 2550,
+     "checkedAt": "2026-12-04T00:44:17.976Z",
+     "cases": 3227,
      "identical": {
-      "eager": 1881,
-      "lazy": 1881
+      "eager": 2482,
+      "lazy": 2479
      },
-     "findings": 104,
-     "behavior": 26,
+     "findings": 123,
+     "behavior": 29,
      "suites": [
       {
        "name": "sbpf",
@@ -441,6 +612,24 @@
         "lazy": 750
        },
        "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 201,
+        "lazy": 198
+       },
+       "findings": 19
       }
      ]
     }
@@ -460,10 +649,10 @@
      "message": "A program's input before and after it runs in the model: half of checking a compiled program against its Lean source",
      "author": "MidTermDev",
      "status": "ok",
-     "checkedAt": "2026-12-03T23:13:36.399Z",
-     "cases": 2815,
+     "checkedAt": "2026-12-03T23:53:33.828Z",
+     "cases": 3115,
      "identical": {
-      "leansol": 2556
+      "leansol": 2856
      },
      "findings": 71,
      "behavior": 12,
@@ -517,6 +706,15 @@
        "findings": 0
       },
       {
+       "name": "escrow",
+       "cases": 300,
+       "skipped": 100,
+       "identical": {
+        "leansol": 300
+       },
+       "findings": 0
+      },
+      {
        "name": "mainnet",
        "cases": 265,
        "skipped": 12,
@@ -532,12 +730,103 @@
    "about": "Solana validator client written in Lean 4; its bank applies each signed transaction (leansol tx): fee, budget, instructions, rent, commit or roll back",
    "repo": "https://github.com/MidTermDev/lean-Solana-client.git",
    "branch": "main"
+  },
+  {
+   "id": "ar-lean-svm",
+   "commits": [
+    {
+     "sha": "b74f415f1d75cd4463ba3a27d76dfe0ae2351a93",
+     "short": "b74f415",
+     "date": "2026-11-30T20:39:15+01:00",
+     "message": "compile for exec proof speedups",
+     "author": "two-heart",
+     "status": "ok",
+     "checkedAt": "2026-12-03T23:55:36.207Z",
+     "cases": 3210,
+     "identical": {
+      "model": 3204
+     },
+     "findings": 1,
+     "behavior": 0,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "model": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "model": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "model": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "model": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "model": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "model": 750
+       },
+       "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "model": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 260,
+       "skipped": 17,
+       "identical": {
+        "model": 254
+       },
+       "findings": 1
+      }
+     ]
+    }
+   ],
+   "name": "Asymmetric Research's Lean model",
+   "about": "An executable Lean 4 model of the Solana runtime, the one lean-svm's compiler proofs are stated against. Each signed transaction is parsed, authenticated and run by Svm.executeTxn (program logs are not modelled). Built with Lean 4.36 here; the repository pins a nightly",
+   "repo": "https://github.com/asymmetric-research/lean-svm.git",
+   "branch": "main"
   }
  ],
  "reference": {
   "name": "Agave 4.3 at mainnet's features",
   "about": "LiteSVM 0.18.2 with every feature live on mainnet-beta, read from the chain. Real SPL Token, Token-2022 and ATA programs.",
-  "mainnetSlot": 477131709,
+  "mainnetSlot": 477154135,
   "addedFeatures": [
    "virtual_address_space_adjustments",
    "account_data_direct_mapping",
@@ -545,5 +834,5 @@
    "enable_sha512_syscall"
   ]
  },
- "updatedAt": "2026-12-03T23:13:36.407Z"
+ "updatedAt": "2026-12-04T00:44:18.102Z"
 }

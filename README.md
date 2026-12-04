@@ -11,6 +11,7 @@ and its own reference, and it reads the reference's rules from the chain itself.
 
 | | |
 |---|---|
+| [**Lean Escrow**](#lean-escrow) | A SOL escrow written and proved in Lean, compiled to sBPF by lean-svm, checked on every runtime by Watchtower, and usable from the site on devnet |
 | [**Watchtower**](#watchtower) | Per-commit conformance record for every tracked runtime, against Agave with mainnet's live feature set |
 | [**Differential fuzzer**](#differential-fuzzer) | Five-way fuzzing of Lean programs: the Lean specification, leansol, LiteSVM and both JIT modes |
 | [**Workbench**](#workbench) | Edit, compile, prove and run a Lean Solana program in three engines from one page |
@@ -19,18 +20,22 @@ and its own reference, and it reads the reference's rules from the chain itself.
 
 ### Scoreboard
 
-The same 2,827 transactions in each runtime, compared with Agave 4.3 at mainnet's features as of slot
-477,131,709 (3 December 2026). 277 of them are real instructions from mainnet blocks at slot 477,144,123 to the
-14 deployed programs most transactions call. Identical means the same outcome, error, every byte of every
-account, program logs and compute units.
+Three runtimes, the same 3,227 signed transactions, compared with Agave 4.3 at mainnet's features (read from
+the chain at slot 477,154,135, 4 December 2026). 277 of them are real instructions from mainnet blocks at slot
+477,144,123 to the 14 deployed programs most transactions call; 400 drive Lean Escrow. Identical means the
+same outcome, error, every byte of every account, program logs and compute units.
 
-| Runtime | Commit | Identical | sBPF | System | SPL Token | Token-2022 | ATA | Lean programs | Mainnet programs |
-|---|---|---|---|---|---|---|---|---|---|
-| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) (`leansol tx`) | `25ba439` | **2,556 of 2,815 (90.8%)** | 224/300 | 389/400 | 375/400 | 370/400 | 204/300 | 750/750 | 244/265 |
-| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) (eager / lazy) | `78c404a` | **2,082 / 2,079 of 2,827 (73.6%)** | 253/300 | 78/400 | 400/400 | 400/400 | 0/300 | 750/750 | 201 / 198 of 277 |
+| Runtime | Commit | Identical | sBPF | System | SPL Token | Token-2022 | ATA | Lean programs | Lean Escrow | Mainnet programs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [Asymmetric Research's Lean model](https://github.com/asymmetric-research/lean-svm) (the spec) | `b74f415` | **3,204 of 3,210 (99.8%)** | 300/300 | 400/400 | 400/400 | 400/400 | 300/300 | 750/750 | 400/400 | 254/260 |
+| [Lean Client](https://github.com/MidTermDev/lean-Solana-client) (`leansol tx`) | `25ba439` | **2,856 of 3,115 (91.7%)** | 224/300 | 389/400 | 375/400 | 370/400 | 204/300 | 750/750 | 300/300 | 244/265 |
+| [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) (eager / lazy) | `94c5a23` | **2,691 / 2,688 of 3,227 (83.3%)** | 253/300 | 287/400 | 400/400 | 400/400 | 0/300 | 750/750 | 400/400 | 201 / 198 of 277 |
 
-`leansol tx` takes account data as command-line arguments, so 12 mainnet instructions whose accounts exceed
-Linux's 128 KiB argument limit (Phoenix order books) are skipped for Lean Client and left out of its total.
+Some cases cannot be given to a runtime's interface and are left out of its total rather than counted against
+it. `leansol tx` takes account data as command-line arguments (128 KiB each on Linux) and always reports Unix time
+0, so Lean Client skips 12 mainnet instructions with large accounts (Phoenix order books) and the 100 escrow
+Reclaim cases, which check a deadline. Asymmetric Research's model refuses a transaction larger than a network
+packet, as the network does; the harness's stand-in signers make 17 replayed mainnet transactions that large.
 
 ### What it has found
 
@@ -40,7 +45,7 @@ Linux's 128 KiB argument limit (Phoenix order books) are skipped for Lean Client
 | lean-svm-jit | Rent-state transitions not enforced | Fixed upstream ([#4](https://github.com/aeyakovenko/lean-svm-jit/pull/4)) |
 | lean-svm-jit | Built-in SPL Token accepted what the real program rejects; writes lost when an instruction names an account twice | Fixed upstream ([#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5)) |
 | lean-svm-jit | Token-2022 diverged from the real program | Fixed upstream ([#6](https://github.com/aeyakovenko/lean-svm-jit/issues/6)) |
-| lean-svm-jit | System program and Associated Token Account diverge from Agave | Fix open ([#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7)) |
+| lean-svm-jit | System program and Associated Token Account diverge from Agave. At `94c5a23` System behavior is largely fixed (287 of 400); the rest return a different error (`Custom(1)`, ResultWithNegativeLamports, where Agave reports `Custom(0)`, AccountAlreadyInUse; `MaxSeedLengthExceeded` for a too-long seed where Agave reports `Custom(0)`), and the ATA program is still missing, which also stops Anchor programs that take it as an account (21 mainnet instructions fail with `InvalidProgramExecutable`) | Fix open ([#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7)) |
 | lean-svm-jit | `sol_log_data` charges compute but never writes the `Program data:` log, so Anchor events such as PumpSwap's are lost to anyone reading logs. 37 mainnet instructions | New |
 | lean-svm-jit | Lazy mode runs out of memory on a real Phoenix instruction that Agave and eager mode both complete in 155,639 units | New |
 | lean-svm-jit | A CPI privilege escalation is reported as `Custom(8)` / `Custom(5)` instead of `PrivilegeEscalation` | New |
@@ -51,6 +56,7 @@ Linux's 128 KiB argument limit (Phoenix order books) are skipped for Lean Client
 | Lean Client | The stale rent shows up in a real program: on Pump.fun's `SweepCreatorFee`, `leansol tx` moves 627,920 lamports out of a creator vault where Agave logs "Nothing to sweep". With rent at 5,080 it matches Agave exactly | New |
 | Lean Client | Compute differs by 420 units in a bonding-curve program (`6Vo3245e…`) on a path that ends in a seeds-constraint error (13 instructions); cause not yet isolated | Investigating |
 | Lean Client | `leansol` rejects lamport amounts of 20 digits (10^19 and above), which are valid u64 balances | New |
+| Asymmetric Research's model | Compute differs on 6 FLASHX instructions that fail with the same Anchor error on both: Agave reports 17,196 units, the model 62,002 (about 30 more program-address derivations' worth); cause not yet isolated | Investigating |
 | leansol (Lean runtime) | Signer and writable flags not merged when an account appears twice | Reported |
 | lean-svm | CPI model ignored PDA signer seeds | Already fixed upstream ([lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9)) |
 
@@ -87,6 +93,7 @@ Every runtime gets the same program ELF, so the token suites check the runtime, 
 |---|---|---|
 | [lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) | `lean-svm-jit` | A Rust conformance runner is copied into the checked-out commit as an integration test, so it builds against that exact commit. Checked in eager and lazy compilation modes |
 | [Lean Client](https://github.com/MidTermDev/lean-Solana-client) | `lean-client` | `leansol` is built at the checked-out commit (Linux; through WSL on Windows). Every case is replayed as its signed wire transaction with `leansol tx`, with the accounts before and the programs it calls |
+| [Asymmetric Research's Lean model](https://github.com/asymmetric-research/lean-svm) | `ar-lean-svm` | A small Lean driver ([`WatchtowerDriver.lean`](watchtower/adapters/ar-lean-svm/WatchtowerDriver.lean)) is built into the checked-out commit. Each signed wire transaction is authenticated and parsed by the model (`Svm.Wire.verify`) and run by its specification, `Svm.executeTxn`, against the same accounts, programs, sysvars and mainnet features. Built with Lean 4.36 here; the repository pins a nightly, which only its executable refinements (`Svm.Exec`) need |
 
 The corpus is exported once from the reference with the exact signed transactions, accounts and programs. Any
 runtime that can apply a signed transaction can therefore be checked: a new target needs only an adapter that
@@ -97,7 +104,8 @@ replays `cases.jsonl` and writes the same JSON.
 Outcome, decoded error, every byte of every account, program logs and exact compute units. Runtime-specific
 error spellings are mapped onto Agave's (a VM access violation is Agave's `ProgramFailedToComplete`), and the raw
 error is kept in every reproducer. `leansol tx` does not print return data, so `Program return:` lines are left
-out of Lean Client's comparison.
+out of Lean Client's comparison. Asymmetric Research's model does not record program logs, so they are not
+compared for it, and it reports `InsufficientFundsForRent` without the account index.
 
 ### Corpus, seeded and deterministic
 
@@ -143,6 +151,49 @@ node watchtower/check-program.mjs my_program.so   # bring your own program
 Results go to `watchtower/results/` (an index plus one JSON per commit) and appear in the **Watchtower** view.
 `npm run build:web` includes them in the static site, so committing results publishes them. Watchtower only checks
 while it runs; started from a workstation, it watches while that machine is on.
+
+## Lean Escrow
+
+A program people can use, built the way Lean Lab says programs should be: written in Lean, proved in
+Lean, compiled by lean-svm, and checked on every runtime before anyone relies on it.
+
+A payer locks SOL for a payee until a deadline. Only the payer can release it to the payee; only the payee
+can refund it; after the deadline the payer can take it back. It can only ever go to the two parties written
+into the escrow when it was opened. Source: [`escrow/Escrow.lean`](escrow/Escrow.lean).
+
+| Instruction | Signer | Effect |
+|---|---|---|
+| Open | payer | records payer, payee, amount and deadline in an escrow account the payer created and funded in the same transaction |
+| Release | payer | the payee gets the amount, the payer gets the rest (the rent) back, the escrow is closed |
+| Refund | payee | the payer gets everything back, the escrow is closed |
+| Reclaim | payer, after the deadline | the payer gets everything back, the escrow is closed |
+
+**Proved** (kernel-checked, no `sorry`; built against lean-svm `main` at `1294084` every theorem depends only
+on `propext`, `Classical.choice` and `Quot.sound`):
+
+| Theorem | Statement |
+|---|---|
+| `release_requires_payer_signature` | Without the payer's signature, Release fails with `MissingRequiredSignature` and changes nothing |
+| `refund_requires_payee_signature` | Without the payee's signature, Refund fails and changes nothing |
+| `reclaim_requires_payer_signature` | Without the payer's signature, Reclaim fails and changes nothing |
+| `pay_moves_exactly_amount` | Paying the payee moves exactly the amount: the escrow loses it and the payee gains it |
+| `drain_empties_and_conserves` | Closing leaves the escrow at 0 and the recipient with both balances: no lamport is created or lost |
+| `drain_rejects_overflow` | A close that would overflow the recipient fails with `ArithmeticOverflow` and changes nothing |
+
+They are statements about the program's own functions over lean-svm's model of its memory
+(`SolanaM.runEntry`); lean-svm's certified compiler relates that model to the emitted sBPF. That only the
+recorded parties can receive funds, and the deadline, are enforced in code and exercised by Watchtower, not proved.
+
+**Compiled:** 4,040 bytes of sBPF v3, no heap, SHA-256 `902c83e4fff984eaed6c964358735fa7f27daf746edcd46d78e3652ff8f42789`
+(the same bytes from lean-svm `0b534f9` and `main`).
+
+**Checked on every runtime:** Watchtower's `escrow` suite runs 400 directed scenarios (every instruction with right
+and wrong signers, parties, deadlines, funding, ownership and state; 107 of them succeed) on each tracked runtime.
+
+**Use it:** the **Escrow** view of the site connects a Solana wallet on devnet (Wallet Standard: Phantom, Solflare,
+Backpack), locks SOL for any address, and lists your open escrows with Release, Refund and Reclaim.
+`node escrow/deploy.mjs` deploys it with the upgradeable loader and `node escrow/devnet-test.mjs` runs every path
+on devnet with real transactions. Neither needs the Solana CLI.
 
 ## Workbench
 

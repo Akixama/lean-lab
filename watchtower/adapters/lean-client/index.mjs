@@ -6,50 +6,13 @@
 // 2. `leansol` is built at the checked-out commit (Linux x86-64; through WSL on Windows).
 // 3. Every case is replayed with `leansol tx` and compared with LiteSVM: outcome, error, compute
 //    units, program logs and every account.
-import {readFile, writeFile, mkdir, access, rm} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
+import {readFile, writeFile, rm} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {run, git} from '../../lib/process.mjs';
 import {groupKey, differences, normalizeError, programLogs} from '../../lib/compare.mjs';
-import {referenceFeatures, mainnetSnapshot} from '../../lib/reference.mjs';
+import {referenceCorpus, inLinux, linux} from '../../lib/corpus.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const watchtower = path.resolve(here, '..', '..');
-const work = path.join(watchtower, '.work');
-const exists = p => access(p).then(() => true, () => false);
-const linux = p => p.replace(/^([A-Za-z]):[\\/]/, (_, d) => `/mnt/${d.toLowerCase()}/`).replaceAll('\\', '/');
-
-/** Run a command inside the target's Linux environment (WSL on Windows). */
-function inLinux(target, cwd, cmd, args, opts = {}) {
-  if (process.platform !== 'win32') return run(cmd, args, {cwd, ...opts});
-  return run('wsl.exe', ['-d', target.wsl, '--cd', linux(cwd), '--exec', cmd, ...args], opts);
-}
-
-/** Export (or reuse) the reference corpus for these options. */
-async function referenceCorpus({scale, suites, programs, log}) {
-  const runner = await readFile(path.join(watchtower, 'adapters', 'lean-svm-jit', 'watchtower_conformance.rs'));
-  const features = await referenceFeatures();
-  const mainnet = path.basename(await mainnetSnapshot());
-  const key = createHash('sha256').update(runner).update(JSON.stringify({scale, suites, features, mainnet, programs: programs.map(p => path.basename(p))})).digest('hex').slice(0, 16);
-  const dir = path.join(work, 'reference', key);
-  if (await exists(path.join(dir, 'done'))) return dir;
-  log(`  exporting the reference corpus (${key})`);
-  const config = JSON.parse(await readFile(path.join(watchtower, 'targets.json'), 'utf8'));
-  const host = config.targets.find(t => t.adapter === 'lean-svm-jit');
-  const checkout = path.join(work, host.id);
-  if (!await exists(path.join(checkout, '.git'))) await git(['clone', '--quiet', host.repo, checkout], work);
-  await mkdir(dir, {recursive: true});
-  const {runConformance} = await import('../lean-svm-jit/index.mjs');
-  const result = await runConformance({
-    target: host, checkout, out: path.join(dir, 'reference.json'), scale, suites, programs,
-    targetDir: process.env.WATCHTOWER_CARGO_TARGET || path.join(work, `target-${host.id}`),
-    env: {WATCHTOWER_EXPORT: dir, WATCHTOWER_EXPORT_ONLY: '1'}, log,
-  });
-  if (result.code !== 0) throw Error('reference export failed: ' + result.output.slice(-2000));
-  await writeFile(path.join(dir, 'done'), new Date().toISOString());
-  return dir;
-}
+const watchtower = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const quote = s => `'${String(s).replaceAll("'", "'\\''")}'`;
 
@@ -59,6 +22,9 @@ const MAX_ARG = 120_000, MAX_ARGS = 1_500_000;
 
 /** The shell command for one case, or null if its accounts are too large for `leansol tx`'s arguments. */
 function commandFor(c, refDir) {
+  // `leansol tx` builds its Clock from --slot alone (Unix time 0), so a case that depends on the time
+  // (the escrow's Reclaim checks its deadline against it) cannot be given to it either.
+  if (c.suite === 'escrow' && /: Reclaim,/.test(c.describe)) return null;
   const args = ['./build/leansol', 'tx', c.tx, '--full', '--slot', c.slot, '--programs', linux(path.join(watchtower, 'reference', 'programs')),
     '--account', `${c.payer}:system:${c.payerLamports}:`];
   for (const a of c.accounts) if (!a.absent) args.push('--account', `${a.key}:${a.owner}:${a.lamports}:${a.data}`);
@@ -144,6 +110,6 @@ export async function runConformance({target, checkout, out, scale = 1, suites, 
     suites: [...bySuite.values()].map(({groups, ...s}) => ({...s, divergences: [...groups.values()]})),
   };
   await writeFile(out, JSON.stringify(report));
-  for (const s of report.suites) log(`${s.name.padEnd(11)} ${String(s.cases).padStart(5)} cases  identical leansol ${String(s.identical.leansol).padStart(5)}${s.skipped ? `  (${s.skipped} skipped: accounts too large for leansol tx arguments)` : ''}`);
+  for (const s of report.suites) log(`${s.name.padEnd(11)} ${String(s.cases).padStart(5)} cases  identical leansol ${String(s.identical.leansol).padStart(5)}${s.skipped ? `  (${s.skipped} skipped: inputs leansol tx cannot take)` : ''}`);
   return {code: 0, output: ''};
 }

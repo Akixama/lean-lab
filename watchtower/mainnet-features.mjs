@@ -51,7 +51,7 @@ for (let i = 0; i < all.length; i += 100) {
 const missing = active.filter(f => !inLitesvm.has(f.name)).sort((a, b) => a.slot - b.slot);
 const extra = [...inLitesvm].filter(name => !active.some(f => f.name === name));
 const out = {checkedAt: new Date().toISOString(), slot, rpc, litesvm: path.basename(litesvm), agaveFeatureSet: path.basename(featureSet),
-  active: active.length, missing, notOnMainnet: extra};
+  active: active.length, missing, notOnMainnet: extra, activeIds: active.map(f => f.id)};
 await writeFile(path.join(here, 'reference', 'mainnet-features.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`mainnet slot ${slot}: ${active.length} of ${all.length} Agave 4.3 features on`);
 console.log(`on at mainnet, off in ${path.basename(litesvm)}: ${missing.length}`);

@@ -1,6 +1,6 @@
-# Watchtower findings, 3 December 2026
+# Watchtower findings, 3–4 December 2026
 
-Corpus: 2,827 transactions, including 277 real instructions from mainnet blocks at slot 477,144,123 to the 14
+Corpus: 3,227 transactions, including 400 Lean Escrow scenarios and 277 real instructions from mainnet blocks at slot 477,144,123 to the 14
 most-called deployed programs (`watchtower/reference/mainnet-programs.json`).
 
 Reference: Agave 4.3 (LiteSVM 0.18.2) with every feature live on mainnet-beta at slot 477,131,709
@@ -9,9 +9,11 @@ accounts on mainnet. Every finding has reproducers in the commit's result file u
 
 ## Lean Client (MidTermDev/lean-Solana-client) at `25ba439`
 
-2,556 of 2,815 cases identical (90.8%); 12 mainnet cases are skipped because their accounts exceed the 128 KiB
-limit on a command-line argument, which is how `leansol tx` takes account data. Every Lean-compiled program in
-the corpus is identical (750 of 750), and 244 of 265 mainnet instructions.
+2,856 of 3,115 cases identical (91.7%). Skipped, because `leansol tx` cannot take them: 12 mainnet cases whose
+accounts exceed the 128 KiB limit on a command-line argument (how it takes account data), and the 100 escrow
+Reclaim cases, which check a deadline against the Clock (`leansol tx` builds its Clock from `--slot` alone, with
+Unix time 0). Every Lean-compiled program is identical (750 of 750), all 300 escrow cases, and 244 of 265 mainnet
+instructions.
 
 ### 1. The post-transaction balance check predates SIMD-0392
 
@@ -77,9 +79,11 @@ Lean Client already runs mainnet's new program-input ABI: `virtual_address_space
 (slot 476,064,000). Against LiteSVM 0.18.2's own feature list it scored 179 of 300 on sBPF. Against mainnet's
 features it scores 224, and every remaining sBPF divergence is finding 2 except two cases.
 
-## lean-svm-jit (aeyakovenko/lean-svm-jit) at `78c404a`
+## lean-svm-jit (aeyakovenko/lean-svm-jit) at `94c5a23`
 
-2,082 (eager) and 2,079 (lazy) of 2,827 cases identical (73.6%). Mainnet instructions: 201 and 198 of 277.
+At `94c5a23` ("Native AArch64 sBPF JIT + 100% 3-block mainnet parity"): 2,691 (eager) and 2,688 (lazy) of 3,227
+cases identical (83.3%), up from 78 to 287 of 400 System cases. All 400 escrow cases are identical. Mainnet
+instructions: 201 and 198 of 277; findings 6 to 10 are all still present at this commit.
 
 ### 6. `sol_log_data` writes no log
 
@@ -112,7 +116,30 @@ lean-svm-jit is LiteSVM-compatible by design, and LiteSVM 0.18.2 predates these 
 
 ### 10. System program and Associated Token Account
 
-78 of 400 System cases and 0 of 300 ATA cases identical. On mainnet this stops Anchor programs that take the
+At `94c5a23`, 287 of 400 System cases are identical: the remaining ones fail on both but with a different error
+(`Custom(1)`, ResultWithNegativeLamports, where Agave reports `Custom(0)`, AccountAlreadyInUse, in 72 cases;
+`MaxSeedLengthExceeded` where Agave reports `Custom(0)` for a too-long seed, in 28). ATA: 0 of 300. On mainnet this stops Anchor programs that take the
 Associated Token program as an account: 21 Pump.fun and `6Vo3245e…` instructions fail with
 `InvalidProgramExecutable` (Anchor 3009, "Program account is not executable"). Fix open:
 [aeyakovenko/lean-svm-jit#7](https://github.com/aeyakovenko/lean-svm-jit/pull/7).
+
+## Asymmetric Research's Lean model (asymmetric-research/lean-svm) at `b74f415`
+
+3,204 of 3,210 cases identical (99.8%): every case of every suite except 6 mainnet instructions. Program logs
+are not compared (the model does not record them); 17 replayed mainnet transactions are skipped because the
+harness's stand-in signers make them larger than a network packet, which the model refuses as the network does.
+The driver runs the specification (`Svm.Spec`), the definitions the model's theorems are about.
+
+This is the model lean-svm's compiler correctness proofs are stated against, so these results check the
+foundation of those proofs against mainnet behavior.
+
+### 11. Compute differs on one FLASHX path
+
+6 instructions to `FLASHX8DrLbgeR8FcfNV1F5krxYcYMUdBkrP1EPBtxB9` end in the same Anchor `ConstraintSeeds` error
+(2006) on both, but Agave reports 17,196 units and the model 62,002. The difference, 44,806, is close to 30
+`create_program_address` charges of 1,500, which points at program-address derivation. Not yet isolated.
+
+## Lean Escrow
+
+Lean Escrow (`escrow/Escrow.lean`) is the same on every runtime that can take its cases: 400 of 400 on lean-svm-jit
+(both modes) and on Asymmetric Research's model, and 300 of 300 on Lean Client (its Reclaim cases skipped, above).

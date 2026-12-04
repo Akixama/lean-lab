@@ -5,15 +5,15 @@
  "date": "2026-12-03T21:25:33Z",
  "author": "MidTermDev",
  "message": "A program's input before and after it runs in the model: half of checking a compiled program against its Lean source",
- "checkedAt": "2026-12-03T23:13:36.399Z",
- "seconds": 138,
+ "checkedAt": "2026-12-03T23:53:33.828Z",
+ "seconds": 122,
  "scale": 1,
  "status": "ok",
  "reference": "litesvm 0.18.2 (Agave)",
  "engines": [
   "leansol"
  ],
- "durationMs": 138087,
+ "durationMs": 121774,
  "suites": [
   {
    "name": "sbpf",
@@ -605,6 +605,16 @@
    "skipped": 0,
    "identical": {
     "leansol": 750
+   },
+   "divergences": []
+  },
+  {
+   "name": "escrow",
+   "about": "Lean Escrow, written and proved in Lean and compiled by lean-svm: Open, Release, Refund and Reclaim with right and wrong signers, parties, deadlines, funding and state",
+   "cases": 300,
+   "skipped": 100,
+   "identical": {
+    "leansol": 300
    },
    "divergences": []
   },
