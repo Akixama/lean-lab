@@ -15,7 +15,7 @@ import {checkCommit} from './watch.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const flag = name => { const i = args.indexOf(name); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
-const targetId = flag('--target'), scale = Number(flag('--scale') || 1), commit = flag('--commit');
+const targetId = flag('--target'), scale = Number(flag('--scale') || 1), commit = flag('--commit'), output = flag('--output');
 const programs = args.map(p => path.resolve(p));
 if (!programs.length) { console.error('usage: node watchtower/check-program.mjs program.so [...] [--target id] [--scale n] [--commit sha]'); process.exit(1); }
 for (const p of programs) await access(p).catch(() => { console.error(`not found: ${p}`); process.exit(1); });
@@ -35,7 +35,8 @@ const record = await checkCommit(target, dir, sha, {scale, suites: ['programs'],
 const out = path.join(here, 'results', 'programs');
 await mkdir(out, {recursive: true});
 const name = path.basename(programs[0], '.so') + (programs.length > 1 ? `-and-${programs.length - 1}` : '');
-const file = path.join(out, `${name}-${target.id}-${record.short}.json`);
+const file = output ? path.resolve(output) : path.join(out, `${name}-${target.id}-${record.short}.json`);
+await mkdir(path.dirname(file), {recursive: true});
 await writeFile(file, JSON.stringify({programs, ...record}, null, 1));
 
 const suite = record.suites?.find(s => s.name === 'programs');

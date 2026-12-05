@@ -1,0 +1,19 @@
+{
+  "schema": "lean-lab/replay-1",
+  "label": "System transfer · one lamport",
+  "source": {"kind": "example", "note": "Deterministic local transaction fixture"},
+  "slot": 123456,
+  "instruction": {
+    "programId": "11111111111111111111111111111111",
+    "data": "020000000100000000000000",
+    "accounts": [
+      {"key": "oDKGXbMxAnjd8gHzDHPNbCBuSBUtGBQi25NGN3ux1aL", "signer": true, "writable": true},
+      {"key": "CAkvtRyVNYk2ffcgr7gsj5qiw5LGVVGg888P3V6LMADG", "signer": false, "writable": true}
+    ]
+  },
+  "accounts": [
+    {"key": "oDKGXbMxAnjd8gHzDHPNbCBuSBUtGBQi25NGN3ux1aL", "owner": "11111111111111111111111111111111", "lamports": "100000", "data": ""},
+    {"key": "CAkvtRyVNYk2ffcgr7gsj5qiw5LGVVGg888P3V6LMADG", "owner": "11111111111111111111111111111111", "lamports": "50000", "data": ""}
+  ],
+  "programs": []
+}

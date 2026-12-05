@@ -20,6 +20,12 @@ export function inLinux(target, cwd, cmd, args, opts = {}) {
 
 /** Export (or reuse) the reference corpus for these options. */
 export async function referenceCorpus({scale, suites, programs, log}) {
+  if (process.env.WATCHTOWER_REFERENCE_DIR) {
+    const dir = process.env.WATCHTOWER_REFERENCE_DIR;
+    await access(path.join(dir, 'cases.jsonl'));
+    await access(path.join(dir, 'suites.json'));
+    return dir;
+  }
   const runner = await readFile(path.join(watchtower, 'adapters', 'lean-svm-jit', 'watchtower_conformance.rs'));
   const features = await referenceFeatures();
   const mainnet = path.basename(await mainnetSnapshot());

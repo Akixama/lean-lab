@@ -13,6 +13,7 @@
 //!   WATCHTOWER_PROGRAMS  ';'-separated .so paths for the `programs` suite
 //!   WATCHTOWER_MAINNET   a snapshot directory from watchtower/mainnet-programs.mjs for the `mainnet` suite
 //!   WATCHTOWER_ESCROW    path to Lean Escrow's compiled .so for the `escrow` suite
+//!   WATCHTOWER_REPLAY    a single-case fixture directory (cases.txt + programs/)
 //!   WATCHTOWER_FEATURES  comma-separated feature ids to turn on in the reference (mainnet's, newer than LiteSVM)
 
 use std::collections::BTreeMap;
@@ -99,6 +100,11 @@ struct Snapshot {
 }
 
 const CLOCK: Clock = Clock { slot: 123_456, epoch_start_timestamp: 1_700_000_000, epoch: 55, leader_schedule_epoch: 56, unix_timestamp: 1_700_050_000 };
+fn case_clock() -> Clock {
+    let mut c = CLOCK;
+    if let Ok(slot) = std::env::var("WATCHTOWER_SLOT") { c.slot = slot.parse().expect("WATCHTOWER_SLOT must be an integer"); }
+    c
+}
 
 /// Agave reports transaction errors as `InstructionError(index, error)`; compare the error itself.
 fn normalize_reference(e: &str) -> String {
@@ -145,7 +151,7 @@ macro_rules! execute {
         let svm = &mut $svm;
         let payer = Keypair::new_from_array([7u8; 32]);
         svm.airdrop(&payer.pubkey(), 100_000_000_000).unwrap();
-        svm.set_sysvar::<Clock>(&CLOCK);
+        svm.set_sysvar::<Clock>(&case_clock());
         let mut load_error = None;
         for (id, elf) in &$case.programs {
             if let Err(e) = svm.add_program(*id, elf) { load_error = Some(format!("{e:?}")); }
@@ -329,7 +335,7 @@ fn export_case(suite: &str, n: u64, case: &Case, reference: &Snapshot, wire: &[u
     }).collect();
     let payer = Keypair::new_from_array([7u8; 32]).pubkey();
     let line = format!("{{\"suite\":{},\"n\":{n},\"describe\":{},\"tx\":{},\"payer\":{},\"payerLamports\":\"100000000000\",\"slot\":{},\"accounts\":[{}],\"programs\":[{}],\"reference\":{}}}\n",
-        json_str(suite), json_str(&case.describe), json_str(&base64(wire)), json_str(&payer.to_string()), CLOCK.slot, accounts.join(","), programs.join(","), snapshot_json(reference));
+        json_str(suite), json_str(&case.describe), json_str(&base64(wire)), json_str(&payer.to_string()), case_clock().slot, accounts.join(","), programs.join(","), snapshot_json(reference));
     use std::io::Write;
     ex.cases.write_all(line.as_bytes()).unwrap();
 }
@@ -970,7 +976,7 @@ fn watchtower() {
         let cases = std::fs::File::create(dir.join("cases.jsonl")).expect("create cases.jsonl");
         // The sysvars every case runs with, for runtimes that are handed their state rather than building it.
         let mut svm = reference_svm();
-        svm.set_sysvar::<Clock>(&CLOCK);
+        svm.set_sysvar::<Clock>(&case_clock());
         let mut sysvars = String::new();
         for id in ["SysvarC1ock11111111111111111111111111111111", "SysvarRent111111111111111111111111111111111", "SysvarEpochSchedu1e111111111111111111111111",
                    "SysvarEpochRewards1111111111111111111111111", "SysvarS1otHashes111111111111111111111111111", "SysvarStakeHistory1111111111111111111111111",
@@ -1046,6 +1052,18 @@ fn watchtower() {
                     let (a, b) = range.split_once('-').unwrap_or((&range, &range));
                     if n - 1 < a.parse().unwrap_or(0) || n - 1 > b.parse().unwrap_or(u64::MAX) { return; }
                 }
+                *ISOLATE.lock().unwrap() = Some((dir.clone(), lines.to_string()));
+                s.record(case);
+                *ISOLATE.lock().unwrap() = None;
+            });
+            reports.push(s);
+        }
+    }
+
+    if enabled("replay") {
+        if let Ok(dir) = std::env::var("WATCHTOWER_REPLAY") {
+            let mut s = SuiteReport::new("replay", "One imported instruction and account snapshot, signed with deterministic stand-in keys");
+            mainnet_cases(&dir, |case, lines| {
                 *ISOLATE.lock().unwrap() = Some((dir.clone(), lines.to_string()));
                 s.record(case);
                 *ISOLATE.lock().unwrap() = None;

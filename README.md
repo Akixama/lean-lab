@@ -155,6 +155,41 @@ Results go to `watchtower/results/` (an index plus one JSON per commit) and appe
 `npm run build:web` includes them in the static site, so committing results publishes them. Watchtower only checks
 while it runs; started from a workstation, it watches while that machine is on.
 
+In the Watchtower view, open a divergence to use **Case Desk**. It copies the command that reruns the pinned
+commit's suite, downloads a report with the first recorded case and both outcomes, and copies a link that opens
+the same finding. A report is diagnostic evidence; it is not a standalone single-instruction fixture. Mainnet
+cases retain Watchtower's stand-in signers and recorded account inputs rather than the historical chain state.
+
+The **Bring your own program** panel accepts a compiled Solana sBPF `.so` in the local edition. Quick mode runs
+150 generated instruction/account cases; full mode runs 750. It compares Agave with lean-svm-jit eager and
+lazy, shows the identical counts and first finding groups, and downloads the complete JSON result. The local
+server saves the uploaded binary and result under ignored `watchtower/.work/program-check/`. The hosted page
+explains how to run the CLI because Vercel does not contain the native runtimes.
+
+### Replay one transaction fixture
+
+The local Watchtower now accepts a `lean-lab/replay-1` JSON fixture: one instruction, its ordered account
+metas, the initial state of those accounts, and optional sBPF ELF binaries encoded as base64. Use **Load
+example** for a System transfer at a rent boundary, or import your own JSON. The same case runs against the
+Agave based LiteSVM reference, lean-svm-jit (eager and lazy), Lean Client, and Asymmetric Research's Lean
+model. The result shows outcomes and differences by runtime and records each checked commit. It can be
+downloaded as JSON.
+
+```sh
+node watchtower/replay.mjs watchtower/fixtures/system-transfer.json --output replay-result.json
+```
+
+**Download regression test** saves the fixture together with the current divergence signatures. Run it
+again after a runtime update with `node watchtower/replay.mjs lean-lab-regression.json --check`. This exits
+nonzero when a new behavior group appears; an existing difference may disappear when fixed. For CI, check
+out the desired runtime revisions first, then run that command. Runtime revisions are recorded in the result.
+
+Signer keys are replaced with deterministic stand-ins, including occurrences inside account data, so
+Lean Lab can sign the transaction. The recorded slot is applied to the reference Clock, but this is a
+newly signed transaction against the imported account snapshot, **not** the original mainnet signature or
+historical chain state. A complete fixture must supply any external program binaries it calls. The
+hosted Vercel preview shows instructions; native replay runs locally.
+
 ## Lean Escrow
 
 A program people can use, built the way Lean Lab says programs should be: written in Lean, proved in

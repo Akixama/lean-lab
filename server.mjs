@@ -10,6 +10,7 @@ import {harnessSource,casesText,parseOracle} from './fuzz/lean-oracle.mjs';
 import {runCampaign} from './fuzz/campaign.mjs';
 import {openLane} from './live-lane/service.mjs';
 import {openV2} from './live-lane/v2/service.mjs';
+import {validateFixture} from './watchtower/fixture.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),pub=path.join(root,'public');
 const port=Number(process.env.PORT||4317),repo=process.env.LEAN_SVM_ROOT||path.resolve(root,'../../work/lean-svm');
 let config={};try{config=JSON.parse(await readFile(path.join(root,'toolchain.local.json'),'utf8'));}catch{}
@@ -38,7 +39,7 @@ async function runEngines(build,instruction,accounts){
   }
   return {lean,agave:agaveReport,jit:jitReport,jitLazy,comparison,comparisonError,threeWay,fourWay,jitError,jitLazyError};
 }
-let fuzz=null;
+let fuzz=null,programCheck=null,replayCheck=null;
 // Model features differ between lean-svm revisions; detect them from the checkout in use.
 let runtimeSource='';try{runtimeSource=await readFile(path.join(repo,'LeanSVM','Runtime.lean'),'utf8');}catch{}
 const modelOptions={callerProgramId:/callerProgramId\s*:/.test(runtimeSource)};
@@ -72,7 +73,7 @@ function validateCase(c){
   return {instruction:c.instruction,accounts};
 }
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
-async function body(req){let s='';for await(const b of req){s+=b;if(s.length>200000)throw Error('Request too large');}return JSON.parse(s||'{}');}
+async function body(req,limit=200000){let s='';for await(const b of req){s+=b;if(s.length>limit)throw Error('Request too large');}return JSON.parse(s||'{}');}
 let liveLane;
 async function localLane(){
   if (!liveLane) liveLane=(async()=>{
@@ -88,6 +89,42 @@ async function localV2(){
     return openV2(JSON.parse(cfg));
   })().catch(e=>{liveV2=null;throw e;});
   return liveV2;
+}
+async function binaryBody(req){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>4_000_000)throw Error('Program exceeds the 4 MB limit');chunks.push(chunk);}const bytes=Buffer.concat(chunks);if(bytes.length<20||bytes.toString('ascii',0,4)!=='\x7fELF'||bytes.readUInt16LE(18)!==247)throw Error('Choose a compiled Solana sBPF .so file');return bytes;}
+function startProgramCheck(bytes,mode){
+  const id=randomUUID(),dir=path.join(root,'watchtower','.work','program-check');
+  programCheck={id,phase:'running',mode,startedAt:new Date().toISOString(),message:'Saving program binary'};
+  (async()=>{
+    await mkdir(dir,{recursive:true});
+    const binary=path.join(dir,`program-${sha(bytes).slice(0,16)}.so`),output=path.join(dir,`${id}.json`);
+    await writeFile(binary,bytes);
+    const args=[path.join(root,'watchtower','check-program.mjs'),binary,'--target','lean-svm-jit','--scale',mode==='full'?'5':'1','--output',output];
+    const child=spawn(process.execPath,args,{cwd:root,shell:false,windowsHide:true});
+    let log='';const collect=chunk=>{log=(log+chunk.toString()).slice(-20000);const lines=log.trim().split(/\r?\n/);programCheck.message=lines.at(-1)?.slice(0,240)||'Checking program';};
+    child.stdout.on('data',collect);child.stderr.on('data',collect);
+    const code=await new Promise((resolve,reject)=>{child.on('error',reject);child.on('close',resolve);});
+    if(code!==0)throw Error(log.slice(-1200)||`Program check exited ${code}`);
+    const result=JSON.parse(await readFile(output,'utf8'));
+    programCheck={...programCheck,phase:'done',finishedAt:new Date().toISOString(),message:'Program check complete',result};
+  })().catch(e=>{programCheck={...programCheck,phase:'failed',finishedAt:new Date().toISOString(),error:e.message,message:'Program check failed'};});
+  return id;
+}
+function startReplay(fixture){
+  const id=randomUUID(),dir=path.join(root,'watchtower','.work','replay-jobs');
+  replayCheck={id,phase:'running',startedAt:new Date().toISOString(),message:'Preparing transaction fixture'};
+  (async()=>{
+    await mkdir(dir,{recursive:true});
+    const input=path.join(dir,`${id}.fixture.json`),output=path.join(dir,`${id}.result.json`);
+    await writeFile(input,JSON.stringify(fixture));
+    const child=spawn(process.execPath,[path.join(root,'watchtower','replay.mjs'),input,'--output',output],{cwd:root,shell:false,windowsHide:true});
+    let log='';const collect=chunk=>{log=(log+chunk.toString()).slice(-20000);replayCheck.message=log.trim().split(/\r?\n/).at(-1)?.slice(0,240)||'Replaying transaction';};
+    child.stdout.on('data',collect);child.stderr.on('data',collect);
+    const code=await new Promise((resolve,reject)=>{child.on('error',reject);child.on('close',resolve);});
+    if(code!==0)throw Error(log.slice(-1500)||`Replay exited ${code}`);
+    const result=JSON.parse(await readFile(output,'utf8'));
+    replayCheck={...replayCheck,phase:'done',finishedAt:new Date().toISOString(),message:'Replay complete',fixture,result};
+  })().catch(e=>{replayCheck={...replayCheck,phase:'failed',finishedAt:new Date().toISOString(),error:e.message,message:'Replay failed'};});
+  return id;
 }
 const server=http.createServer(async(req,res)=>{try{
   if(!['127.0.0.1','localhost','[::1]'].includes((req.headers.host||'').replace(/:\d+$/,'')))return send(res,403,{error:'Localhost only'});
@@ -125,6 +162,22 @@ const server=http.createServer(async(req,res)=>{try{
     const [compiler,runtime,comparison,jitReady]=await Promise.all([available(lake),available(leansol),available(agave),available(jit)]);
     return send(res,200,{compiler,runtime,comparison,jit:jitReady,repo,platform:process.platform,toolchain:'Lean 4.36.0',detail:compiler?'Lean compiler detected. Build an example to verify the project.':'Lean is not installed. Reference scenarios are available; native builds require Lean 4.36.0.',runtimeDetail:runtime?'leansol is connected through the local Linux environment.':'The Lean runtime is not available. Check the local toolchain configuration.'});
   }
+  if(req.method==='POST'&&url.pathname==='/api/program-check'){
+    if(programCheck?.phase==='running'||replayCheck?.phase==='running')return send(res,409,{error:'A runtime check is already running.'});
+    const mode=url.searchParams.get('mode')||'quick';
+    if(!['quick','full'].includes(mode))return send(res,400,{error:'Mode must be quick or full.'});
+    const bytes=await binaryBody(req);
+    return send(res,202,{id:startProgramCheck(bytes,mode),phase:'running'});
+  }
+  if(req.method==='GET'&&url.pathname==='/api/program-check')return send(res,200,programCheck||{phase:'idle'});
+  if(req.method==='GET'&&url.pathname==='/api/replay/example')return send(res,200,JSON.parse(await readFile(path.join(root,'watchtower','fixtures','system-transfer.json'),'utf8')));
+  if(req.method==='POST'&&url.pathname==='/api/replay'){
+    if(programCheck?.phase==='running'||replayCheck?.phase==='running')return send(res,409,{error:'A runtime check is already running.'});
+    const fixture=await body(req,6_000_000);
+    validateFixture(fixture);
+    return send(res,202,{id:startReplay(fixture),phase:'running'});
+  }
+  if(req.method==='GET'&&url.pathname==='/api/replay')return send(res,200,replayCheck||{phase:'idle'});
   if(req.method==='POST'&&url.pathname==='/api/build'){
     const b=await body(req);if(!PROGRAMS.includes(b.program)||typeof b.source!=='string'||!b.source.includes('namespace Examples.'+b.program))return send(res,400,{error:'Invalid source or program'});
     const cached=[...builds.values()].find(x=>x.program===b.program&&x.sourceHash===sha(b.source));if(cached)return send(res,200,{...cached,binary:undefined});
