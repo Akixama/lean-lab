@@ -4,6 +4,96 @@
    "id": "lean-svm-jit",
    "commits": [
     {
+     "sha": "e74f1dfd0fdb64f02d310bbf7b7d1c6a805a38e2",
+     "short": "e74f1df",
+     "date": "2026-12-06T13:08:49-07:00",
+     "message": "Merge pull request #11 from aeyakovenko/fix/x86-64-sound-send-sync-jit",
+     "author": "anatoly yakovenko",
+     "status": "ok",
+     "checkedAt": "2026-12-08T15:44:39.722Z",
+     "cases": 3227,
+     "identical": {
+      "eager": 3167,
+      "lazy": 3166
+     },
+     "findings": 31,
+     "behavior": 5,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "eager": 253,
+        "lazy": 253
+       },
+       "findings": 28
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "eager": 300,
+        "lazy": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "eager": 750,
+        "lazy": 750
+       },
+       "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 400,
+       "identical": {
+        "eager": 400,
+        "lazy": 400
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 277,
+       "identical": {
+        "eager": 264,
+        "lazy": 263
+       },
+       "findings": 3
+      }
+     ]
+    },
+    {
      "sha": "94c5a231d22fd02c8d0fdf0f7abc6793b65cfaaf",
      "short": "94c5a23",
      "date": "2026-12-03T23:22:21Z",
@@ -834,5 +924,5 @@
    "enable_sha512_syscall"
   ]
  },
- "updatedAt": "2026-12-04T00:44:18.102Z"
+ "updatedAt": "2026-12-08T15:44:39.776Z"
 }
