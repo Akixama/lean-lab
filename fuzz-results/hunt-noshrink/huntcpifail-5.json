@@ -1,0 +1,300 @@
+{
+ "program": "HuntCpiFail",
+ "seed": 5,
+ "total": 6,
+ "done": 6,
+ "agreeing": 1,
+ "outcomes": {
+  "Custom(1)": 5,
+  "success": 1
+ },
+ "coverage": {
+  "lean-spec": 6,
+  "litesvm": 6,
+  "litesvm-opt": 6
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt ; out.state: lean-spec | litesvm+litesvm-opt ; outcome: lean-spec | litesvm+litesvm-opt ; program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "out.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 5,
+   "example": {
+    "instruction": "0900000000000000",
+    "accounts": [
+     {
+      "name": "src",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a544c1029697ee358715d3a14a2add817c4b01651440de808371f78165ac90dc5810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "dst",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "owner",
+      "owner": "system",
+      "lamports": "1000000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "1000000",
+      "data": "0000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0900000000000000",
+    "accounts": [
+     {
+      "name": "src",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a544c1029697ee358715d3a14a2add817c4b01651440de808371f78165ac90dc5810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "dst",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "owner",
+      "owner": "system",
+      "lamports": "1000000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "out",
+      "owner": "program",
+      "lamports": "1000000",
+      "data": "0000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "Custom(1)",
+    "litesvm-opt": "Custom(1)"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "src",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a544c1029697ee358715d3a14a2add817c4b01651440de808371f78165ac90dc5810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "dst",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "owner",
+       "exists": true,
+       "lamports": "1000000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "out",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "0100000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a544c1029697ee358715d3a14a2add817c4b01651440de808371f78165ac90dc5810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "src",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "dst",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000000",
+       "name": "owner",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "0000000000000000",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 1312,
+     "engine": "litesvm",
+     "error": "InstructionError(0, Custom(1))",
+     "logs": [
+      "Error: insufficient funds"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Error: insufficient funds",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 198869 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1312 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: custom program error: 0x1"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a544c1029697ee358715d3a14a2add817c4b01651440de808371f78165ac90dc5810000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "src",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "dst",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000000",
+       "name": "owner",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "0000000000000000",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "out",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": 1312,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, Custom(1))",
+     "logs": [
+      "Error: insufficient funds"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Error: insufficient funds",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 198869 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1312 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: custom program error: 0x1"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-10T12:27:20.846Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:27:27.094Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntCpiFail.cert.so",
+   "bytes": 1376,
+   "sha256": "2e0f35531cb944282969e2052123e1447391cc0b3973a7e9e49080a4f3717d15"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntCpiFail.opt.so",
+   "bytes": 1376,
+   "sha256": "85b0dd3219fbfafc674350a6b67a643d3991de6109547e38f70f61594471aa9e"
+  }
+ }
+}

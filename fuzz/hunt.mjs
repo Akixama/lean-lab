@@ -111,7 +111,7 @@ const exec = {
   oracle,
 };
 let last = 0;
-const state = await runCampaign({program, cases: Number(cases), seed, source: src}, exec, s => {
+const state = await runCampaign({program, cases: Number(cases), seed, source: src, shrink: process.env.HUNT_SHRINK !== '0'}, exec, s => {
   if (Date.now() - last > 3000 || s.phase === 'done') { last = Date.now(); process.stdout.write(`\r${s.phase.padEnd(10)} ${s.done}/${s.total}  findings ${s.findings.length} (${s.findings.filter(f => !f.known).length} new)   `); }
 });
 
