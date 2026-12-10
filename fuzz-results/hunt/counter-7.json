@@ -1,0 +1,154 @@
+{
+ "program": "Counter",
+ "seed": 7,
+ "total": 300,
+ "done": 300,
+ "agreeing": 300,
+ "outcomes": {
+  "InvalidAccountData": 67,
+  "InvalidInstructionData": 51,
+  "success": 98,
+  "ArithmeticOverflow": 15,
+  "IllegalOwner": 26,
+  "NotEnoughAccountKeys": 17,
+  "MissingRequiredSignature": 26
+ },
+ "coverage": {
+  "lean-spec": 300,
+  "litesvm": 300,
+  "litesvm-opt": 300
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave treats an account with zero lamports as missing; the Lean model keeps its owner and data",
+   "ref": null,
+   "count": 2,
+   "example": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "52",
+    "accounts": [
+     {
+      "name": "counter",
+      "owner": "program",
+      "lamports": "0",
+      "data": "23991399918757dd",
+      "signer": true,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidInstructionData",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidInstructionData",
+     "rawCode": "12884901888",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "counter",
+       "exists": true,
+       "lamports": "0",
+       "data": "23991399918757dd",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "counter",
+       "owner": null
+      }
+     ],
+     "computeUnits": 29,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 29 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "counter",
+       "owner": null
+      }
+     ],
+     "computeUnits": 28,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 28 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-10T12:05:15.818Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:06:16.387Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntCounter.cert.so",
+   "bytes": 1264,
+   "sha256": "b0a8e7a022880e0dad46e25f8d4bed011be42849020a5beebdc20ad5b903de0b"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntCounter.opt.so",
+   "bytes": 1256,
+   "sha256": "3471f8b58586f753fe2cb86d82640a181dece639f337759095d733f160719e7b"
+  }
+ }
+}

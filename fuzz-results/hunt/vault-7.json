@@ -1,0 +1,1566 @@
+{
+ "program": "Vault",
+ "seed": 7,
+ "total": 300,
+ "done": 300,
+ "agreeing": 272,
+ "outcomes": {
+  "MissingRequiredSignature": 45,
+  "InsufficientFunds": 42,
+  "NotEnoughAccountKeys": 19,
+  "InvalidAccountData": 80,
+  "IllegalOwner": 62,
+  "success": 31,
+  "InsufficientFundsForRent { account_index: 2 }": 2,
+  "InsufficientFundsForRent { account_index: 3 }": 7,
+  "ArithmeticOverflow": 5,
+  "InvalidInstructionData": 6,
+  "InsufficientFundsForRent { account_index: 1 }": 1
+ },
+ "coverage": {
+  "lean-spec": 300,
+  "litesvm": 300,
+  "litesvm-opt": 300
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 18,
+   "example": {
+    "instruction": "",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bf",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "726c4f74b7a01c41",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "12085232508903981978",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "2000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidAccountData",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "rawCode": "17179869184",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bf",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 48,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 48 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 46,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 46 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  },
+  {
+   "signature": "vault.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "vault.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "LiteSVM removes accounts left with zero lamports; single-instruction runners keep them",
+   "ref": null,
+   "count": 24,
+   "example": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "ALnBmwLeefY8VGXTJfjMnNHd4ypADFbtKxsEUgmVouEA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 48,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 48 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 46,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 46 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "destination.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "destination.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "LiteSVM removes accounts left with zero lamports; single-instruction runners keep them",
+   "ref": null,
+   "count": 17,
+   "example": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "ALnBmwLeefY8VGXTJfjMnNHd4ypADFbtKxsEUgmVouEA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 48,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 48 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 46,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 46 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt ; outcome: lean-spec | litesvm+litesvm-opt ; program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 8,
+   "example": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0000000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "0",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 48,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 48 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 46,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 46 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  },
+  {
+   "signature": "outcome: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 10,
+   "example": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 2 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 2 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "7",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 197,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 197 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 195,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 195 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 10,
+   "example": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 2 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 2 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "7",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 197,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 197 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 195,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 195 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 10,
+   "example": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0700000000000000",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "7",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 2 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 2 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "1000000",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "0",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "7",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 197,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 197 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "1000000",
+       "name": "authority",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "7",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "destination",
+       "owner": null
+      }
+     ],
+     "computeUnits": 195,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 2 }",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 195 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "new: destination.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "destination.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 2,
+   "example": {
+    "instruction": "521ddcf643ce6bdb",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "18446744073709551614",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "original": {
+    "instruction": "521ddcf643ce6bdb",
+    "accounts": [
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "vault",
+      "owner": "program",
+      "lamports": "18446744073709551614",
+      "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "destination",
+      "owner": "stranger",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "success",
+    "litesvm-opt": "success"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "accounts": [
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault",
+       "exists": true,
+       "lamports": "2635786365595542188",
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "destination",
+       "exists": true,
+       "lamports": "15810957708114009426",
+       "data": "",
+       "owner": "ALnBmwLeefY8VGXTJfjMnNHd4ypADFbtKxsEUgmVouEA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "2635786365595542188",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "15810957708114009426",
+       "name": "destination",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 197,
+     "engine": "litesvm",
+     "error": null,
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 197 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      },
+      {
+       "data": "8f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e9",
+       "exists": true,
+       "lamports": "2635786365595542188",
+       "name": "vault",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "15810957708114009426",
+       "name": "destination",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": 195,
+     "engine": "litesvm-opt",
+     "error": null,
+     "logs": [
+      "lean-svm: vault transfer ok"
+     ],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program log: lean-svm: vault transfer ok",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 195 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  }
+ ],
+ "startedAt": "2026-12-10T11:55:42.338Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T11:59:29.365Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntVault.cert.so",
+   "bytes": 1984,
+   "sha256": "f04ded10b4e2073a6aa0aa7c9aeaac8345b36ec6acb810f0c9e12ac6f057058e"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntVault.opt.so",
+   "bytes": 1952,
+   "sha256": "5d882ab960f2a664937023f091ecb1171553157b9c5d06d79afd320ee1501bba"
+  }
+ }
+}

@@ -23,7 +23,9 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
  for spec in &req.accounts {
   let p:Vec<&str>=spec.split(':').collect();if p.len()<4||p.len()>5{return Err("Invalid account specification".into());}
   let key=address(p[0],program);let flags=p.get(4).copied().unwrap_or("");
-  if !originals.contains_key(&key){let account=Account{lamports:p[2].parse()?,data:hex::decode(p[3])?,owner:address(p[1],program),..Default::default()};svm.set_account(key,account.clone())?;originals.insert(key,account);order.push((p[0].to_owned(),key));}
+  // A program the runtime already holds (SPL Token, System) is passed as it is, never replaced.
+  let builtin=svm.get_account(&key).map_or(false,|x|x.executable);
+  if !originals.contains_key(&key)&&!builtin{let account=Account{lamports:p[2].parse()?,data:hex::decode(p[3])?,owner:address(p[1],program),..Default::default()};svm.set_account(key,account.clone())?;originals.insert(key,account);order.push((p[0].to_owned(),key));}
   metas.push(if flags.contains('w'){AccountMeta::new(key,flags.contains('s'))}else{AccountMeta::new_readonly(key,flags.contains('s'))});
  }
  let ix=Instruction{program_id:program,accounts:metas,data:hex::decode(&req.instruction)?};

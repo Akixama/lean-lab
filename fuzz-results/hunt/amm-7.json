@@ -1,0 +1,457 @@
+{
+ "program": "Amm",
+ "seed": 7,
+ "total": 300,
+ "done": 300,
+ "agreeing": 282,
+ "outcomes": {
+  "InvalidArgument": 48,
+  "InvalidInstructionData": 5,
+  "IncorrectProgramId": 143,
+  "NotEnoughAccountKeys": 12,
+  "AccountAlreadyInitialized": 6,
+  "IllegalOwner": 10,
+  "ArithmeticOverflow": 9,
+  "InvalidAccountData": 11,
+  "success": 34,
+  "MissingRequiredSignature": 8,
+  "UninitializedAccount": 13,
+  "InsufficientFunds": 1
+ },
+ "coverage": {
+  "lean-spec": 300,
+  "litesvm": 300,
+  "litesvm-opt": 300
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 18,
+   "example": {
+    "instruction": "01e9f10e180000000001000000000000000000000000000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "0",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0605e80300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11083ce751c000000000f270000000000003afdbcfb0f41cb4e00000000000000000000000000000000000000"
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01e9f10e180000000001000000000000000000000000000000",
+    "accounts": [
+     {
+      "name": "user",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "pool",
+      "owner": "program",
+      "lamports": "10000000",
+      "signer": false,
+      "writable": true,
+      "data": "01fe0605e80300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11083ce751c000000000f270000000000003afdbcfb0f41cb4e000000000000000000000000000000000000000000000000"
+     },
+     {
+      "name": "mint-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "vault-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "vault-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-a",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "user-b",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "system",
+      "lamports": "10000000",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "InvalidAccountData",
+    "litesvm": "IllegalOwner",
+    "litesvm-opt": "IllegalOwner"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "InvalidAccountData",
+     "rawCode": "17179869184",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "user",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "pool",
+       "exists": true,
+       "lamports": "0",
+       "data": "01fe0605e80300007db47cc7c11d891553325ede0154513b7de060768d5057a92ad6e02a25c3dd67c5e152c55b291d9456ec7c74a656bc61a7496e9c138b7c047cb6e05a56d8d11083ce751c000000000f270000000000003afdbcfb0f41cb4e00000000000000000000000000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "mint-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "vault-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-a",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "user-b",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "pool",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-b",
+       "owner": null
+      }
+     ],
+     "computeUnits": 309,
+     "engine": "litesvm",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 309 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "pool",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "mint-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "vault-b",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-a",
+       "owner": null
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "user-b",
+       "owner": null
+      }
+     ],
+     "computeUnits": 303,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, IllegalOwner)",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 303 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: Provided owner is not allowed"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  }
+ ],
+ "startedAt": "2026-12-10T11:59:42.329Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:03:45.210Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntAmm.cert.so",
+   "bytes": 12888,
+   "sha256": "97506f2ecf27611f3a90af8eef4fd68788a5ee9bdce0d3bdfdda6d2b1934595d"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntAmm.opt.so",
+   "bytes": 12424,
+   "sha256": "48490e31d59c3a4b6e260553a8ee4cee2c3df0213e47bd11be7700b685802ced"
+  }
+ }
+}

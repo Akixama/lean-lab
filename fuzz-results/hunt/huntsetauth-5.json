@@ -1,0 +1,215 @@
+{
+ "program": "HuntSetAuth",
+ "seed": 5,
+ "total": 20,
+ "done": 20,
+ "agreeing": 0,
+ "outcomes": {
+  "success": 20
+ },
+ "coverage": {
+  "lean-spec": 20,
+  "litesvm": 20,
+  "litesvm-opt": 20
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt ; outcome: lean-spec | litesvm+litesvm-opt ; program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 20,
+   "example": {
+    "instruction": "",
+    "accounts": [
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1",
+      "data": "010000008f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e93a010000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "",
+    "accounts": [
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "010000008f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e93a010000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "authority",
+      "owner": "system",
+      "lamports": "1000000000",
+      "data": "",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "Custom(1)",
+    "litesvm": "success",
+    "litesvm-opt": "success"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "Custom(1)",
+     "rawCode": "1",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1",
+       "data": "010000008f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e93a010000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "authority",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "000000008f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e93a010000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      }
+     ],
+     "computeUnits": 1180,
+     "engine": "litesvm",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 117 of 198941 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1180 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "000000008f76fd501bb68ef71f4e276bc28f29bce1003b0c2c9d9478de81b5bfc0cde1e93a010000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "authority",
+       "owner": null
+      }
+     ],
+     "computeUnits": 1180,
+     "engine": "litesvm-opt",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 117 of 198941 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1180 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  }
+ ],
+ "startedAt": "2026-12-10T12:14:59.380Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:15:27.092Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntSetAuth.cert.so",
+   "bytes": 1352,
+   "sha256": "ac8fefb3b84c1796eb70393fa52c4f39f43450894700ab0d4b6b26ea38b7765f"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntSetAuth.opt.so",
+   "bytes": 1344,
+   "sha256": "879500fb6dc87b75ada1f761127132e802db79a4f515ad75fc584e27cb44ea6e"
+  }
+ }
+}

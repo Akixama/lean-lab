@@ -1,0 +1,39 @@
+{
+ "program": "HashCheck",
+ "seed": 7,
+ "total": 300,
+ "done": 300,
+ "agreeing": 300,
+ "outcomes": {
+  "success": 271,
+  "InvalidAccountData": 18,
+  "IllegalOwner": 11
+ },
+ "coverage": {
+  "lean-spec": 300,
+  "litesvm": 300,
+  "litesvm-opt": 300
+ },
+ "harnessErrors": [],
+ "findings": [],
+ "startedAt": "2026-12-10T12:03:57.528Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:05:04.074Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHashCheck.cert.so",
+   "bytes": 1312,
+   "sha256": "1d5f66f7053b7c30bcf130706c88845be310e910e1341f5f3f9bf817c5af9390"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHashCheck.opt.so",
+   "bytes": 1304,
+   "sha256": "aabbcc9f9466092f071cd6140099397e01d43f2ab59ab23e2be4e9cba25d9bf3"
+  }
+ }
+}

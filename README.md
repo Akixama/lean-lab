@@ -62,6 +62,9 @@ packet, as the network does; the harness's stand-in signers make 17 replayed mai
 | Asymmetric Research's model | Compute differs on 6 FLASHX instructions that fail with the same Anchor error on both: Agave reports 17,196 units, the model 62,002 (about 30 more program-address derivations' worth); cause not yet isolated | Investigating |
 | leansol (Lean runtime) | Signer and writable flags not merged when an account appears twice | Reported |
 | lean-svm | CPI model ignored PDA signer seeds | Already fixed upstream ([lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9)) |
+| lean-svm | Its own `CompilerRegression` example no longer builds at `11988d8`: a pure loop elsewhere makes the stack check reject an in-bounds `memset` ([compiler hunt](#compiler-hunt)) | New |
+| lean-svm | The CPI model has no SPL Token `SetAuthority`: revoking mint authority works on chain and fails in the Lean definition | New |
+| lean-svm | The CPI model lets a program continue after a failed CPI, which aborts the instruction on Agave | New |
 
 Details and reproducers: [watchtower/FINDINGS.md](watchtower/FINDINGS.md).
 
@@ -330,6 +333,23 @@ LEAN_LAB_BASE=http://127.0.0.1:4318 LEAN_LAB_EXAMPLES=/path/to/lean-svm-main/Exa
 
 `LEAN_LAB_CERTIFY=1` builds with `--certify`. The oracle detects model features (such as `callerProgramId` for PDA signer checks) from the checkout, and results record the lean-svm revision.
 
+### Compiler hunt
+
+`node fuzz/hunt.mjs <Program> [cases] [seed]` needs no server. It builds the program twice from one lean-svm checkout (`LEAN_SVM_ROOT`), once with `lean-svm build --certify` and once with the default build, which adds the unverified peephole pass. Each case then runs three ways: the Lean definition (`SolanaM.runEntry`), the certified binary in LiteSVM, and the default binary in LiteSVM. The Lean definition against the certified binary checks the certified pipeline and the model together; the two binaries against each other check the peephole pass. Results go to `fuzz-results/hunt/` with the lean-svm commit and both binaries' hashes.
+
+Programs: the lean-svm examples above, and BoundLaunch, [LeanPad](https://github.com/Akixama/leanpad)'s launchpad program (`fuzz/boundlaunch.mjs`), whose cases are real curve states (fresh, mid-curve, graduated, migrated) with their mint and token accounts and SPL Token CPIs signed by a program address. `fuzz/cpi-repros.mjs` holds the cases for the two small CPI programs below, and `fuzz/repros/` their Lean sources; copy one into lean-svm's `Examples/` to run it.
+
+At lean-svm `11988d8` (December 10, 2026):
+
+| Program | Cases | Certified vs default binary | Lean definition vs binaries |
+|---|---|---|---|
+| Counter | 300 | Identical | Identical |
+| HashCheck | 300 | Identical | Identical |
+| Vault | 300 | Identical | Only zero-lamport and rent differences (known runner and model limits) |
+| Amm | 300 | Identical | Only zero-lamport differences |
+| BoundLaunch | 300 | Identical | 15 differ: SPL Token `SetAuthority` and failed CPIs (findings below) |
+| CompilerRegression | | Does not build | lean-svm's own regression example is rejected by the compiler (finding below) |
+
 **Math library.** `node fuzz/math-lib.mjs [cases] [seed]` evaluates `LeanSVM.Math.isqrt64`, `mulDiv64` and `mulDiv64Ceil` in Lean, as programs call them, against exact BigInt arithmetic. Inputs sit at perfect-square boundaries, the 32-bit fast-path cutoff and the 128-bit overflow boundary.
 
 **SPL Token.** The same differential approach, applied to lean-svm-jit's built-in SPL Token program against the real one, found the largest set of runtime bugs. That fuzzer runs in-process in Rust and ships with the fix in [aeyakovenko/lean-svm-jit#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5) (`tests/spl_token_differential.rs`).
@@ -344,7 +364,9 @@ LEAN_LAB_BASE=http://127.0.0.1:4318 LEAN_LAB_EXAMPLES=/path/to/lean-svm-main/Exa
 | lean-svm-jit loses writes when an instruction names an account twice. `CloseAccount` to the owner who also signs destroyed the rent | SPL Token fuzzer | Fix: [lean-svm-jit#5](https://github.com/aeyakovenko/lean-svm-jit/pull/5) |
 | lean-svm's CPI model ignored PDA signer seeds; all runtimes reject invalid seeds | 18 of 1,500 Amm cases on the pinned checkout | Already fixed upstream as [lean-svm#9](https://github.com/aeyakovenko/lean-svm/issues/9) |
 | leansol does not merge signer/writable flags when the same account appears twice. A counter passed once writable and once as signer may reset; leansol rejects with `MissingRequiredSignature` | 4 of 500 Counter cases | leansol (MidTermDev runtime) |
-
+| lean-svm's CPI model has no SPL Token `SetAuthority`. A program that revokes a mint's authority succeeds on chain and fails in its own Lean definition with `Custom(1)`, so no theorem about that definition describes it. Every launchpad that renounces minting does this | 8 of 300 BoundLaunch cases; 20 of 20 for a one-CPI program ([`HuntSetAuth`](fuzz/cpi-repros.mjs)) | New, at `11988d8` |
+| lean-svm's CPI model lets a program recover from a failed CPI. On Agave a failed SPL Token transfer aborts the instruction; in the model the caller gets `rc = 1`, continues and succeeds. A program that ignores the code is proved to succeed where the chain refuses it | 7 of 300 BoundLaunch cases; 11 of 11 overdrafts for a one-CPI program ([`HuntCpiFail`](fuzz/cpi-repros.mjs)) | New, at `11988d8` |
+| lean-svm's own `CompilerRegression` example no longer builds, with or without `--certify`. A pure loop over `Option UInt64` elsewhere in the entrypoint makes the stack check reject a 32-byte `memset` into a 32-byte `stackAlloc` buffer as "not provably inside its stackAlloc buffer". Reduced from 505 lines to 51 ([`HuntStackRepro.lean`](fuzz/repros/HuntStackRepro.lean)). Likely the same family as [lean-svm#53](https://github.com/aeyakovenko/lean-svm/issues/53) | lean-svm's example at `11988d8` | New |
 What held up:
 
 - **Compiler.** In no campaign did a Lean definition and its compiled binary disagree about the program's own checks and state changes. That covers 500 CompilerRegression cases on the pinned checkout and 800 on lean-svm `main` (UInt32 wraparound, division by zero, VRange folding, inline `memset`, multi-register `Option`/`Except`/struct values through outlined helpers and loops), plus 500 HashCheck, 2,500 Counter and Vault, and 2,300 Amm cases.

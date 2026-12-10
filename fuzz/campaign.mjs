@@ -8,7 +8,8 @@
 import {BUILTIN, decodeReturnCode} from './lean-oracle.mjs';
 import {generators, rng, simplifications, complexity, volatileData} from './generate.mjs';
 
-export const ENGINES = ['lean-spec', 'leansol', 'litesvm', 'jit-eager', 'jit-lazy'];
+// litesvm-opt: the default (peephole-optimized) build in LiteSVM, next to the certified build (fuzz/hunt.mjs).
+export const ENGINES = ['lean-spec', 'leansol', 'litesvm', 'jit-eager', 'jit-lazy', 'litesvm-opt'];
 
 /** One error vocabulary for all engines (Agave's InstructionError names). */
 export function canonicalError(error) {
@@ -85,6 +86,11 @@ export function classify(diff, reports, c) {
   const litesvmAlone = diff.groups.some(g => g.engines.length === 1 && g.engines[0] === 'litesvm');
   if (ghost && litesvmAlone && (['outcome', 'error', 'program logs'].includes(diff.field) || diff.field.endsWith('.state')))
     return {known: true, label: 'Zero-lamport input account with data or owner: Agave loads it as an empty system account (not a reachable on-chain state)', ref: null};
+  // Agave refuses a transaction that leaves an account below the rent minimum; the Lean model has no
+  // rent, so the program itself succeeded there. Every runtime agrees.
+  const rentRefused = e => /InsufficientFundsForRent/.test(e || '');
+  if (runtimes.length && runtimes.every(e => reports[e].outcome === 'rejected' && rentRefused(reports[e].error)) && reports['lean-spec']?.outcome === 'success')
+    return {known: true, label: 'Agave refuses an account left below the rent minimum; the Lean model has no rent', ref: null};
   if (diff.field === 'error') {
     const jit = ['jit-eager', 'jit-lazy'].filter(e => reports[e] && canonicalError(reports[e].error).raw);
     const decoded = jit.map(e => canonicalError(reports[e].error).decoded);
@@ -96,6 +102,14 @@ export function classify(diff, reports, c) {
   if (diff.field.endsWith('.state') && diff.groups.some(g => g.value === 'absent' && g.engines.includes('litesvm'))
       && diff.groups.every(g => g.value === 'absent' || g.value?.lamports === '0'))
     return {known: true, label: 'LiteSVM removes accounts left with zero lamports; single-instruction runners keep them', ref: null};
+  // An account that starts with zero lamports does not exist in Agave: it has no owner, no data and no
+  // flags it can keep. The Lean model and leansol take it as written. Only the model and every Agave
+  // engine on opposite sides count, so a split between the compiled engines is never hidden.
+  const agave = runtimes.filter(e => e.startsWith('litesvm'));
+  if (c?.accounts?.some(x => String(x.lamports) === '0' && (x.owner !== 'system' || x.data))
+      && agave.length && diff.groups.some(g => g.engines.includes('lean-spec') && !agave.some(e => g.engines.includes(e)))
+      && diff.groups.some(g => agave.every(e => g.engines.includes(e))))
+    return {known: true, label: 'Agave treats an account with zero lamports as missing; the Lean model keeps its owner and data', ref: null};
   return {known: false, label: null, ref: null};
 }
 

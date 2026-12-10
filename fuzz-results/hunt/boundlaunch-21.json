@@ -1,0 +1,3295 @@
+{
+ "program": "BoundLaunch",
+ "seed": 21,
+ "total": 300,
+ "done": 300,
+ "agreeing": 285,
+ "outcomes": {
+  "success": 62,
+  "Custom(1)": 79,
+  "Custom(3)": 7,
+  "InsufficientFunds": 15,
+  "IllegalOwner": 12,
+  "MissingRequiredSignature": 10,
+  "InvalidAccountData": 30,
+  "Custom(2)": 13,
+  "InvalidInstructionData": 19,
+  "ExternalAccountDataModified": 1,
+  "Custom(5)": 8,
+  "UninitializedAccount": 4,
+  "InvalidArgument": 13,
+  "Custom(6)": 10,
+  "NotEnoughAccountKeys": 3,
+  "Custom(4)": 2,
+  "InsufficientFundsForRent { account_index: 1 }": 3,
+  "PrivilegeEscalation": 6,
+  "ArithmeticOverflow": 3
+ },
+ "coverage": {
+  "lean-spec": 300,
+  "litesvm": 300,
+  "litesvm-opt": 300
+ },
+ "harnessErrors": [],
+ "findings": [
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt ; outcome: lean-spec | litesvm+litesvm-opt ; program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    },
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 8,
+   "example": {
+    "instruction": "00fdf5635d570d0000000010d847e3cf03000078c5fb51d102006400000000000000001265ca130000002648aa14be3507a4",
+    "accounts": [
+     {
+      "name": "creator",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "1",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1",
+      "data": "01000000f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd00000000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "00fdf5635d570d0000000010d847e3cf03000078c5fb51d102006400000000000000001265ca130000002648aa14be3507a4",
+    "accounts": [
+     {
+      "name": "creator",
+      "owner": "system",
+      "lamports": "1000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "2449920",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "01000000f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd00000000000000000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "Custom(1)",
+    "litesvm": "success",
+    "litesvm-opt": "success"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "Custom(1)",
+     "rawCode": "1",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "creator",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "1",
+       "data": "01fd060000000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81f5635d570d0000000010d847e3cf0300000000000000000000000000000000000078c5fb51d102006400000000000000001265ca1300000000000000000000000000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd2648aa14be3507a40000000000000000",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1",
+       "data": "01000000f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa40601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "1",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa4000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "creator",
+       "owner": null
+      },
+      {
+       "data": "01fd060000000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81f5635d570d0000000010d847e3cf0300000000000000000000000000000000000078c5fb51d102006400000000000000001265ca1300000000000000000000000000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd2648aa14be3507a40000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "00000000f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa40601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa4000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 5015,
+     "engine": "litesvm",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 196304 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 117 of 195112 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 5015 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "creator",
+       "owner": null
+      },
+      {
+       "data": "01fd060000000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81f5635d570d0000000010d847e3cf0300000000000000000000000000000000000078c5fb51d102006400000000000000001265ca1300000000000000000000000000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd2648aa14be3507a40000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "00000000f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa40601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd26c06f1010070aa4000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 4968,
+     "engine": "litesvm-opt",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 196346 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 117 of 195155 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 4968 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  },
+  {
+   "signature": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "LiteSVM removes accounts left with zero lamports; single-instruction runners keep them",
+   "ref": null,
+   "count": 16,
+   "example": {
+    "instruction": "0101000000000000003616000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "6059224591832310952",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "23434821824",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d815e86d966050000001ba61289fcef00005e86d96605000000003ad33594a901000078c5fb51d1020064000000000000000065cd1d000000006218d40d00000000cf00000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000e52ff28852360100",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000001be0e5be909902000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd1ba61289fcef0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a354901000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "0101000000000000003616000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "6059224591832310952",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "23434821824",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d815e86d966050000001ba61289fcef00005e86d96605000000003ad33594a901000078c5fb51d1020064000000000000000065cd1d000000006218d40d00000000cf00000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000e52ff28852360100",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000001be0e5be909902000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd1ba61289fcef0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a354901000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "success",
+    "litesvm-opt": "success"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "6059224591832310951",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "23434821825",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d815f86d96605000000ae791289fcef00005f86d966050000006d66d33594a901000078c5fb51d1020064000000000000000065cd1d000000006218d40d00000000d000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000e52ff28852360100",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000001be0e5be909902000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cdae791289fcef0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b62d000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "6059224591832310951",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d815f86d96605000000ae791289fcef00005f86d966050000006d66d33594a901000078c5fb51d1020064000000000000000065cd1d000000006218d40d00000000d000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000e52ff28852360100",
+       "exists": true,
+       "lamports": "23434821825",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000001be0e5be909902000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cdae791289fcef0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b62d000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3053,
+     "engine": "litesvm",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 197081 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3053 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "6059224591832310951",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d815f86d96605000000ae791289fcef00005f86d966050000006d66d33594a901000078c5fb51d1020064000000000000000065cd1d000000006218d40d00000000d000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000e52ff28852360100",
+       "exists": true,
+       "lamports": "23434821825",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000001be0e5be909902000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cdae791289fcef0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b62d000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3034,
+     "engine": "litesvm-opt",
+     "error": null,
+     "logs": [],
+     "outcome": "success",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 197098 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3034 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "new: error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": false,
+   "label": null,
+   "ref": null,
+   "count": 7,
+   "example": {
+    "instruction": "04",
+    "accounts": [
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "1",
+      "data": "01fd060100000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81ffffffffffffff7f00899ce1a2fe01006039365d0600000000873b6640d101000078c5fb51d102006400000000000000010000000000000040c84a1000000000d300000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000654a250d2688c3c4",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "system",
+      "lamports": "1",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000009bc5b23abd47403b060100000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd9b3e77d47c763e3b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "04",
+    "accounts": [
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "27609424800",
+      "data": "01fd060100000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81ffffffffffffff7f00899ce1a2fe01006039365d0600000000873b6640d101000078c5fb51d102006400000000000000010000000000000040c84a1000000000d300000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000654a250d2688c3c4",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "stranger",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000009bc5b23abd47403b0601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd9b3e77d47c763e3b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "Custom(1)",
+    "litesvm": "InvalidAccountData",
+    "litesvm-opt": "InvalidAccountData"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "rejected",
+     "error": "Custom(1)",
+     "rawCode": "1",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "1",
+       "data": "01fd060100000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81ffffffffffffff7f00899ce1a2fe01006039365d0600000000873b6640d101000078c5fb51d102006400000000000000010000000000000040c84a1000000000d300000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000654a250d2688c3c4",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000009bc5b23abd47403b060100000000000000000000000000000000000000000000000000",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "1",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd9b3e77d47c763e3b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "01fd060100000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81ffffffffffffff7f00899ce1a2fe01006039365d0600000000873b6640d101000078c5fb51d102006400000000000000010000000000000040c84a1000000000d300000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000654a250d2688c3c4",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000009bc5b23abd47403b060100000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd9b3e77d47c763e3b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 1805,
+     "engine": "litesvm",
+     "error": "InstructionError(0, InvalidAccountData)",
+     "logs": [
+      "Error: InvalidAccountData"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Error: InvalidAccountData",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 196 of 198391 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: invalid account data for instruction",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1805 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid account data for instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "01fd060100000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81ffffffffffffff7f00899ce1a2fe01006039365d0600000000873b6640d101000078c5fb51d102006400000000000000010000000000000040c84a1000000000d300000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000654a250d2688c3c4",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000009bc5b23abd47403b060100000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "mint",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd9b3e77d47c763e3b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 1777,
+     "engine": "litesvm-opt",
+     "error": "InstructionError(0, InvalidAccountData)",
+     "logs": [
+      "Error: InvalidAccountData"
+     ],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Error: InvalidAccountData",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 196 of 198419 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: invalid account data for instruction",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 1777 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR failed: invalid account data for instruction"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": true
+  },
+  {
+   "signature": "outcome: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "outcome",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 3,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "error: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "error",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 4,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "program logs: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "program logs",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 3,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "buyer.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "buyer.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 4,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "curve.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "curve.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 3,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "curve-ata.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "curve-ata.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 3,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  },
+  {
+   "signature": "buyer-ata.state: lean-spec | litesvm+litesvm-opt",
+   "diffs": [
+    {
+     "field": "buyer-ata.state",
+     "split": "lean-spec | litesvm+litesvm-opt"
+    }
+   ],
+   "known": true,
+   "label": "Agave refuses an account left below the rent minimum; the Lean model has no rent",
+   "ref": null,
+   "count": 3,
+   "example": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "original": {
+    "instruction": "01ffe30b54020000000000000000000000",
+    "accounts": [
+     {
+      "name": "buyer",
+      "owner": "system",
+      "lamports": "10000000000",
+      "data": "",
+      "signer": true,
+      "writable": true
+     },
+     {
+      "name": "curve",
+      "owner": "program",
+      "lamports": "4313825316",
+      "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+      "owner": "system",
+      "lamports": "0",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "1461600",
+      "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": true,
+      "writable": false
+     },
+     {
+      "name": "curve-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "buyer-ata",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "2039280",
+      "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "signer": false,
+      "writable": true
+     },
+     {
+      "name": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     },
+     {
+      "name": "system",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "lamports": "1",
+      "data": "",
+      "signer": false,
+      "writable": false
+     }
+    ]
+   },
+   "outcomes": {
+    "lean-spec": "success",
+    "litesvm": "InsufficientFundsForRent { account_index: 1 }",
+    "litesvm-opt": "InsufficientFundsForRent { account_index: 1 }"
+   },
+   "reports": {
+    "lean-spec": {
+     "engine": "lean-spec",
+     "outcome": "success",
+     "error": null,
+     "rawCode": "0",
+     "logs": [],
+     "accounts": [
+      {
+       "name": "buyer",
+       "exists": true,
+       "lamports": "1",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "curve",
+       "exists": true,
+       "lamports": "14313825315",
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d81dc0ed7550400000059d8db50584e00004ed8e95403000000f28a3bcdb43401000078c5fb51d1020001000000000000000065cd1d00000000d5691c00000000009100000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "exists": true,
+       "lamports": "0",
+       "data": "",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "name": "mint",
+       "exists": true,
+       "lamports": "1461600",
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "curve-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd59d8db50584e0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "name": "buyer-ata",
+       "exists": true,
+       "lamports": "2039280",
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35b4b23617de5a0000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": null
+    },
+    "litesvm": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3224,
+     "engine": "litesvm",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196910 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3224 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    },
+    "litesvm-opt": {
+     "accounts": [
+      {
+       "data": "",
+       "exists": true,
+       "lamports": "10000000000",
+       "name": "buyer",
+       "owner": "11111111111111111111111111111111"
+      },
+      {
+       "data": "01fd060101000000dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54bc6bfd848ebd7819c9a82bf124d65e7f739d08e002601e23bb906aacd40a3d811c6dda01020000004b89126836a900008e36ed000100000000da04b6d6d900000078c5fb51d1020001000000000000000065cd1d0000000096270d00000000009000000000000000c16934f8c564e5379f1d921beb92a176f1e62266bb33dd4416b81a7e76759f7bf72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd0098124c91fe0000b5acc029d64c0200",
+       "exists": true,
+       "lamports": "4313825316",
+       "name": "curve",
+       "owner": "Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR"
+      },
+      {
+       "data": null,
+       "exists": false,
+       "lamports": null,
+       "name": "HdnVHjSbYEFQneBu2qqUmBLqwbxvctPemq4Ufvow4ApC",
+       "owner": null
+      },
+      {
+       "data": "0000000000000000000000000000000000000000000000000000000000000000000000004b63171e0d8301000601000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "1461600",
+       "name": "mint",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a54f72755457905965f0b466bd173bd7a0277db5ed2ad57f58cd0139bd6757d26cd4b89126836a90000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "curve-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+       "data": "dc6f17bbec824fff8f86587966b2047db6ab736785840151f13d1dab124e2a546dbd0f28d0d97656768b7b4ed96255e67fd11740a44b1c4b575191b06e9e3a35c201000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+       "exists": true,
+       "lamports": "2039280",
+       "name": "buyer-ata",
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+     ],
+     "computeUnits": 3192,
+     "engine": "litesvm-opt",
+     "error": "InsufficientFundsForRent { account_index: 1 }",
+     "logs": [],
+     "outcome": "rejected",
+     "runtimeLogs": [
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 196940 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR consumed 3192 of 200000 compute units",
+      "Program Cc5xMgkmoBRVGkxnUkTgUXR6B3eXGLC3xpcf5EZss9oR success"
+     ],
+     "scope": "single instruction; signature verification disabled to supply explicit signer flags; separate fee payer excluded from account comparison",
+     "version": "0.18.2"
+    }
+   },
+   "minimized": false
+  }
+ ],
+ "startedAt": "2026-12-10T12:08:06.519Z",
+ "phase": "done",
+ "finishedAt": "2026-12-10T12:12:49.060Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "11988d8",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntBoundLaunch.cert.so",
+   "bytes": 16392,
+   "sha256": "64350ae8adf701dd3ca094964f153f70674d9250c9206a44eaf83187d96409bd"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntBoundLaunch.opt.so",
+   "bytes": 15912,
+   "sha256": "1da7b5b8d36d7463e96126e4aa460eed4c2081923b1074abbb0855ea8d6bb80d"
+  }
+ }
+}
