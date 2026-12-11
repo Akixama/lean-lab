@@ -1,0 +1,221 @@
+{
+ "checkedAt": "2026-12-11T11:54:42.632Z",
+ "report": [
+  {
+   "target": "lean-svm-jit",
+   "name": "lean-svm-jit",
+   "commit": "e74f1df",
+   "summary": {
+    "critical": 34,
+    "commitsRejected": 34,
+    "stateDivergence": 0,
+    "crash": 1,
+    "liveness": 0,
+    "benign": 86,
+    "groups": 31
+   },
+   "findings": [
+    {
+     "suite": "sbpf",
+     "engine": "eager",
+     "count": 12,
+     "kinds": "outcome+state+compute",
+     "reference": "InvalidRealloc",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "sbpf case 4: 154 instructions, state account writable=true"
+    },
+    {
+     "suite": "sbpf",
+     "engine": "lazy",
+     "count": 12,
+     "kinds": "outcome+state+compute",
+     "reference": "InvalidRealloc",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "sbpf case 4: 154 instructions, state account writable=true"
+    },
+    {
+     "suite": "sbpf",
+     "engine": "eager",
+     "count": 5,
+     "kinds": "outcome+state+logs+compute",
+     "reference": "InvalidRealloc",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "sbpf case 147: 242 instructions, state account writable=true"
+    },
+    {
+     "suite": "sbpf",
+     "engine": "lazy",
+     "count": 5,
+     "kinds": "outcome+state+logs+compute",
+     "reference": "InvalidRealloc",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "sbpf case 147: 242 instructions, state account writable=true"
+    },
+    {
+     "suite": "mainnet",
+     "engine": "lazy",
+     "count": 1,
+     "kinds": "outcome+state+logs+compute",
+     "reference": "ok",
+     "target": "RuntimeCrashed",
+     "class": "crash",
+     "severity": 1,
+     "title": "Target aborts on a transaction Agave runs (DoS)",
+     "severityName": "denial-of-service",
+     "example": "Phoenix: Eternal instruction 0 of 2J12QdP7ztVVGgiRAiit1PvG3i9BVJP44s2FqLwjKWmRiJdBDuGPu8xUQfAr5x9BkDNw4kfVJY4pVRPfj3G3pRdg (slot 477144091), data 62bf4bdc732847ed"
+    }
+   ]
+  },
+  {
+   "target": "lean-client",
+   "name": "Lean Client",
+   "commit": "f09ab42",
+   "summary": {
+    "critical": 71,
+    "commitsRejected": 29,
+    "stateDivergence": 42,
+    "crash": 0,
+    "liveness": 29,
+    "benign": 159,
+    "groups": 71
+   },
+   "findings": [
+    {
+     "suite": "ata",
+     "engine": "leansol",
+     "count": 39,
+     "kinds": "state",
+     "reference": "ok",
+     "target": "ok",
+     "class": "state-divergence",
+     "severity": 0,
+     "title": "Runtimes commit different account state (consensus split)",
+     "severityName": "critical",
+     "example": "ata case 7: data [1] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none"
+    },
+    {
+     "suite": "ata",
+     "engine": "leansol",
+     "count": 23,
+     "kinds": "outcome+state",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "ata case 13: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none"
+    },
+    {
+     "suite": "system",
+     "engine": "leansol",
+     "count": 6,
+     "kinds": "outcome+state",
+     "reference": "InsufficientFundsForRent { account_index: 1 }",
+     "target": "ok",
+     "class": "commits-rejected",
+     "severity": 0,
+     "title": "Target commits a transaction Agave rejects",
+     "severityName": "critical",
+     "example": "system case 75: Assign lamports=1000000 space=1 owner=BYM7KyebFXLLm82B3btLPZQ15mpQ4v6vAeyN6HzTYyKH seed=\"\""
+    },
+    {
+     "suite": "mainnet",
+     "engine": "leansol",
+     "count": 3,
+     "kinds": "state+compute",
+     "reference": "ok",
+     "target": "ok",
+     "class": "state-divergence",
+     "severity": 0,
+     "title": "Runtimes commit different account state (consensus split)",
+     "severityName": "critical",
+     "example": "Pump.fun instruction 2 of pkJLwBcBCLFqWhh87PUro81KnvoK7yDkerakxpzmuZuAKga8hGKutDfMMN15n67Y44GHjHhH8W1iSGPWnNQA82Z (slot 477144091), data 20f6bf3408c949ba"
+    },
+    {
+     "suite": "ata",
+     "engine": "leansol",
+     "count": 19,
+     "kinds": "outcome+state+logs+compute",
+     "reference": "ok",
+     "target": "Custom(1)",
+     "class": "rejects-accepted",
+     "severity": 2,
+     "title": "Target rejects a transaction Agave accepts (liveness)",
+     "severityName": "liveness",
+     "example": "ata case 6: data [] token program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA ata derived existing none"
+    },
+    {
+     "suite": "ata",
+     "engine": "leansol",
+     "count": 7,
+     "kinds": "outcome+state",
+     "reference": "ok",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "class": "rejects-accepted",
+     "severity": 2,
+     "title": "Target rejects a transaction Agave accepts (liveness)",
+     "severityName": "liveness",
+     "example": "ata case 8: data [1] token program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ata derived existing owner 11111111111111111111111111111111 len 0"
+    },
+    {
+     "suite": "system",
+     "engine": "leansol",
+     "count": 2,
+     "kinds": "outcome+state",
+     "reference": "ok",
+     "target": "InsufficientFundsForRent { account_index: 1 }",
+     "class": "rejects-accepted",
+     "severity": 2,
+     "title": "Target rejects a transaction Agave accepts (liveness)",
+     "severityName": "liveness",
+     "example": "system case 101: Allocate lamports=650240 space=8 owner=11111111111111111111111111111111 seed=\"\""
+    },
+    {
+     "suite": "system",
+     "engine": "leansol",
+     "count": 1,
+     "kinds": "outcome+state",
+     "reference": "ok",
+     "target": "InsufficientFundsForRent { account_index: 2 }",
+     "class": "rejects-accepted",
+     "severity": 2,
+     "title": "Target rejects a transaction Agave accepts (liveness)",
+     "severityName": "liveness",
+     "example": "system case 32: AllocateWithSeed lamports=0 space=1 owner=11111111111111111111111111111111 seed=\"0123456789abcdef0123456789abcdef\""
+    }
+   ]
+  },
+  {
+   "target": "ar-lean-svm",
+   "name": "Asymmetric Research's Lean model",
+   "commit": "b74f415",
+   "summary": {
+    "critical": 0,
+    "commitsRejected": 0,
+    "stateDivergence": 0,
+    "crash": 0,
+    "liveness": 0,
+    "benign": 6,
+    "groups": 1
+   },
+   "findings": []
+  }
+ ]
+}

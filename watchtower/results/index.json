@@ -91,7 +91,8 @@
        },
        "findings": 3
       }
-     ]
+     ],
+     "critical": 34
     },
     {
      "sha": "94c5a231d22fd02c8d0fdf0f7abc6793b65cfaaf",
@@ -181,7 +182,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 228
     },
     {
      "sha": "78c404a8e18f9ceb706f298d095a9db70a1a49b3",
@@ -271,7 +273,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     },
     {
      "sha": "512f7ef553499b8d72bf0d19ae40bdf3c6e7b49c",
@@ -361,7 +364,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     },
     {
      "sha": "a4463045965375df8101f1a894c0082dcaa9f9ac",
@@ -451,7 +455,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     },
     {
      "sha": "aec93affe4fb9ef0ea992b53de8599298a2d0029",
@@ -541,7 +546,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     },
     {
      "sha": "affcb1c70696adfef775843e057fa0b2902151f2",
@@ -631,7 +637,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     },
     {
      "sha": "9823234fc07dd3488b0b9dcda3ef10ee7f985ca0",
@@ -721,7 +728,8 @@
        },
        "findings": 19
       }
-     ]
+     ],
+     "critical": 230
     }
    ],
    "name": "lean-svm-jit",
@@ -732,6 +740,90 @@
   {
    "id": "lean-client",
    "commits": [
+    {
+     "sha": "f09ab42c406845db49ed471bafafe1f248e1195c",
+     "short": "f09ab42",
+     "date": "2026-12-09T23:39:32Z",
+     "message": "The site names Lean Proofs: a directory of Solana programs ranked by what is machine-checked about them, with its farms and its bounties (a card on the front page, a line in the docs, the footers)",
+     "author": "MidTermDev",
+     "status": "ok",
+     "checkedAt": "2026-12-11T11:00:30.804Z",
+     "cases": 3115,
+     "identical": {
+      "leansol": 2856
+     },
+     "findings": 71,
+     "behavior": 12,
+     "suites": [
+      {
+       "name": "sbpf",
+       "cases": 300,
+       "identical": {
+        "leansol": 224
+       },
+       "findings": 2
+      },
+      {
+       "name": "system",
+       "cases": 400,
+       "identical": {
+        "leansol": 389
+       },
+       "findings": 4
+      },
+      {
+       "name": "spl-token",
+       "cases": 400,
+       "identical": {
+        "leansol": 375
+       },
+       "findings": 25
+      },
+      {
+       "name": "token-2022",
+       "cases": 400,
+       "identical": {
+        "leansol": 370
+       },
+       "findings": 30
+      },
+      {
+       "name": "ata",
+       "cases": 300,
+       "identical": {
+        "leansol": 204
+       },
+       "findings": 5
+      },
+      {
+       "name": "programs",
+       "cases": 750,
+       "identical": {
+        "leansol": 750
+       },
+       "findings": 0
+      },
+      {
+       "name": "escrow",
+       "cases": 300,
+       "skipped": 100,
+       "identical": {
+        "leansol": 300
+       },
+       "findings": 0
+      },
+      {
+       "name": "mainnet",
+       "cases": 265,
+       "skipped": 12,
+       "identical": {
+        "leansol": 244
+       },
+       "findings": 5
+      }
+     ],
+     "critical": 71
+    },
     {
      "sha": "25ba4396c42c7845df01c907c7dc7e9bcb8e07da",
      "short": "25ba439",
@@ -813,7 +905,8 @@
        },
        "findings": 5
       }
-     ]
+     ],
+     "critical": 71
     }
    ],
    "name": "Lean Client",
@@ -904,7 +997,8 @@
        },
        "findings": 1
       }
-     ]
+     ],
+     "critical": 0
     }
    ],
    "name": "Asymmetric Research's Lean model",
@@ -924,5 +1018,5 @@
    "enable_sha512_syscall"
   ]
  },
- "updatedAt": "2026-12-08T15:44:39.776Z"
+ "updatedAt": "2026-12-11T11:00:30.853Z"
 }

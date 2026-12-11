@@ -16,6 +16,23 @@ const pct = (n, d) => d ? Math.round(1000 * n / d) / 10 : 0;
 const worst = identical => { const v = Object.values(identical || {}); return v.length ? Math.min(...v) : 0; };
 const findingsFor = result => (result?.suites || []).flatMap(s => s.divergences.map(d => [s.name, d]))
   .sort((a, b) => SEVERITY.findIndex(x => x[0] === severity(a[1])) - SEVERITY.findIndex(x => x[0] === severity(b[1])) || b[1].count - a[1].count);
+
+// Security lens: what a divergence would mean on a chain running the target, not Agave. Kept in step with
+// watchtower/lib/compare.mjs (classify). The dangerous classes let a crafted transaction misbehave or
+// split a chain; the rest are liveness or cosmetic.
+const CRASHED = /RuntimeCrashed|\bpanic|out of memory|\baborted\b/i, NOT_RUN = /no result|no output|^gap|ModelGap|WireRejected/i;
+function secClass(d) {
+  const refOk = String(d.reference).startsWith('ok'), tgtOk = String(d.target).startsWith('ok'), k = d.kinds || '';
+  if (CRASHED.test(d.target)) return {cls: 'crash', sev: 1, name: 'DoS', title: 'Target aborts on a transaction Agave runs'};
+  if (NOT_RUN.test(d.target) || NOT_RUN.test(d.reference)) return {cls: 'not-run', sev: 4, name: 'skipped', title: 'Not given to the runtime'};
+  if (!refOk && tgtOk) return {cls: 'commits-rejected', sev: 0, name: 'critical', title: 'Target commits a transaction Agave rejects'};
+  if (refOk && tgtOk && /state/.test(k)) return {cls: 'state-divergence', sev: 0, name: 'critical', title: 'Runtimes commit different state (consensus split)'};
+  if (refOk && !tgtOk) return {cls: 'rejects-accepted', sev: 2, name: 'liveness', title: 'Target rejects a transaction Agave accepts'};
+  if (!refOk && !tgtOk && /outcome|error/.test(k)) return {cls: 'wrong-error', sev: 3, name: 'tooling', title: 'Both reject, different error'};
+  return {cls: 'cosmetic', sev: 4, name: 'cosmetic', title: 'Same outcome and state; logs or compute differ'};
+}
+const isCritical = c => c === 'commits-rejected' || c === 'state-divergence';
+const criticalCases = result => (result?.suites || []).flatMap(s => s.divergences).filter(d => isCritical(secClass(d).cls)).reduce((n, d) => n + d.count, 0);
 const rerunCommand = (target, sha) => `node watchtower/watch.mjs --target ${target} --commit ${sha}`;
 
 export function caseReport(result, suite, finding) {
@@ -167,7 +184,9 @@ function commitRow(t, c) {
 
 function findingHTML(suite, d, index) {
   const sev = severity(d);
-  return `<details class="wt-finding ${sev}" id="wt-case-${index}"><summary><span class="wt-sev">${esc(SEVERITY.find(s => s[0] === sev)[1])}</span>
+  const sc = secClass(d);
+  return `<details class="wt-finding ${sev}${isCritical(sc.cls) ? ' wt-critical' : ''}" id="wt-case-${index}"><summary><span class="wt-sev">${esc(SEVERITY.find(s => s[0] === sev)[1])}</span>
+    <span class="wt-secbadge sec-${sc.cls}" title="${esc(sc.title)}">${esc(sc.name)}</span>
     <strong>${esc(suite)}</strong> · ${esc(d.engine)} · ${esc(d.kinds.replaceAll('+', ', '))}
     <span class="wt-pair"><b>Agave</b> ${esc(d.reference)} <b>target</b> ${esc(d.target)}</span><span class="wt-count">${d.count}</span></summary>
     <div class="wt-case-actions"><span>Case Desk · ${esc(d.count)} occurrence${d.count === 1 ? '' : 's'}</span>
@@ -184,9 +203,21 @@ function detailHTML() {
   }
   const engines = detail.engines || Object.keys(detail.suites[0]?.identical || {});
   const findings = findingsFor(detail);
+  // Security lens: tally each divergence group by what it would mean on a chain running this runtime.
+  const tally = {};
+  for (const [, d] of findings) { const c = secClass(d).cls; tally[c] = (tally[c] || 0) + d.count; }
+  const crit = (tally['commits-rejected'] || 0) + (tally['state-divergence'] || 0);
+  const sec = [
+    ['commits-rejected', 'commits a tx Agave rejects'], ['state-divergence', 'different committed state'],
+    ['crash', 'runtime aborts (DoS)'], ['rejects-accepted', 'rejects a tx Agave accepts (liveness)'],
+  ].filter(([c]) => tally[c]).map(([c, label]) => `<span class="sec-${c}">${tally[c]} ${esc(label)}</span>`).join(' · ');
+  const secBanner = findings.length ? `<div class="wt-security ${crit ? 'has-critical' : 'clean'}">
+    <div><strong>Security lens</strong><small>what each divergence would mean on a chain running this runtime, not Agave</small></div>
+    <div class="wt-security-tally">${crit ? `<b>${crit} critical</b>` : '<b>0 critical</b>'}${sec ? ' · ' + sec : ''}</div></div>` : '';
   return `<div class="wt-detail">
     <div class="wt-detail-head"><div><div class="eyebrow">${esc(detail.target)} · ${esc(detail.short)}</div><h3>${esc(detail.message)}</h3>
     <p>${esc(detail.author)} · ${esc((detail.date || '').slice(0, 10))} · checked in ${esc(detail.seconds)} s against ${esc(detail.reference)}</p></div></div>
+    ${secBanner}
     <table class="wt-suites"><thead><tr><th>Suite</th><th>Cases</th>${engines.map(e => `<th>Identical (${esc(e)})</th>`).join('')}<th>Finding groups</th></tr></thead><tbody>
     ${detail.suites.map(s => `<tr title="${esc(s.about)}"><td><strong>${esc(s.name)}</strong><small>${esc(s.about)}</small></td><td>${s.cases}${s.skipped ? `<small>${s.skipped} skipped</small>` : ''}</td>
       ${engines.map(e => `<td>${s.identical[e] ?? 0} <span class="wt-pct">${pct(s.identical[e] ?? 0, s.cases)}%</span></td>`).join('')}
@@ -208,7 +239,7 @@ function render() {
     <div class="wt-ref"><span class="wt-dot"></span><div><small>Reference</small><strong>${esc(ref.name || 'LiteSVM')}</strong><p>${esc(ref.about || '')}</p>${synced}</div></div>
     ${targets.map((t, rank) => { const c = t.commits[0]; return `<div class="wt-target"><div><small>#${rank + 1} · Tracked runtime</small><strong>${esc(t.name)}</strong><p>${esc(t.about)}</p>
       <a href="${esc(t.repo.replace(/\.git$/, ''))}" target="_blank" rel="noreferrer">${esc(t.repo.replace('https://github.com/', '').replace(/\.git$/, ''))} ↗</a></div>
-      ${c && c.cases ? `<div class="wt-score"><b>${pct(worst(c.identical), c.cases)}%</b><span>identical at ${esc(c.short)}</span><span>${c.cases.toLocaleString()} cases · ${c.behavior} behavior groups</span></div>` : ''}</div>`; }).join('')}
+      ${c && c.cases ? `<div class="wt-score"><b>${pct(worst(c.identical), c.cases)}%</b><span>identical at ${esc(c.short)}</span>${c.critical ? `<span class="wt-crit-chip" title="divergences where this runtime commits a transaction Agave rejects, or two runtimes commit different state">${c.critical} security-critical</span>` : '<span class="wt-crit-chip clean">no critical divergences</span>'}</span></div>` : ''}</div>`; }).join('')}
   </div>
   ${programPanelHTML()}
   ${replayPanelHTML()}

@@ -66,7 +66,12 @@ packet, as the network does; the harness's stand-in signers make 17 replayed mai
 | lean-svm | The CPI model has no SPL Token `SetAuthority`: revoking mint authority works on chain and fails in the Lean definition | Reported: [lean-svm#62](https://github.com/aeyakovenko/lean-svm/issues/62) |
 | lean-svm | The CPI model lets a program continue after a failed CPI, which aborts the instruction on Agave | Reported: [lean-svm#63](https://github.com/aeyakovenko/lean-svm/issues/63) |
 
-Details and reproducers: [watchtower/FINDINGS.md](watchtower/FINDINGS.md).
+Details and reproducers: [watchtower/FINDINGS.md](watchtower/FINDINGS.md). The score says how often a runtime
+matches Agave; the **security lens** ([watchtower/SECURITY.md](watchtower/SECURITY.md), `node
+watchtower/security.mjs`, and the per-commit banner on the Watchtower dashboard) says how much each *mismatch*
+matters — separating the divergences where a runtime commits a transaction mainnet rejects, or two runtimes
+commit different state (critical), from error-string and compute-unit differences (benign). Today: lean-svm-jit
+`e74f1df` 34 critical + 1 DoS, Lean Client `f09ab42` 71 critical, Asymmetric Research's model 0.
 
 Lean Client is also ahead of the reference LiteSVM release: it already runs mainnet's new program-input ABI
 (`virtual_address_space_adjustments`, `account_data_direct_mapping`, `direct_account_pointers_in_program_input`).
