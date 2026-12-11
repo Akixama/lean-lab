@@ -1,0 +1,38 @@
+{
+ "program": "HuntCpiFail",
+ "seed": 5,
+ "total": 20,
+ "done": 20,
+ "agreeing": 20,
+ "outcomes": {
+  "Custom(1)": 11,
+  "success": 9
+ },
+ "coverage": {
+  "lean-spec": 20,
+  "litesvm": 20,
+  "litesvm-opt": 20
+ },
+ "harnessErrors": [],
+ "findings": [],
+ "startedAt": "2026-12-11T20:37:40.146Z",
+ "phase": "done",
+ "finishedAt": "2026-12-11T20:37:50.613Z",
+ "toolchain": {
+  "lean": "4.36.0",
+  "leanSvm": "9ce5fc0",
+  "litesvm": "0.18.2"
+ },
+ "binaries": {
+  "cert": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntCpiFail.cert.so",
+   "bytes": 1376,
+   "sha256": "2e0f35531cb944282969e2052123e1447391cc0b3973a7e9e49080a4f3717d15"
+  },
+  "opt": {
+   "binary": "C:\\Users\\hp\\Documents\\Codex\\2026-12-07\\i-want-to-build-a-serious\\work\\lean-svm\\build\\HuntHuntCpiFail.opt.so",
+   "bytes": 1376,
+   "sha256": "85b0dd3219fbfafc674350a6b67a643d3991de6109547e38f70f61594471aa9e"
+  }
+ }
+}
